@@ -241,6 +241,20 @@ section[id] {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 600;
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms var(--ease-bildora);
+}
+
+.mobile-menu-btn svg {
+  transition: transform 240ms var(--ease-bildora);
+}
+
+.mobile-menu-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.mobile-menu-btn[aria-expanded="true"] svg {
+  transform: rotate(90deg);
 }
 
 .mobile-drawer {
@@ -249,6 +263,15 @@ section[id] {
   border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
   padding: 14px;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 260ms var(--ease-bildora), transform 260ms var(--ease-bildora);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .mobile-nav-list {
@@ -2892,23 +2915,52 @@ section[id] {
 }
 
 .faq-plus {
+  position: relative;
   width: 28px;
   height: 28px;
   border-radius: 50%;
   background: var(--bg-light);
+  color: var(--ink-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 0;
+  line-height: 0;
   flex-shrink: 0;
-  transition: background-color 200ms ease, transform 220ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 220ms var(--ease-bildora), opacity 180ms ease;
+}
+
+.faq-plus::before {
+  width: 12px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.faq-plus::after {
+  width: 2px;
+  height: 12px;
+  transform: translate(-50%, -50%) scaleY(1);
 }
 
 .faq-item.is-open .faq-plus {
   background: var(--accent);
   color: var(--ink-dark);
-  transform: rotate(45deg);
+}
+
+.faq-item.is-open .faq-plus::after {
+  transform: translate(-50%, -50%) scaleY(0);
+  opacity: 0;
 }
 
 .faq-panel {
@@ -3413,21 +3465,21 @@ section[id] {
 
 @media (max-width: 767px) {
   .calc-card {
-    padding: 16px;
-    margin-bottom: 48px;
+    padding: 14px;
+    margin-bottom: 40px;
   }
 
   .calc-topbar {
-    gap: 10px;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
   }
 
   .calc-presets {
     flex-wrap: nowrap;
     overflow-x: auto;
     width: 100%;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
     scrollbar-width: none;
   }
 
@@ -3435,11 +3487,18 @@ section[id] {
     display: none;
   }
 
+  .preset-label,
+  .calc-instruction,
+  .calc-param-col .calc-col-title,
+  .calc-param-col .calc-din-tile {
+    display: none;
+  }
+
   .preset-btn {
     flex: 0 0 auto;
-    min-height: 38px;
-    padding: 6px 12px;
-    font-size: 0.75rem;
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
   }
 
   .unit-tabs {
@@ -3449,30 +3508,26 @@ section[id] {
   }
 
   .unit-tab {
-    min-height: 38px;
-    padding: 6px 10px;
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
   }
 
   .calc-freq-row {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .calc-cat-field {
     grid-column: 1 / -1;
   }
 
-  .calc-instruction {
-    font-size: 0.78rem;
-    margin-bottom: 12px;
-  }
-
   .calc-mobile-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 4px;
+    margin-bottom: 10px;
     padding: 4px;
     background: var(--bg-obsidian);
     border: 1px solid var(--border-dark);
@@ -3480,13 +3535,13 @@ section[id] {
   }
 
   .calc-mobile-tab {
-    min-height: 40px;
+    min-height: 38px;
     border: 0;
     border-radius: 6px;
     background: transparent;
     color: var(--ink-light-muted);
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 180ms ease, color 180ms ease;
@@ -3499,47 +3554,67 @@ section[id] {
 
   .calc-param-col {
     display: none;
-    padding: 14px;
-    gap: 10px;
+    padding: 12px;
+    gap: 8px;
   }
 
   .calc-param-col.is-mobile-active {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .calc-param-col .calc-din-tile {
-    display: none;
+  .calc-param-col[data-calc-panel="acc"].is-mobile-active .field-group:first-of-type {
+    grid-column: 1 / -1;
   }
 
   .calc-mobile-metrics {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 10px;
   }
 
   .calc-mobile-metrics .metric-tile {
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 
   .calc-mobile-metrics .metric-value {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
+  }
+
+  .field-group {
+    gap: 4px;
+  }
+
+  .field-label {
+    font-size: 0.64rem;
   }
 
   .field-input {
     min-height: 44px;
-    padding: 8px 12px;
-    font-size: 0.9rem;
+    padding: 6px 10px;
+    font-size: 0.88rem;
   }
 
   .calc-actions {
-    margin-top: 14px;
+    margin-top: 10px;
     gap: 8px;
   }
 
   .calc-actions .btn-bildora {
     flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 14px;
     justify-content: center;
+  }
+
+  .status-inline {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .status-desc {
+    font-size: 0.78rem;
   }
 }
 
@@ -3597,5 +3672,11 @@ section[id] {
     border-radius: 4px;
     background: var(--accent);
     color: var(--ink-dark);
+  }
+
+  /* Allow single-finger vertical page scroll across the Indonesia map on mobile */
+  .indonesia-leaflet-map,
+  .indonesia-leaflet-map.leaflet-container {
+    touch-action: pan-y !important;
   }
 }

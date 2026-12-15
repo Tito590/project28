@@ -115,11 +115,29 @@
     header.classList.toggle('is-scrolled', window.scrollY > 48);
   }
 
+  let drawerCloseTimer = null;
+
   function setDrawerOpen(isOpen) {
     if (!menuBtn || !mobileDrawer) return;
+    if (drawerCloseTimer) {
+      window.clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
     menuBtn.setAttribute('aria-expanded', String(isOpen));
     menuBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-    mobileDrawer.hidden = !isOpen;
+    if (isOpen) {
+      mobileDrawer.hidden = false;
+      window.requestAnimationFrame(() => {
+        mobileDrawer.classList.add('is-open');
+      });
+    } else {
+      mobileDrawer.classList.remove('is-open');
+      drawerCloseTimer = window.setTimeout(() => {
+        if (menuBtn.getAttribute('aria-expanded') !== 'true') {
+          mobileDrawer.hidden = true;
+        }
+      }, 260);
+    }
   }
 
   if (menuBtn && mobileDrawer) {
@@ -140,8 +158,10 @@
   const cylRotator = document.getElementById('cylinder-rotator');
   let cylAngle = 0;
   let isDragging = false;
+  let isPointerDown = false;
   let isHoveringCyl = false;
   let dragStartX = 0;
+  let dragStartY = 0;
   let dragStartAngle = 0;
 
   function stepCylinder() {
@@ -156,19 +176,43 @@
 
   if (cylViewport && cylRotator) {
     if (!reducedMotionQuery.matches) window.requestAnimationFrame(stepCylinder);
-    cylViewport.addEventListener('mouseenter', () => { isHoveringCyl = true; });
-    cylViewport.addEventListener('mouseleave', () => { isHoveringCyl = false; isDragging = false; });
+    cylViewport.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') isHoveringCyl = true;
+    });
+    cylViewport.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') isHoveringCyl = false;
+      isPointerDown = false;
+      isDragging = false;
+    });
     cylViewport.addEventListener('pointerdown', (e) => {
-      isDragging = true;
+      isPointerDown = true;
+      isDragging = e.pointerType === 'mouse';
       dragStartX = e.clientX;
+      dragStartY = e.clientY;
       dragStartAngle = cylAngle;
     });
     window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      cylAngle = dragStartAngle + (e.clientX - dragStartX) * 0.18;
+      if (!isPointerDown) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!isDragging) {
+        // On touch: only pause & swipe when horizontal gesture exceeds vertical scroll
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          isDragging = true;
+        } else {
+          return;
+        }
+      }
+      cylAngle = dragStartAngle + dx * 0.18;
       cylRotator.style.transform = `rotateY(${cylAngle.toFixed(2)}deg)`;
     });
-    window.addEventListener('pointerup', () => { isDragging = false; });
+    const endCylSwipe = () => {
+      isPointerDown = false;
+      isDragging = false;
+      isHoveringCyl = false;
+    };
+    window.addEventListener('pointerup', endCylSwipe);
+    window.addEventListener('pointercancel', endCylSwipe);
   }
 
   // 4. Live Moving Accelerometer Waveform Canvas
@@ -359,8 +403,16 @@
   }
 
   if (mapEl && typeof window.L !== 'undefined') {
+    const indonesiaBounds = window.L.latLngBounds([-11.5, 94.5], [6.5, 141.5]);
+    const isMobileMap = window.innerWidth < 860 || (window.L.Browser && window.L.Browser.mobile);
     const map = window.L.map(mapEl, {
       scrollWheelZoom: false,
+      dragging: !isMobileMap,
+      tap: !isMobileMap,
+      maxBounds: indonesiaBounds,
+      maxBoundsViscosity: 0.95,
+      minZoom: 4,
+      maxZoom: 16,
       attributionControl: true
     });
 
