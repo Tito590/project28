@@ -3,6 +3,72 @@
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // 3D Perspective Vibration Telemetry Loading Screen
+  const preloader = document.getElementById('p28-preloader');
+  const preCanvas = document.getElementById('preloader-3d-canvas');
+  const preBar = document.getElementById('preloader-bar-fill');
+  const prePct = document.getElementById('preloader-pct');
+
+  if (preloader) {
+    let rafPre = 0;
+    const hidePreloader = () => {
+      if (preBar) preBar.style.width = '100%';
+      if (prePct) prePct.textContent = '100%';
+      preloader.classList.add('is-done');
+      if (rafPre) window.cancelAnimationFrame(rafPre);
+    };
+
+    if (reducedMotionQuery.matches) {
+      hidePreloader();
+    } else {
+      const start = performance.now();
+      const durationMs = 780;
+      const ctxPre = preCanvas && preCanvas.getContext('2d');
+
+      function drawPreloader3D(now) {
+        const elapsed = now - start;
+        const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+        if (preBar) preBar.style.width = `${pct}%`;
+        if (prePct) prePct.textContent = `${String(pct).padStart(2, '0')}%`;
+
+        if (ctxPre && preCanvas) {
+          const w = preCanvas.width;
+          const h = preCanvas.height;
+          const t = elapsed * 0.0055;
+          ctxPre.clearRect(0, 0, w, h);
+
+          // 5 layered perspective depth curves (3D modal vibration mesh)
+          const layers = 5;
+          for (let l = layers - 1; l >= 0; l -= 1) {
+            const depth = l / (layers - 1);
+            const yBase = h * (0.38 + depth * 0.28);
+            const scaleX = 0.72 + (1 - depth) * 0.28;
+            ctxPre.beginPath();
+            ctxPre.lineWidth = l === 0 ? 1.8 : 1;
+            ctxPre.strokeStyle = l === 0 ? '#f5b700' : `rgba(255,255,255,${(0.32 - depth * 0.22).toFixed(2)})`;
+
+            for (let i = 0; i <= 48; i += 1) {
+              const u = i / 48;
+              const px = w * 0.5 + (u - 0.5) * w * scaleX;
+              const env = Math.sin(u * Math.PI);
+              const py = yBase + Math.sin(u * 14 - t + l * 0.65) * 18 * env * (1 - depth * 0.35);
+              if (i === 0) ctxPre.moveTo(px, py);
+              else ctxPre.lineTo(px, py);
+            }
+            ctxPre.stroke();
+          }
+        }
+
+        if (elapsed < durationMs) {
+          rafPre = window.requestAnimationFrame(drawPreloader3D);
+        } else {
+          hidePreloader();
+        }
+      }
+      rafPre = window.requestAnimationFrame(drawPreloader3D);
+    }
+  }
+
   // 0. Locomotive Scroll v5 + Hero Video Reduced Motion
   let locoScroll = null;
   const heroVideo = document.getElementById('hero-video');
@@ -136,7 +202,7 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = '#ff4b18';
+      ctx.strokeStyle = '#f5b700';
       ctx.lineWidth = 2.1;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 2) {
@@ -167,7 +233,7 @@
       meta: 'PROYEK TERDOKUMENTASI · PALEMBANG (2021)',
       title: 'Pengujian Getaran Jembatan Ampera',
       desc: 'Pekerjaan: Dynamic loading test menggunakan jaringan sensor akselerometer untuk identifikasi frekuensi natural dan mode shape melalui metode OMA dan EMA.',
-      img: 'assets/img/asset_1.jpg'
+      img: 'assets/img/asset_1.webp'
     },
     {
       id: 'jambi',
@@ -175,7 +241,7 @@
       meta: 'PROTOTIPE WILAYAH · JAMBI',
       title: 'Prototipe Monitoring Getaran Infrastruktur Jambi',
       desc: 'Cakupan prototipe: Pemantauan getaran struktur jembatan dan bangunan layanan publik menggunakan node sensor akselerometer tri-axial.',
-      img: 'assets/img/field_sensor_bridge.jpg'
+      img: 'assets/img/field_sensor_bridge.webp'
     },
     {
       id: 'pangkalpinang',
@@ -183,7 +249,7 @@
       meta: 'PROTOTIPE WILAYAH · PANGKALPINANG',
       title: 'Prototipe Assessment Struktur Pangkalpinang',
       desc: 'Cakupan prototipe: Pengujian respons dinamis bangunan bertingkat dan fasilitas pelabuhan dengan standar evaluasi getaran DIN 4150-3.',
-      img: 'assets/img/service_bridge.jpg'
+      img: 'assets/img/service_bridge.webp'
     },
     {
       id: 'bsd',
@@ -191,7 +257,7 @@
       meta: 'PROYEK TERDOKUMENTASI · TANGERANG (2024)',
       title: 'Pengujian Statik & Dinamis Jembatan BSD',
       desc: 'Pekerjaan: Pengukuran lendutan, regangan, dan respons getaran struktur atas jembatan akibat beban kendaraan terhadap standar kelayakan.',
-      img: 'assets/img/asset_3.jpg'
+      img: 'assets/img/asset_3.webp'
     },
     {
       id: 'jogja',
@@ -199,7 +265,7 @@
       meta: 'PROTOTIPE WILAYAH · YOGYAKARTA',
       title: 'Prototipe Uji Getaran Struktur Yogyakarta',
       desc: 'Cakupan prototipe: Assessment getaran gedung dan struktur sensitif menggunakan sensor akselerometer presisi tinggi.',
-      img: 'assets/img/hero_minimalist_arch.jpg'
+      img: 'assets/img/hero_minimalist_arch.webp'
     },
     {
       id: 'surabaya',
@@ -207,7 +273,7 @@
       meta: 'PROTOTIPE WILAYAH · SURABAYA',
       title: 'Prototipe Pemantauan Getaran Surabaya',
       desc: 'Cakupan prototipe: Pengujian getaran gedung bertingkat, fasilitas industri, dan jalan layang perkotaan berbasis akuisisi multi-channel.',
-      img: 'assets/img/gallery_arch_1.jpg'
+      img: 'assets/img/gallery_arch_1.webp'
     },
     {
       id: 'malang',
@@ -215,7 +281,7 @@
       meta: 'KANTOR PUSAT & LAB · KABUPATEN MALANG',
       title: 'Workshop PT Persada Muda Berkarya (Pakis)',
       desc: 'Pusat riset, perakitan hardware sensor akselerometer, firmware akuisisi, dan kalibrasi peralatan uji getaran Project 28.',
-      img: 'assets/img/team_field_engineers.jpg'
+      img: 'assets/img/team_field_engineers.webp'
     },
     {
       id: 'pamekasan',
@@ -223,7 +289,7 @@
       meta: 'PROTOTIPE WILAYAH · PAMEKASAN',
       title: 'Prototipe Assessment Bangunan Pamekasan',
       desc: 'Cakupan prototipe: Pengukuran getaran struktur bangunan di Madura lengkap dengan analisis spektrum frekuensi dan presentasi hasil.',
-      img: 'assets/img/service_daq.jpg'
+      img: 'assets/img/service_daq.webp'
     },
     {
       id: 'kalimantan',
@@ -231,7 +297,7 @@
       meta: 'PROTOTIPE WILAYAH · KALIMANTAN',
       title: 'Prototipe Pemantauan Struktur Kalimantan',
       desc: 'Cakupan prototipe: Monitoring getaran struktur jembatan dan fasilitas energi menggunakan sistem telemetri SHMS.',
-      img: 'assets/img/gallery_arch_2.jpg'
+      img: 'assets/img/gallery_arch_2.webp'
     },
     {
       id: 'sulawesi',
@@ -239,7 +305,7 @@
       meta: 'PROTOTIPE WILAYAH · SULAWESI',
       title: 'Prototipe Monitoring Infrastruktur Sulawesi',
       desc: 'Cakupan prototipe: Assessment jembatan dan bangunan komersial menggunakan jaringan sensor akselerometer portabel.',
-      img: 'assets/img/gallery_arch_4.jpg'
+      img: 'assets/img/gallery_arch_4.webp'
     },
     {
       id: 'papua',
@@ -247,7 +313,7 @@
       meta: 'PROTOTIPE WILAYAH · PAPUA',
       title: 'Prototipe Assessment Struktur Papua',
       desc: 'Cakupan prototipe: Pengambilan data getaran dan evaluasi kelayakan struktur jembatan bentang panjang serta bangunan vital.',
-      img: 'assets/img/service_construction.jpg'
+      img: 'assets/img/service_construction.webp'
     }
   ];
 
@@ -455,6 +521,8 @@
   const calcError = document.getElementById('calc-error');
   const outPpv = document.getElementById('out-ppv');
   const outRatio = document.getElementById('out-ratio');
+  const outPpvMobile = document.getElementById('out-ppv-mobile');
+  const outRatioMobile = document.getElementById('out-ratio-mobile');
   const outBadge = document.getElementById('out-status-badge');
   const outStatusDesc = document.getElementById('out-status-desc');
   const calcReset = document.getElementById('calc-reset');
@@ -553,6 +621,8 @@
 
     if (outPpv) outPpv.textContent = `${velMmS.toFixed(2)} mm/s`;
     if (outRatio) outRatio.textContent = `${ratioPct.toFixed(1)}%`;
+    if (outPpvMobile) outPpvMobile.textContent = `${velMmS.toFixed(2)} mm/s`;
+    if (outRatioMobile) outRatioMobile.textContent = `${ratioPct.toFixed(1)}%`;
 
     if (outBadge && outStatusDesc) {
       outBadge.className = 'status-badge';
@@ -682,7 +752,100 @@
     renderCalcOutputs();
   }
 
-  // 9. Article Modal
+  // Mobile Calculator Parameter Tabs (Acceleration / Velocity / Displacement)
+  const calcMobileTabs = document.querySelectorAll('.calc-mobile-tab[data-calc-tab]');
+  const calcParamPanels = document.querySelectorAll('.calc-param-col[data-calc-panel]');
+  calcMobileTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.calcTab;
+      calcMobileTabs.forEach((t) => {
+        const active = t.dataset.calcTab === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      calcParamPanels.forEach((panel) => {
+        panel.classList.toggle('is-mobile-active', panel.dataset.calcPanel === target);
+      });
+    });
+  });
+
+  // 9. iNEXT Meet the People Switcher (3 tim inti)
+  const PEOPLE_DATA = {
+    rauzan: {
+      img: 'assets/img/team_rauzan_portrait.webp',
+      alt: 'Rauzan Fikri M., S.T., M.T.',
+      company: 'Project 28',
+      role: 'CEO & Hardware Design'
+    },
+    pandy: {
+      img: 'assets/img/team_pandy_portrait.webp',
+      alt: 'Pandy Aldrige S.',
+      company: 'Project 28',
+      role: 'Embedded Programming Lead'
+    },
+    yoga: {
+      img: 'assets/img/team_yoga_portrait.webp',
+      alt: 'Yoga Saputra H.K.',
+      company: 'Project 28',
+      role: 'Software Development & SHMS'
+    }
+  };
+  const inextPhoto = document.getElementById('inext-photo');
+  const inextCompany = document.getElementById('inext-company');
+  const inextRole = document.getElementById('inext-role');
+  const inextBtns = document.querySelectorAll('.inext-name-btn[data-person]');
+  function selectPerson(key) {
+    const item = PEOPLE_DATA[key];
+    if (!item || !inextPhoto) return;
+    inextPhoto.src = item.img;
+    inextPhoto.alt = item.alt;
+    if (inextCompany) inextCompany.textContent = item.company;
+    if (inextRole) inextRole.textContent = item.role;
+    inextBtns.forEach((b) => {
+      const active = b.dataset.person === key;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+  }
+  inextBtns.forEach((btn) => {
+    btn.addEventListener('mouseenter', () => selectPerson(btn.dataset.person));
+    btn.addEventListener('focus', () => selectPerson(btn.dataset.person));
+    btn.addEventListener('click', () => selectPerson(btn.dataset.person));
+  });
+
+  // Mobile iNEXT-style vertical scroll-revealed cards (1 card reveals per scroll step)
+  const mobilePeopleCards = document.querySelectorAll('.inext-mobile-card');
+  if (mobilePeopleCards.length && 'IntersectionObserver' in window) {
+    const peopleObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            peopleObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.22 }
+    );
+    mobilePeopleCards.forEach((card) => peopleObserver.observe(card));
+  } else {
+    mobilePeopleCards.forEach((card) => card.classList.add('is-revealed'));
+  }
+
+  // 10. Inext-style FAQ Accordion
+  document.querySelectorAll('.faq-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const panel = item ? item.querySelector('.faq-panel') : null;
+      if (!item || !panel) return;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      item.classList.toggle('is-open', !isOpen);
+      panel.hidden = isOpen;
+    });
+  });
+
+  // 10. Article Modal (fallback)
   const ARTICLES = {
     ppv: {
       kicker: 'STANDAR TEKNIS · PARAMETER GETARAN',

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://project28.id/sitemap.xml
