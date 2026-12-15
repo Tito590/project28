@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Alat Sewa | Project 28 - PT Persada Muda Berkarya</title>
+  <meta name="description" content="Informasi fungsi alat, spesifikasi ringkas, dan cara penggunaan unit sensor getaran serta DAQ yang disewakan Project 28.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#sewa-detail-main" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="index.html#hero" class="brand-link" aria-label="PT Persada Muda Berkarya Beranda">
+        <img src="assets/img/logo_persada_wide.png" alt="Logo PT Persada Muda Berkarya" width="162" height="50" class="brand-logo-wide">
+      </a>
+
+      <nav class="pill-nav" aria-label="Navigasi utama">
+        <a href="index.html#tentang" class="nav-link">About</a>
+        <a href="index.html#portofolio" class="nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="nav-link is-active">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="nav-link">Tim</a>
+        <a href="artikel.html" class="nav-link">Artikel</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header-cta">Home</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+        <a href="index.html#tentang" class="mobile-nav-link">About</a>
+        <a href="index.html#portofolio" class="mobile-nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="mobile-nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="mobile-nav-link">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="mobile-nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="mobile-nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="mobile-nav-link">Tim</a>
+        <a href="artikel.html" class="mobile-nav-link">Artikel</a>
+        <a href="index.html" class="mobile-nav-cta">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sewa-detail-main" class="section-light detail-main">
+    <div class="container">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#sewa-alat">Persewaan Alat</a>
+        <span aria-hidden="true">/</span>
+        <span id="sd-crumb">Detail Unit</span>
+      </nav>
+
+      <div class="detail-hero">
+        <span class="pill-kicker" id="sd-kicker">UNIT PERSEWAAN</span>
+        <h1 class="detail-title" id="sd-title">Sewa Alat Saja</h1>
+        <p class="detail-lead" id="sd-summary">Paket sensor akselerometer tri-axial terkalibrasi lengkap untuk pengukuran getaran lapangan.</p>
+      </div>
+
+      <div class="detail-cover">
+        <img id="sd-img" src="assets/img/field_sensor_bridge.jpg" alt="Unit perangkat Project 28" width="1200" height="640">
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-card detail-prose">
+          <h2 class="detail-section-title">Fungsi Alat</h2>
+          <p id="sd-fungsi"></p>
+
+          <h3>Cara Penggunaan di Lapangan</h3>
+          <ol class="detail-steps" id="sd-steps"></ol>
+        </div>
+
+        <aside class="detail-aside">
+          <span class="pill-kicker" id="sd-badge">SKEMA SEWA</span>
+          <p class="detail-aside-price" id="sd-price">Mulai Rp 10 Juta</p>
+          <ul class="detail-spec-list" id="sd-specs"></ul>
+          <a id="sd-wa" href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="btn-bildora btn-bildora-accent">
+            <span>Sewa Alat via WhatsApp</span>
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </aside>
+      </div>
+
+      <section class="detail-related" aria-label="Unit sewa lainnya">
+        <h2 class="detail-section-title">Unit &amp; Paket Sewa Lainnya</h2>
+        <div class="detail-related-grid" id="sd-other"></div>
+      </section>
+    </div>
+  </main>
+
+  <a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Chat WhatsApp Project 28">
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (() => {
+      const UNITS = {
+        'sewa-alat': {
+          kicker: 'UNIT MANDIRI · MULAI RP 10 JUTA',
+          title: 'Sewa Alat Saja',
+          summary: 'Paket sensor akselerometer tri-axial terkalibrasi lengkap dengan kabel lapangan dan unit akuisisi siap pakai.',
+          img: 'assets/img/field_sensor_bridge.jpg',
+          price: 'Mulai Rp 10 Juta',
+          fungsi: 'Digunakan untuk merekam percepatan getaran pada tiga sumbu (X, Y, Z) di gedung bertingkat, jembatan, maupun mesin produksi secara akurat. Data rekaman menjadi dasar pengecekan ambang batas getaran sesuai DIN 4150-3 maupun ISO 2631.',
+          steps: [
+            'Pasang sensor akselerometer secara kaku pada titik struktur yang akan diuji menggunakan mounting bracket atau perekat struktural.',
+            'Hubungkan kabel sensor menuju unit akuisisi data (DAQ) dan nyalakan catu daya perangkat.',
+            'Lakukan pengecekan baseline sinyal pada software monitoring sebelum beban uji bekerja.',
+            'Rekam gelombang getaran selama pengujian berlangsung lalu ekspor data untuk analisis spektrum frekuensi dan PPV.'
+          ],
+          specs: [
+            'Sensor akselerometer tri-axial terkalibrasi',
+            'Unit akuisisi data lapangan siap pakai',
+            'Kabel sinyal + koper pelindung standar proyek',
+            'Panduan pengoperasian & dukungan teknis jarak jauh'
+          ]
+        },
+        'paket-tim': {
+          kicker: 'ALAT + JASA ENGINEER · MULAI RP 12 JUTA',
+          title: 'Sewa Alat + Jasa Tim',
+          summary: 'Perangkat lengkap beserta tim engineer ke lapangan, akuisisi data, analisis standar, hingga presentasi hasil.',
+          img: 'assets/img/team_field_engineers.jpg',
+          price: 'Mulai Rp 12 Juta',
+          fungsi: 'Paket lengkap untuk pemilik aset atau konsultan yang membutuhkan hasil pengujian struktur siap pakai tanpa harus mengoperasikan instrumen sendiri. Tim Project 28 menangani survei titik ukur, instalasi sensor, pengujian, dan laporan akhir.',
+          steps: [
+            'Tim engineer melakukan survei lokasi dan menentukan titik pemasangan sensor sesuai karakteristik struktur.',
+            'Instalasi perangkat sensor dan sinkronisasi unit akuisisi dilakukan langsung oleh tim lapangan.',
+            'Pengujian dijalankan pada kondisi beban operasional atau beban uji kendaraan terkontrol.',
+            'Data diolah menjadi laporan teknis frekuensi natural, PPV, dan rekomendasi yang dipresentasikan kepada klien.'
+          ],
+          specs: [
+            'Seluruh perangkat sensor dan DAQ siap operasi',
+            'Mobilisasi tim engineer Project 28 ke lokasi',
+            'Pengolahan spektrum FFT, OMA/EMA, dan evaluasi DIN 4150-3',
+            'Laporan teknis resmi dan sesi presentasi hasil'
+          ]
+        },
+        'daq-jembatan': {
+          kicker: 'MULTI-CHANNEL DAQ',
+          title: 'Unit DAQ Jembatan',
+          summary: 'Sistem perekam multi-titik sinkron untuk pengujian beban dinamis, frekuensi natural, dan mode shape (OMA/EMA).',
+          img: 'assets/img/service_daq.jpg',
+          price: 'Sesuai Jumlah Kanal',
+          fungsi: 'Berfungsi merekam sinyal getaran dari banyak titik bentang jembatan secara serentak (tersinkronisasi waktu) untuk mengidentifikasi frekuensi natural, rasio redaman, serta bentuk ragam getar (mode shape) struktur jembatan bentang panjang.',
+          steps: [
+            'Sebarkan node atau saluran kabel menuju beberapa titik ukur di sepanjang bentang jembatan.',
+            'Aktifkan sinkronisasi waktu antar-channel pada unit DAQ sebelum pengambilan data.',
+            'Jalankan skenario eksitasi beban dinamis kendaraan atau rekaman ambient vibration.',
+            'Simpan data multi-channel untuk diolah pada perangkat lunak analisis modal OMA/EMA.'
+          ],
+          specs: [
+            'Akuisisi multi-channel sinkron untuk bentang panjang',
+            'Mendukung metode Operational & Experimental Modal Analysis',
+            'Ketahanan operasional untuk pengujian siang atau malam',
+            'Ekspor format siap analisis spektrum FFT'
+          ]
+        },
+        'sensor-iot': {
+          kicker: 'SHMS & IOT NODE',
+          title: 'Sensor Monitoring IoT',
+          summary: 'Node sensor nirkabel untuk pemantauan getaran gedung bertingkat, fasilitas energi, hingga kandang dan mesin industri.',
+          img: 'assets/img/service_sensor.jpg',
+          price: 'Skema Bulanan / Proyek',
+          fungsi: 'Dirancang untuk pemantauan kesehatan struktur (SHMS) dan kondisi aset jangka panjang secara kontinu. Node mengirimkan data getaran via protokol nirkabel (Wi-Fi, Zigbee, atau LoRa) ke server agar anomali getaran terdeteksi sejak dini.',
+          steps: [
+            'Tempatkan node sensor pada titik kritis bangunan, menara, fasilitas energi, atau rumah mesin.',
+            'Hubungkan gateway komunikasi nirkabel (IEEE 802.11, Zigbee, atau LoRa) dengan jaringan internet.',
+            'Tetapkan jadwal pencuplikan data dan ambang peringatan dini di dashboard monitoring.',
+            'Pantau grafik tren getaran secara real-time untuk dasar perawatan preventif.'
+          ],
+          specs: [
+            'Transmisi nirkabel (Wi-Fi / Zigbee / LoRa)',
+            'Cocok untuk pemantauan berkelanjutan 24/7',
+            'Deteksi dini ketidakwajaran getaran & peringatan ambang batas',
+            'Dapat diintegrasikan ke sistem monitoring klien'
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const key = UNITS[params.get('alat')] ? params.get('alat') : 'sewa-alat';
+      const u = UNITS[key];
+
+      document.title = `${u.title} | Persewaan Alat Project 28`;
+      document.getElementById('sd-crumb').textContent = u.title;
+      document.getElementById('sd-kicker').textContent = u.kicker;
+      document.getElementById('sd-title').textContent = u.title;
+      document.getElementById('sd-summary').textContent = u.summary;
+      const imgEl = document.getElementById('sd-img');
+      imgEl.src = u.img;
+      imgEl.alt = u.title;
+      document.getElementById('sd-price').textContent = u.price;
+      document.getElementById('sd-fungsi').textContent = u.fungsi;
+
+      const stepsEl = document.getElementById('sd-steps');
+      u.steps.forEach((txt, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="detail-step-num">0${idx + 1}</span><span></span>`;
+        li.lastElementChild.textContent = txt;
+        stepsEl.appendChild(li);
+      });
+
+      const specsEl = document.getElementById('sd-specs');
+      u.specs.forEach((sp) => {
+        const li = document.createElement('li');
+        li.textContent = sp;
+        specsEl.appendChild(li);
+      });
+
+      const waMsg = encodeURIComponent(`Halo Project 28, saya ingin sewa ${u.title} (${u.price}).`);
+      document.getElementById('sd-wa').href = `https://wa.me/6287885971995?text=${waMsg}`;
+
+      const otherEl = document.getElementById('sd-other');
+      Object.entries(UNITS).filter(([k]) => k !== key).forEach(([k, item]) => {
+        const a = document.createElement('a');
+        a.className = 'detail-related-link';
+        a.href = `sewa-detail.html?alat=${k}`;
+        a.innerHTML = `<span>${item.price}</span><strong>${item.title}</strong>`;
+        otherEl.appendChild(a);
+      });
+    })();
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Artikel | Project 28 - PT Persada Muda Berkarya</title>
+  <meta name="description" content="Artikel teknis lengkap dari tim engineering Project 28 tentang pemantauan getaran dan assessment struktur.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#artikel-detail-main" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="index.html#hero" class="brand-link" aria-label="PT Persada Muda Berkarya Beranda">
+        <img src="assets/img/logo_persada_wide.png" alt="Logo PT Persada Muda Berkarya" width="162" height="50" class="brand-logo-wide">
+      </a>
+
+      <nav class="pill-nav" aria-label="Navigasi utama">
+        <a href="index.html#tentang" class="nav-link">About</a>
+        <a href="index.html#portofolio" class="nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="nav-link">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="nav-link">Tim</a>
+        <a href="artikel.html" class="nav-link is-active">Artikel</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header-cta">Home</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+        <a href="index.html#tentang" class="mobile-nav-link">About</a>
+        <a href="index.html#portofolio" class="mobile-nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="mobile-nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="mobile-nav-link">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="mobile-nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="mobile-nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="mobile-nav-link">Tim</a>
+        <a href="artikel.html" class="mobile-nav-link">Artikel</a>
+        <a href="index.html" class="mobile-nav-cta">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="artikel-detail-main" class="section-light detail-main">
+    <div class="container">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="artikel.html">Artikel</a>
+        <span aria-hidden="true">/</span>
+        <span id="ad-crumb">Detail</span>
+      </nav>
+
+      <div class="detail-hero">
+        <span class="pill-kicker" id="ad-kicker">STANDAR TEKNIS</span>
+        <h1 class="detail-title" id="ad-title">Memahami Ambang Batas Getaran DIN 4150-3</h1>
+        <p class="detail-lead" id="ad-lead"></p>
+      </div>
+
+      <div class="detail-cover">
+        <img id="ad-img" src="assets/img/service_daq.jpg" alt="Ilustrasi artikel teknis Project 28" width="1200" height="640">
+      </div>
+
+      <div class="detail-article-full">
+        <article class="detail-card detail-prose" id="ad-body"></article>
+      </div>
+
+      <section class="detail-related" aria-label="Artikel teknis lainnya">
+        <h2 class="detail-section-title">Baca Artikel Lainnya</h2>
+        <div class="detail-related-grid" id="ad-other"></div>
+      </section>
+    </div>
+  </main>
+
+  <a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Chat WhatsApp Project 28">
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (() => {
+      const DATA = {
+        ppv: {
+          kicker: 'STANDAR TEKNIS · PARAMETER GETARAN',
+          title: 'Memahami Ambang Batas Getaran DIN 4150-3',
+          lead: 'Panduan membaca Peak Particle Velocity (PPV) dalam mm/s dari hasil sensor akselerometer untuk evaluasi keamanan struktur gedung dan jembatan.',
+          img: 'assets/img/service_daq.jpg',
+          sections: [
+            {
+              heading: 'Mengapa Memakai Kecepatan Partikel Puncak (PPV)?',
+              paras: [
+                'Sensor akselerometer lapangan umumnya mengukur percepatan getaran dalam satuan m/s² atau g. Namun standar internasional keamanan struktur bangunan seperti DIN 4150-3 merujuk pada kecepatan partikel puncak atau Peak Particle Velocity (PPV) dalam mm/s karena berkorelasi erat dengan tegangan regangan pada material konstruksi.',
+                'Melalui hubungan harmonik, percepatan puncak a dan frekuensi dominan f dikonversi menjadi PPV = a / (2πf). Karena f berada di penyebut, getaran berfrekuensi rendah pada tingkat percepatan yang sama akan menghasilkan PPV serta perpindahan yang jauh lebih besar.'
+              ],
+              inlineImg: {
+                src: 'assets/img/field_sensor_bridge.jpg',
+                alt: 'Pemasangan sensor akselerometer tri-axial pada struktur beton jembatan',
+                caption: 'Pemasangan sensor akselerometer pada elemen beton jembatan untuk pembacaan respons getaran.'
+              }
+            },
+            {
+              heading: 'Klasifikasi Batas Dasar Struktur',
+              paras: [
+                'DIN 4150-3 membagi ambang indikasi awal berdasarkan jenis bangunan: gedung industri dan komersial memiliki batas toleransi lebih tinggi dibanding gedung hunian/perkantoran maupun bangunan sensitif atau cagar budaya.',
+                'Dengan kombinasi sensor tri-axial dan analisis spektrum FFT, tim engineer dapat mengidentifikasi frekuensi dominan secara objektif sebagai dasar rekomendasi teknis.'
+              ]
+            }
+          ]
+        },
+        shms: {
+          kicker: 'TELEMETRI · SHMS',
+          title: 'Protokol Komunikasi Nirkabel untuk Monitoring Jembatan',
+          lead: 'Penerapan IEEE 802.11, Zigbee, dan LoRa pada jaringan sensor getaran untuk merekam respons struktur secara real-time tanpa mengganggu lalu lintas.',
+          img: 'assets/img/article_shm_protocol.jpg',
+          sections: [
+            {
+              heading: 'Tantangan Transmisi Data di Bentang Panjang',
+              paras: [
+                'Pemantauan struktur jembatan memerlukan komunikasi yang stabil antara node sensor di bentang utama dengan gateway maupun server analitik. Penarikan kabel terlalu panjang kerap terhambat kondisi lapangan, medan sungai, serta arus lalu lintas.',
+                'Project 28 memadukan beberapa protokol komunikasi sesuai kebutuhan aplikasi: IEEE 802.11 (Wi-Fi) untuk throughput waveform tinggi, Zigbee (IEEE 802.15.4) untuk jaringan lokal hemat daya, serta LoRa untuk transmisi jarak jauh.'
+              ],
+              inlineImg: {
+                src: 'assets/img/id_prj_ampera_lrt.jpg',
+                alt: 'Jembatan bentang panjang Ampera Palembang dengan lintasan beban dinamis',
+                caption: 'Pemantauan jembatan bentang panjang membutuhkan jaringan sensor sinkron tanpa mengganggu arus lalu lintas.'
+              }
+            },
+            {
+              heading: 'Sinkronisasi dan Keandalan Server',
+              paras: [
+                'Setiap node mengirim paket waktu yang tersinkronisasi agar analisis modal seperti OMA dan EMA mampu membaca beda fasa antar titik ukur secara presisi.'
+              ]
+            }
+          ]
+        },
+        ujivibrasi: {
+          kicker: 'METODE · PENGUJIAN',
+          title: 'Pengujian Vibrasi pada Struktur Bangunan',
+          lead: 'Bagaimana pengujian getaran mengidentifikasi frekuensi alami, rasio redaman, dan indikasi penurunan kekakuan struktur.',
+          img: 'assets/img/article_uji_vibrasi.jpg',
+          sections: [
+            {
+              heading: 'Mendeteksi Masalah Struktural Sejak Dini',
+              paras: [
+                'Getaran yang berlebihan atau tidak wajar pada gedung, jembatan, dan mesin industri sering menjadi tanda awal keausan material, ketidaksesuaian beban dinamis, atau perubahan kekakuan elemen struktur.',
+                'Pengujian dilakukan memakai instrumen modern baik dalam kondisi operasional normal (ambient) maupun skenario beban kendaraan terkontrol.'
+              ],
+              inlineImg: {
+                src: 'assets/img/team_field_engineers.jpg',
+                alt: 'Tim engineer Project 28 memantau sinyal getaran jembatan di lapangan',
+                caption: 'Tim engineer memantau akuisisi data getaran secara langsung saat pengujian struktur berlangsung.'
+              }
+            },
+            {
+              heading: 'Output Evaluasi & Rekomendasi',
+              paras: [
+                'Dari rekaman respons dinamis, tim mengekstrak frekuensi alami dan rasio redaman struktur untuk dibandingkan terhadap nilai desain teoritik sebagai dasar perencanaan pemeliharaan maupun perkuatan.'
+              ]
+            }
+          ]
+        },
+        vibrationmeter: {
+          kicker: 'INSTRUMEN · ALAT UKUR',
+          title: 'Vibration Meter: Alat Penting Mengukur Getaran',
+          lead: 'Mengenal tiga besaran utama pada alat ukur getaran: akselerasi, kecepatan, dan perpindahan, serta penggunaannya di lapangan.',
+          img: 'assets/img/article_vibration_meter.jpg',
+          sections: [
+            {
+              heading: 'Tiga Besaran Utama Pengukuran Getaran',
+              paras: [
+                'Alat ukur getaran membaca tiga parameter yang saling terhubung oleh frekuensi: akselerasi (m/s² atau g), kecepatan (mm/s), dan perpindahan atau displacement (µm atau mm).',
+                'Akselerasi sangat peka pada rentang frekuensi tinggi seperti keausan bantalan dan ketidakseimbangan mesin; kecepatan dipakai sebagai indikator energi getaran serta standar keamanan bangunan; sedangkan perpindahan relevan pada osilasi frekuensi rendah seperti simpangan gedung tinggi.'
+              ],
+              inlineImg: {
+                src: 'assets/img/service_sensor.jpg',
+                alt: 'Modul elektronik sensor akselerometer dan pengkondisi sinyal Project 28',
+                caption: 'Perangkat keras sensor dan modul akuisisi untuk pembacaan akselerasi, kecepatan, serta perpindahan.'
+              }
+            },
+            {
+              heading: 'Pemilihan Satuan & Konversi',
+              paras: [
+                'Melalui kalkulator konversi harmonik standar seperti metode Hansford Sensors, pembacaan akselerometer dapat dikonversi langsung menjadi kecepatan (PPV) maupun simpangan tanpa pengulangan pengukuran.'
+              ]
+            }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = DATA[params.get('slug')] ? params.get('slug') : 'ppv';
+      const item = DATA[slug];
+
+      document.title = `${item.title} | Artikel Project 28`;
+      document.getElementById('ad-crumb').textContent = item.title;
+      document.getElementById('ad-kicker').textContent = item.kicker;
+      document.getElementById('ad-title').textContent = item.title;
+      document.getElementById('ad-lead').textContent = item.lead;
+      const imgEl = document.getElementById('ad-img');
+      imgEl.src = item.img;
+      imgEl.alt = item.title;
+
+      const bodyEl = document.getElementById('ad-body');
+      item.sections.forEach((sec) => {
+        const h3 = document.createElement('h3');
+        h3.textContent = sec.heading;
+        bodyEl.appendChild(h3);
+        sec.paras.forEach((t) => {
+          const p = document.createElement('p');
+          p.textContent = t;
+          bodyEl.appendChild(p);
+        });
+        if (sec.inlineImg) {
+          const fig = document.createElement('figure');
+          fig.className = 'detail-inline-figure';
+          const im = document.createElement('img');
+          im.src = sec.inlineImg.src;
+          im.alt = sec.inlineImg.alt;
+          im.loading = 'lazy';
+          const cap = document.createElement('figcaption');
+          cap.textContent = sec.inlineImg.caption;
+          fig.appendChild(im);
+          fig.appendChild(cap);
+          bodyEl.appendChild(fig);
+        }
+      });
+
+      const otherEl = document.getElementById('ad-other');
+      Object.entries(DATA).filter(([k]) => k !== slug).forEach(([k, art]) => {
+        const a = document.createElement('a');
+        a.className = 'detail-related-link';
+        a.href = `artikel-detail.html?slug=${k}`;
+        a.innerHTML = `<span>${art.kicker}</span><strong>${art.title}</strong>`;
+        otherEl.appendChild(a);
+      });
+    })();
+  </script>
+  <script src="nav.js"></script>
+</body>
+</html>

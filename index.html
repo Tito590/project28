@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 28 | PT Persada Muda Berkarya - Assessment Struktur &amp; Uji Getaran</title>
+  <meta name="description" content="PT Persada Muda Berkarya (Project 28): solusi sensor akselerometer tri-axial, pemantauan getaran struktur (SHMS), pengujian dinamis jembatan dan gedung, serta sewa alat mulai Rp 10 juta.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.0-beta.21/bundled/locomotive-scroll.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- FLOATING BILDORA HEADER (ELONGATED PERSADA LOGO ONLY) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link" aria-label="PT Persada Muda Berkarya Beranda">
+        <img src="assets/img/logo_persada_wide.png" alt="Logo PT Persada Muda Berkarya" width="162" height="50" class="brand-logo-wide">
+      </a>
+
+      <nav class="pill-nav" aria-label="Navigasi utama">
+        <a href="#tentang" class="nav-link">About</a>
+        <a href="#portofolio" class="nav-link">Portofolio</a>
+        <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#sewa-alat" class="nav-link">Sewa Alat</a>
+        <a href="#vertical-showcase" class="nav-link">Proyek</a>
+        <a href="#kalkulator" class="nav-link">Kalkulator</a>
+        <a href="#fasilitas" class="nav-link">Tim</a>
+        <a href="#artikel" class="nav-link">Artikel</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#hero" class="btn-header-cta">Home</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+        <a href="#tentang" class="mobile-nav-link">About</a>
+        <a href="#portofolio" class="mobile-nav-link">Portofolio</a>
+        <a href="#layanan" class="mobile-nav-link">Layanan</a>
+        <a href="#sewa-alat" class="mobile-nav-link">Sewa Alat</a>
+        <a href="#vertical-showcase" class="mobile-nav-link">Proyek</a>
+        <a href="#kalkulator" class="mobile-nav-link">Kalkulator</a>
+        <a href="#fasilitas" class="mobile-nav-link">Tim</a>
+        <a href="#artikel" class="mobile-nav-link">Artikel</a>
+        <a href="#hero" class="mobile-nav-cta">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION: 10-SECOND VIBRATION TESTING VIDEO -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="assets/img/hero_bridge_arch.jpg"
+          alt="Struktur gedung beton dan jembatan cable-stayed objek assessment Project 28"
+          width="1440"
+          height="900"
+          fetchpriority="high"
+          class="hero-poster"
+        >
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/img/hero_bridge_arch.jpg"
+          width="1280"
+          height="720"
+          aria-hidden="true"
+        >
+          <source src="assets/video/hero_vibration.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-meta">PT PERSADA MUDA BERKARYA · START FROM RP 10 JT</p>
+        <h1 id="hero-title" class="hero-title blur-reveal">Spesialis Assessment Bangunan &amp; Uji Getaran.</h1>
+        <p class="hero-subtitle blur-reveal">
+          Solusi sensor akselerometer tri-axial, akuisisi data presisi, dan layanan sewa alat standar DIN 4150-3 / ISO 2631.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#sewa-alat" class="btn-bildora btn-bildora-white">
+            <span>Sewa Alat</span>
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT + BILDORA 3D CONCAVE AUTO-CYLINDER SLIDER + LIVE MOVING WAVEFORM -->
+    <section class="section-light about-section" id="tentang" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">TENTANG PROJECT 28</span>
+          <h2 id="about-title" class="section-heading blur-reveal">
+            Mengukur Getaran dengan <span class="font-editorial">Presisi Tinggi.</span>
+          </h2>
+          <p class="section-lead blur-reveal">
+            PT Persada Muda Berkarya menghadirkan teknologi pemantauan struktur (SHMS) dan tim engineer lapangan berpengalaman untuk jembatan, gedung bertingkat, rumah, hingga fasilitas energi.
+          </p>
+        </div>
+      </div>
+
+      <div class="cylinder-viewport" id="cylinder-viewport" role="region" aria-label="Galeri arsitektur dan instrumentasi Project 28">
+        <div class="cylinder-rotator" id="cylinder-rotator">
+          <div class="cylinder-col" style="transform: rotateY(0deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/service_construction.jpg" alt="Struktur jembatan modern" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/gallery_arch_4.jpg" alt="Jembatan cable-stayed" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="cylinder-col" style="transform: rotateY(30deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/field_sensor_bridge.jpg" alt="Sensor akselerometer pada beton jembatan" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/service_bridge.jpg" alt="Pylon jembatan cable-stayed" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="cylinder-col" style="transform: rotateY(60deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/team_field_engineers.jpg" alt="Tim engineer mengukur getaran" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/service_sensor.jpg" alt="Panel rangkaian sensor akuisisi" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="cylinder-col" style="transform: rotateY(90deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/hero_minimalist_arch.jpg" alt="Arsitektur gedung beton dan kaca" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/service_daq.jpg" alt="Osiloskop sinyal getaran" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="cylinder-col" style="transform: rotateY(120deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/gallery_arch_1.jpg" alt="Struktur bangunan komersial" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/gallery_arch_5.jpg" alt="Perakitan modul mikroelektronika sensor" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="cylinder-col" style="transform: rotateY(150deg);">
+            <figure class="cyl-card cyl-front"><img src="assets/img/gallery_arch_2.jpg" alt="Struktur jembatan bentang panjang" width="260" height="370" loading="lazy" decoding="async"></figure>
+            <figure class="cyl-card cyl-back"><img src="assets/img/hero_bridge_arch.jpg" alt="Gedung dan jembatan assessment struktur" width="260" height="370" loading="lazy" decoding="async"></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="kpi-grid reveal-up" aria-label="Rekam jejak terverifikasi Project 28">
+          <div class="kpi-item">
+            <p class="kpi-value">7+</p>
+            <p class="kpi-label">Tahun Pengalaman</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value">4+</p>
+            <p class="kpi-label">Jenis Sensor Tersedia</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value">100+</p>
+            <p class="kpi-label">Partner &amp; Customer</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value">Rp 10 Jt</p>
+            <p class="kpi-label">Mulai Sewa Alat</p>
+          </div>
+        </div>
+
+        <!-- Dedicated About & Visi Misi Block -->
+        <div class="about-vision-grid reveal-up" id="visi-misi" aria-label="Profil, Visi, dan Misi PT Persada Muda Berkarya">
+          <article class="vision-card vision-card-about">
+            <span class="vision-eyebrow">PROFIL PERUSAHAAN</span>
+            <h3 class="vision-title">Dari Riset Akselerometer ke Implementasi Nyata.</h3>
+            <p class="vision-text">
+              PT Persada Muda Berkarya (Project 28) berfokus pada jasa assessment struktur bangunan mulai dari gedung bertingkat, jembatan bentang panjang, rumah tinggal, hingga sistem pemantauan IoT industri dengan tim ahli di bidang perangkat keras, embedded system, dan analitik data.
+            </p>
+          </article>
+
+          <article class="vision-card">
+            <span class="vision-eyebrow">VISI KAMI</span>
+            <h3 class="vision-title">Mitra Tepercaya Pemantauan Struktur Indonesia.</h3>
+            <p class="vision-text">
+              Menjadi perusahaan rekayasa instrumentasi dan assessment getaran struktur yang presisi, mandiri dalam teknologi sensor, serta menjadi acuan keselamatan konstruksi dan industri nasional.
+            </p>
+          </article>
+
+          <article class="vision-card">
+            <span class="vision-eyebrow">MISI KAMI</span>
+            <h3 class="vision-title">Akurasi Lapangan, Standar Global, Solusi Fleksibel.</h3>
+            <ul class="mission-list">
+              <li>Melaksanakan pengujian dinamis dan pemantauan getaran terstandar sesuai DIN 4150-3, ISO 2631, dan ISO 10816.</li>
+              <li>Mengembangkan sensor akselerometer tri-axial dan platform akuisisi data IoT yang andal untuk berbagai medan lapangan.</li>
+              <li>Menyediakan skema layanan lengkap mulai sewa alat hingga survei, pengujian sensor, dan presentasi hasil teknis.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Animated Live Accelerometer Waveform Divider -->
+        <div class="wave-divider" aria-hidden="true">
+          <span class="wave-tag">ACCELEROMETER SIGNAL // SHMS</span>
+          <canvas id="accel-wave-canvas" class="wave-canvas" width="520" height="54"></canvas>
+          <span class="wave-tag">DIN 4150-3</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO: FULL INDONESIA GMAPS ONLY + POPUP OUTSIDE MAP ON PIN CLICK -->
+    <section class="section-light portfolio-section" id="portofolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">PORTOFOLIO &amp; SEBARAN PROYEK</span>
+          <h2 id="portfolio-title" class="section-heading blur-reveal">
+            Jangkauan Pengujian &amp; Prototipe di Indonesia.
+          </h2>
+          <p class="section-lead blur-reveal">
+            Klik titik lokasi pada peta Indonesia di bawah untuk melihat pekerjaan yang dikerjakan beserta dokumentasi gambarnya.
+          </p>
+        </div>
+
+        <div class="indonesia-map-shell reveal-up">
+          <div id="indonesia-map" class="indonesia-leaflet-map" role="region" aria-label="Peta Google Maps seluruh Indonesia dengan titik proyek dan prototipe Project 28"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION LAYANAN: UNIFORM 3-COL EDITORIAL (SESUAI PROJECT28.ID) -->
+    <section class="section-light services-editorial-section" id="layanan" aria-labelledby="services-editorial-title">
+      <div class="container">
+        <div class="services-split-header">
+          <h2 id="services-editorial-title" class="services-editorial-heading blur-reveal">
+            Solusi Lengkap.<br>
+            <span class="font-editorial-italic">Eksekusi Presisi.</span>
+          </h2>
+          <div class="services-split-right">
+            <p class="services-split-desc blur-reveal">
+              Layanan resmi Project 28 mencakup pemasangan sensor vibrasi, pengujian getaran struktur maupun mesin, hingga pengambilan data getaran akurat dan terstandar.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-uniform-grid">
+          <article class="service-portrait-card reveal-up">
+            <div class="service-portrait-img">
+              <img src="assets/img/field_sensor_bridge.jpg" alt="Pemasangan sensor vibrasi pada struktur jembatan dan gedung" width="420" height="315" loading="lazy" decoding="async">
+            </div>
+            <div class="service-portrait-meta">
+              <h3>Pemasangan Sensor Vibrasi</h3>
+              <span>/01</span>
+            </div>
+            <p class="service-portrait-note">
+              Pemasangan sensor oleh tenaga ahli pada titik optimal gedung, jembatan, mesin produksi, beserta konfigurasi sistem akuisisi data dan verifikasi kualitas sinyal.
+            </p>
+          </article>
+
+          <article class="service-portrait-card reveal-up">
+            <div class="service-portrait-img">
+              <img src="assets/img/id_prj_barelang.jpg" alt="Layanan pengujian getaran struktur jembatan bentang panjang Indonesia" width="420" height="315" loading="lazy" decoding="async">
+            </div>
+            <div class="service-portrait-meta">
+              <h3>Layanan Pengujian Getaran</h3>
+              <span>/02</span>
+            </div>
+            <p class="service-portrait-note">
+              Evaluasi respons dinamis, frekuensi alami, rasio redaman, dan deteksi dini ketidakwajaran getaran pada gedung, jembatan, serta peralatan industri.
+            </p>
+          </article>
+
+          <article class="service-portrait-card reveal-up">
+            <div class="service-portrait-img">
+              <img src="assets/img/service_daq.jpg" alt="Pengambilan data getaran presisi menggunakan instrumen DAQ" width="420" height="315" loading="lazy" decoding="async">
+            </div>
+            <div class="service-portrait-meta">
+              <h3>Pengambilan Data Getaran</h3>
+              <span>/03</span>
+            </div>
+            <p class="service-portrait-note">
+              Akuisisi data getaran presisi dengan peralatan terkalibrasi untuk mendukung evaluasi kinerja struktur, kondisi mesin, dan pengambilan keputusan teknis.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION ALUR LAYANAN (FOCUSED 4-STEP FIELD TIMELINE) -->
+    <section class="section-light timeline-section" id="alur-layanan" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">ALUR LAYANAN LAPANGAN</span>
+          <h2 id="workflow-title" class="section-heading blur-reveal">
+            Tahapan Pekerjaan dari Lapangan ke Hasil.
+          </h2>
+          <p class="section-lead blur-reveal">
+            Proses terstruktur mulai mobilisasi tim engineer, assessment titik ukur, pengujian sensor, hingga presentasi hasil akhir.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper" id="timeline-wrapper">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+
+          <div class="timeline-row timeline-left" data-timeline-item>
+            <div class="timeline-slot">
+              <article class="timeline-card reveal-up">
+                <div class="timeline-card-img">
+                  <img src="assets/img/team_field_engineers.jpg" alt="Tim engineer Project 28 tiba di lokasi lapangan" width="480" height="270" loading="lazy" decoding="async">
+                </div>
+                <p class="timeline-kicker">TAHAP 01 · MOBILISASI</p>
+                <h3 class="timeline-title">Tim Datang ke Lapangan</h3>
+                <p class="timeline-desc">
+                  Engineer Project 28 turun langsung ke lokasi gedung, jembatan, atau fasilitas industri membawa perangkat terkalibrasi lengkap.
+                </p>
+              </article>
+            </div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div class="timeline-row timeline-right" data-timeline-item>
+            <div class="timeline-spacer" aria-hidden="true"></div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-slot">
+              <article class="timeline-card reveal-up">
+                <div class="timeline-card-img">
+                  <img src="assets/img/hero_minimalist_arch.jpg" alt="Assessment struktur gedung dan penentuan titik ukur" width="480" height="270" loading="lazy" decoding="async">
+                </div>
+                <p class="timeline-kicker">TAHAP 02 · SURVEI &amp; PEMETAAN</p>
+                <h3 class="timeline-title">Assessment Gedung &amp; Struktur</h3>
+                <p class="timeline-desc">
+                  Inspeksi awal kondisi elemen struktur serta penentuan titik nodal optimal untuk penempatan sensor akselerometer tri-axial.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="timeline-row timeline-left" data-timeline-item>
+            <div class="timeline-slot">
+              <article class="timeline-card reveal-up">
+                <div class="timeline-card-img">
+                  <img src="assets/img/field_sensor_bridge.jpg" alt="Pemasangan dan pengujian menggunakan sensor akselerometer" width="480" height="270" loading="lazy" decoding="async">
+                </div>
+                <p class="timeline-kicker">TAHAP 03 · AKUISISI DATA</p>
+                <h3 class="timeline-title">Pengujian Menggunakan Sensor</h3>
+                <p class="timeline-desc">
+                  Pemasangan node sensor dan perekaman data getaran (ambient vibration, OMA/EMA, dan uji beban) secara real-time dan sinkron.
+                </p>
+              </article>
+            </div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div class="timeline-row timeline-right" data-timeline-item>
+            <div class="timeline-spacer" aria-hidden="true"></div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-slot">
+              <article class="timeline-card reveal-up">
+                <div class="timeline-card-img">
+                  <img src="assets/img/service_daq.jpg" alt="Analisis waveform dan presentasi hasil pengujian" width="480" height="270" loading="lazy" decoding="async">
+                </div>
+                <p class="timeline-kicker">TAHAP 04 · PELAPORAN RESMI</p>
+                <h3 class="timeline-title">Presentasi Hasil &amp; Rekomendasi</h3>
+                <p class="timeline-desc">
+                  Pengolahan spektrum frekuensi FFT, evaluasi ambang batas DIN 4150-3 / ISO 2631, serta pemaparan hasil teknis kepada klien.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION PERSEWAAN ALAT (DEDICATED VERTICAL CARDS: IMAGE + SHORT INFO + SEWA ALAT BUTTON) -->
+    <section class="section-light rental-section" id="sewa-alat" aria-labelledby="rental-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">PERSEWAAN ALAT</span>
+          <h2 id="rental-title" class="section-heading blur-reveal">
+            Unit Sensor &amp; Paket Sewa Lapangan.
+          </h2>
+          <p class="section-lead blur-reveal">
+            Pilih penyewaan perangkat mandiri mulai Rp 10 juta atau paket lengkap bersama tim engineer mulai Rp 12 juta.
+          </p>
+        </div>
+
+        <div class="rental-vertical-grid">
+          <article class="rental-vertical-card reveal-up">
+            <div class="rental-img-wrap">
+              <img src="assets/img/field_sensor_bridge.jpg" alt="Paket sewa alat akselerometer mandiri Project 28" width="320" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="rental-body">
+              <p class="rental-price">MULAI RP 10 JUTA</p>
+              <h3 class="rental-title">Sewa Alat Saja</h3>
+              <p class="rental-desc">
+                Paket sensor akselerometer tri-axial terkalibrasi lengkap dengan kabel lapangan dan unit akuisisi siap pakai.
+              </p>
+              <a href="sewa-detail.html?alat=sewa-alat" class="btn-bildora btn-bildora-dark rental-btn">
+                <span>Sewa Alat</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="rental-vertical-card reveal-up">
+            <div class="rental-img-wrap">
+              <img src="assets/img/team_field_engineers.jpg" alt="Paket sewa alat plus jasa tim engineer lapangan" width="320" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="rental-body">
+              <p class="rental-price">MULAI RP 12 JUTA</p>
+              <h3 class="rental-title">Sewa Alat + Jasa Tim</h3>
+              <p class="rental-desc">
+                Perangkat lengkap beserta tim engineer ke lapangan, akuisisi data, analisis standar, hingga presentasi hasil.
+              </p>
+              <a href="sewa-detail.html?alat=paket-tim" class="btn-bildora btn-bildora-dark rental-btn">
+                <span>Sewa Alat</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="rental-vertical-card reveal-up">
+            <div class="rental-img-wrap">
+              <img src="assets/img/service_daq.jpg" alt="Unit Data Acquisition Multi-Channel untuk uji beban dinamis" width="320" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="rental-body">
+              <p class="rental-price">MULTI-CHANNEL DAQ</p>
+              <h3 class="rental-title">Unit DAQ Jembatan</h3>
+              <p class="rental-desc">
+                Sistem perekam multi-titik sinkron untuk pengujian beban dinamis, frekuensi natural, dan mode shape (OMA/EMA).
+              </p>
+              <a href="sewa-detail.html?alat=daq-jembatan" class="btn-bildora btn-bildora-dark rental-btn">
+                <span>Sewa Alat</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="rental-vertical-card reveal-up">
+            <div class="rental-img-wrap">
+              <img src="assets/img/service_sensor.jpg" alt="Node sensor SHMS IoT untuk pemantauan jangka panjang" width="320" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="rental-body">
+              <p class="rental-price">SHMS &amp; IOT NODE</p>
+              <h3 class="rental-title">Sensor Monitoring IoT</h3>
+              <p class="rental-desc">
+                Node sensor nirkabel untuk pemantauan getaran gedung bertingkat, fasilitas energi, hingga kandang dan mesin industri.
+              </p>
+              <a href="sewa-detail.html?alat=sensor-iot" class="btn-bildora btn-bildora-dark rental-btn">
+                <span>Sewa Alat</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BILDORA PINNED FULL-BLEED SCROLL-DRIVEN SHOWCASE ("PROYEK & METODOLOGI") -->
+    <section class="section-dark vprojects-section" id="vertical-showcase" aria-labelledby="vslider-title">
+      <div class="container vprojects-intro">
+        <div class="section-header-center section-header-dark">
+          <span class="pill-kicker">PROYEK &amp; METODOLOGI</span>
+          <h2 id="vslider-title" class="section-heading heading-dark blur-reveal">
+            Dibangun dengan Presisi. <span class="font-editorial">Teruji di Lapangan.</span>
+          </h2>
+          <p class="section-lead lead-dark blur-reveal">
+            Rekam jejak pengujian getaran dan assessment struktur di berbagai wilayah Indonesia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Scroll-Locked Viewport: scroll stays pinned while images crossfade/scale inside -->
+      <div class="vprojects-track-outer" id="vprojects-track-outer">
+        <div class="vprojects-sticky" id="vprojects-sticky">
+          <article class="vp-slide is-active" data-vp-index="0">
+            <img src="assets/img/id_prj_ampera_lrt.jpg" alt="Jembatan Ampera Palembang dan lintasan LRT Sumatera Selatan" width="1440" height="960" loading="lazy" decoding="async" class="vp-img">
+            <div class="vp-scrim" aria-hidden="true"></div>
+            <div class="vp-overlay">
+              <span class="vp-num">01</span>
+              <h3 class="vp-title">Dynamic Loading Test Jembatan Ampera</h3>
+              <p class="vp-desc">
+                Identifikasi frekuensi natural dan mode shape getar di Palembang (2021) menggunakan jaringan sensor akselerometer melalui metode OMA dan EMA dengan eksitasi beban kendaraan.
+              </p>
+            </div>
+          </article>
+
+          <article class="vp-slide" data-vp-index="1">
+            <img src="assets/img/id_prj_suramadu.jpg" alt="Jembatan Suramadu Jawa Timur sebagai referensi bentang panjang Indonesia" width="1440" height="1060" loading="lazy" decoding="async" class="vp-img">
+            <div class="vp-scrim" aria-hidden="true"></div>
+            <div class="vp-overlay">
+              <span class="vp-num">02</span>
+              <h3 class="vp-title">Uji Statik &amp; Dinamis Jembatan BSD</h3>
+              <p class="vp-desc">
+                Evaluasi struktur atas jembatan di Tangerang (2024) melalui pengukuran lendutan, regangan, dan respons getaran dinamis terhadap kriteria teoritik dan standar teknis nasional.
+              </p>
+            </div>
+          </article>
+
+          <article class="vp-slide" data-vp-index="2">
+            <img src="assets/img/id_prj_mrt_elevated.jpg" alt="Struktur viaduct transportasi layang di Indonesia" width="1440" height="808" loading="lazy" decoding="async" class="vp-img">
+            <div class="vp-scrim" aria-hidden="true"></div>
+            <div class="vp-overlay">
+              <span class="vp-num">03</span>
+              <h3 class="vp-title">Akuisisi Dinamis Viaduct &amp; Koridor Rel</h3>
+              <p class="vp-desc">
+                Pemantauan respons getaran struktur beton prategang dan jembatan layang terhadap beban operasional menggunakan sistem akuisisi multi-channel tersinkronisasi.
+              </p>
+            </div>
+          </article>
+
+          <article class="vp-slide" data-vp-index="3">
+            <img src="assets/img/id_prj_scbd_jakarta.jpg" alt="Gedung bertingkat dan kawasan komersial SCBD Jakarta Indonesia" width="1440" height="810" loading="lazy" decoding="async" class="vp-img">
+            <div class="vp-scrim" aria-hidden="true"></div>
+            <div class="vp-overlay">
+              <span class="vp-num">04</span>
+              <h3 class="vp-title">Studi Getaran Gedung Tinggi &amp; EHTFS Pertamina</h3>
+              <p class="vp-desc">
+                Evaluasi gangguan getaran dan kebisingan di sekitar fasilitas flare stack Pertamina serta assessment gedung bertingkat berdasarkan standar kenyamanan dan keamanan struktur.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DARK OBSIDIAN: HANSFORD SENSORS VIBRATION CALCULATOR + PREMIUM EDITORIAL PEOPLE -->
+    <section class="section-dark obsidian-section" id="kalkulator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-header-center section-header-dark">
+          <span class="pill-kicker">KALKULATOR GETARAN · HANSFORD SENSORS MODEL</span>
+          <h2 id="calc-title" class="section-heading heading-dark blur-reveal">
+            Konversi Getaran &amp; Evaluasi <span class="font-editorial-italic">Standar Teknik.</span>
+          </h2>
+          <p class="section-lead lead-dark blur-reveal">
+            Konversi harmonik real-time antara Frekuensi (Hz/CPM), Akselerasi, Kecepatan (Velocity), dan Perpindahan (Displacement) mengacu pada metode
+            <a href="https://hansfordsensors.com/tools-resources/vibration-calculator/" target="_blank" rel="noopener noreferrer" class="calc-source-link">Hansford Sensors Vibration Calculator</a>
+            beserta evaluasi batas DIN 4150-3.
+          </p>
+        </div>
+
+        <div class="calc-card reveal-up">
+          <form class="calc-form" id="calc-form" novalidate>
+            <div class="calc-topbar">
+              <div class="calc-presets" role="group" aria-label="Contoh skenario pengukuran">
+                <span class="preset-label">Skenario:</span>
+                <button type="button" class="preset-btn" data-g="0.0153" data-freq="8" data-cat="commercial">Jembatan (8 Hz, 0.15 m/s²)</button>
+                <button type="button" class="preset-btn" data-g="0.0082" data-freq="12" data-cat="residential">Gedung Hunian (12 Hz, 0.08 m/s²)</button>
+                <button type="button" class="preset-btn" data-g="0.35" data-freq="25" data-cat="commercial">Mesin Industri (25 Hz, 0.35 g)</button>
+              </div>
+
+              <div class="unit-tabs" role="group" aria-label="Pilih sistem satuan">
+                <button type="button" class="unit-tab is-active" id="unit-metric" data-unit="metric" aria-pressed="true">Metric (SI)</button>
+                <button type="button" class="unit-tab" id="unit-imperial" data-unit="imperial" aria-pressed="false">Imperial</button>
+              </div>
+            </div>
+
+            <div class="calc-freq-row">
+              <div class="field-group">
+                <label for="calc-hz" class="field-label">FREKUENSI (Hz)</label>
+                <input type="number" id="calc-hz" step="0.1" min="0.1" value="8" class="field-input field-input-dark mono-num">
+              </div>
+
+              <div class="field-group">
+                <label for="calc-cpm" class="field-label">SIKLUS PER MENIT (CPM)</label>
+                <input type="number" id="calc-cpm" step="1" min="6" value="480" class="field-input field-input-dark mono-num">
+              </div>
+
+              <div class="field-group">
+                <label for="calc-cat" class="field-label">STANDAR ACUAN (DIN 4150-3)</label>
+                <select id="calc-cat" name="category" class="field-input field-input-dark">
+                  <option value="commercial">Gedung Industri &amp; Komersial (20 mm/s)</option>
+                  <option value="residential">Gedung Hunian &amp; Perkantoran (5 mm/s)</option>
+                  <option value="heritage">Struktur Sensitif / Cagar Budaya (3 mm/s)</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="calc-instruction">
+              Ubah angka pada salah satu kotak di bawah (akselerasi, kecepatan, atau perpindahan) untuk menghitung nilai konversi lainnya secara otomatis.
+            </p>
+
+            <div class="calc-hansford-grid">
+              <div class="calc-param-col">
+                <h3 class="calc-col-title">Acceleration</h3>
+                <div class="field-group">
+                  <label for="calc-acc-g" class="field-label">Acceleration (<span data-unit-lbl="g">g</span>)</label>
+                  <input type="number" id="calc-acc-g" step="any" min="0" value="0.0153" class="field-input field-input-dark mono-num" data-calc-field="acc_g">
+                </div>
+                <div class="field-group">
+                  <label for="calc-acc-mms2" class="field-label">Acceleration (<span id="lbl-acc-small">mm/sec²</span>)</label>
+                  <input type="number" id="calc-acc-mms2" step="any" min="0" value="150.0" class="field-input field-input-dark mono-num" data-calc-field="acc_small">
+                </div>
+                <div class="field-group">
+                  <label for="calc-acc-ms2" class="field-label">Acceleration (<span id="lbl-acc-large">m/sec²</span>)</label>
+                  <input type="number" id="calc-acc-ms2" step="any" min="0" value="0.150" class="field-input field-input-dark mono-num" data-calc-field="acc_large">
+                </div>
+              </div>
+
+              <div class="calc-param-col">
+                <h3 class="calc-col-title">Velocity</h3>
+                <div class="field-group">
+                  <label for="calc-vel-mms" class="field-label">Velocity (<span id="lbl-vel-small">mm/sec</span>)</label>
+                  <input type="number" id="calc-vel-mms" step="any" min="0" value="2.98" class="field-input field-input-dark mono-num" data-calc-field="vel_small">
+                </div>
+                <div class="field-group">
+                  <label for="calc-vel-ms" class="field-label">Velocity (<span id="lbl-vel-large">m/sec</span>)</label>
+                  <input type="number" id="calc-vel-ms" step="any" min="0" value="0.003" class="field-input field-input-dark mono-num" data-calc-field="vel_large">
+                </div>
+                <div class="metric-tile calc-din-tile">
+                  <span class="metric-label">PPV DIN 4150-3 (0-PEAK)</span>
+                  <strong class="metric-value mono-num" id="out-ppv">2.98 mm/s</strong>
+                </div>
+              </div>
+
+              <div class="calc-param-col">
+                <h3 class="calc-col-title">Displacement</h3>
+                <div class="field-group">
+                  <label for="calc-disp-um" class="field-label">Displacement (<span id="lbl-disp-small">µm</span>)</label>
+                  <input type="number" id="calc-disp-um" step="any" min="0" value="59.4" class="field-input field-input-dark mono-num" data-calc-field="disp_small">
+                </div>
+                <div class="field-group">
+                  <label for="calc-disp-mm" class="field-label">Displacement (<span id="lbl-disp-large">mm</span>)</label>
+                  <input type="number" id="calc-disp-mm" step="any" min="0" value="0.059" class="field-input field-input-dark mono-num" data-calc-field="disp_large">
+                </div>
+                <div class="metric-tile calc-din-tile">
+                  <span class="metric-label">RASIO AMBANG BATAS</span>
+                  <strong class="metric-value mono-num" id="out-ratio">14.9%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button type="submit" class="btn-bildora btn-bildora-accent">Konversi &amp; Evaluasi</button>
+              <button type="button" class="btn-bildora btn-bildora-outline" id="calc-reset">Reset</button>
+              <div class="status-inline" id="out-status-box" aria-live="polite">
+                <span class="status-badge status-safe" id="out-status-badge">AMAN DI BAWAH BATAS</span>
+                <span class="status-desc" id="out-status-desc">Di bawah batas indikasi awal 20 mm/s.</span>
+              </div>
+            </div>
+
+            <div class="calc-feedback" id="calc-error" role="alert" hidden></div>
+          </form>
+        </div>
+
+        <!-- PREMIUM EDITORIAL PEOPLE & LEADERSHIP SECTION -->
+        <div class="people-block" id="fasilitas">
+          <div class="ink-people-head">
+            <h2 class="ink-people-title blur-reveal">
+              Engineer di Balik <span class="ink-muted">Setiap Data</span>
+            </h2>
+            <div class="ink-people-aside">
+              <p>Keahlian berbeda. Satu komitmen pada data getaran yang akurat.</p>
+              <a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="ink-people-link">Hubungi Tim <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+
+          <div class="ink-people-grid">
+            <article class="ink-person reveal-up">
+              <img src="assets/img/team_rauzan_portrait.jpg" alt="Rauzan Fikri M., S.T., M.T." width="720" height="880" loading="lazy" decoding="async">
+              <div class="ink-person-meta">
+                <h3>Rauzan Fikri M.</h3>
+                <p>CEO / Hardware Design</p>
+              </div>
+            </article>
+            <article class="ink-person reveal-up">
+              <img src="assets/img/team_pandy_portrait.jpg" alt="Pandy Aldrige S." width="720" height="880" loading="lazy" decoding="async">
+              <div class="ink-person-meta">
+                <h3>Pandy Aldrige S.</h3>
+                <p>Embedded Programming</p>
+              </div>
+            </article>
+            <article class="ink-person reveal-up">
+              <img src="assets/img/team_yoga_portrait.jpg" alt="Yoga Saputra H.K." width="720" height="880" loading="lazy" decoding="async">
+              <div class="ink-person-meta">
+                <h3>Yoga Saputra H.K.</h3>
+                <p>Software Development</p>
+              </div>
+            </article>
+            <article class="ink-person reveal-up">
+              <img src="assets/img/team_field_engineers.jpg" alt="Tim lapangan Project 28 saat pengukuran jembatan" width="720" height="880" loading="lazy" decoding="async">
+              <div class="ink-person-meta">
+                <h3>Tim Lapangan</h3>
+                <p>Instalasi / Pengukuran</p>
+              </div>
+            </article>
+          </div>
+
+          
+    </section>
+
+    <!-- TESTIMONI (PLACEHOLDER: ganti kutipan dengan testimoni klien asli yang sudah disetujui) -->
+    <section class="section-light testimonial-section" id="testimoni" aria-labelledby="testimonial-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">TESTIMONI</span>
+          <h2 id="testimonial-title" class="section-heading blur-reveal">
+            Dipercaya untuk <span class="font-editorial">Struktur Penting.</span>
+          </h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial-card reveal-up">
+            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>
+              Tim datang tepat waktu, pemasangan sensor rapi, dan hasil frekuensi natural jembatan dipresentasikan dengan jelas sehingga mudah kami tindak lanjuti.
+            </blockquote>
+            <figcaption>
+              <strong>Tim Teknis Pengujian Jembatan</strong>
+              <span>Dynamic Loading Test, Palembang 2021</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card reveal-up">
+            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>
+              Data lendutan, regangan, dan getaran tersaji lengkap dalam satu laporan. Perbandingan dengan nilai teoritik membantu proses evaluasi struktur.
+            </blockquote>
+            <figcaption>
+              <strong>Pengawas Proyek Jembatan</strong>
+              <span>Uji Statik &amp; Dinamis, Tangerang 2024</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial-card reveal-up">
+            <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>
+              Rekomendasi mitigasi getaran dan kebisingan disusun berdasarkan standar yang jelas, sangat membantu keputusan operasional fasilitas kami.
+            </blockquote>
+            <figcaption>
+              <strong>Tim HSE Fasilitas Energi</strong>
+              <span>Studi Getaran EHTFS</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ARTICLES -->
+    <section class="section-light articles-section" id="artikel" aria-labelledby="articles-title">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="pill-kicker">ARTIKEL</span>
+          <h2 id="articles-title" class="section-heading blur-reveal">
+            Wawasan Teknis Getaran Struktur.
+          </h2>
+          <p class="section-lead blur-reveal">
+            Referensi standar uji getaran bangunan serta protokol komunikasi untuk sistem pemantauan struktur.
+          </p>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card reveal-up">
+            <a href="artikel-detail.html?slug=ppv" class="article-card-link">
+              <div class="article-img-wrap">
+                <img src="assets/img/service_daq.jpg" alt="Layar osiloskop sinyal getaran untuk evaluasi DIN 4150-3" width="600" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="article-body">
+                <p class="article-kicker">STANDAR TEKNIS · PARAMETER GETARAN</p>
+                <h3 class="article-title">Memahami Ambang Batas Getaran DIN 4150-3</h3>
+                <p class="article-excerpt">
+                  Panduan membaca Peak Particle Velocity (PPV) dalam mm/s dari pembacaan akselerometer untuk menjaga keamanan struktur jembatan dan gedung.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="article-card reveal-up">
+            <a href="artikel-detail.html?slug=shms" class="article-card-link">
+              <div class="article-img-wrap">
+                <img src="assets/img/article_shm_protocol.jpg" alt="Infografis protokol komunikasi nirkabel untuk structural health monitoring" width="600" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="article-body">
+                <p class="article-kicker">TELEMETRI · SHMS</p>
+                <h3 class="article-title">Protokol Komunikasi Nirkabel untuk Monitoring Jembatan</h3>
+                <p class="article-excerpt">
+                  Penerapan IEEE 802.11, Zigbee, dan LoRa pada jaringan sensor getaran untuk merekam respons struktur secara real-time.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="article-card reveal-up">
+            <a href="artikel-detail.html?slug=ujivibrasi" class="article-card-link">
+              <div class="article-img-wrap">
+                <img src="assets/img/article_uji_vibrasi.jpg" alt="Infografis alur pengujian vibrasi pada struktur bangunan" width="600" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="article-body">
+                <p class="article-kicker">METODE · PENGUJIAN</p>
+                <h3 class="article-title">Pengujian Vibrasi pada Struktur Bangunan</h3>
+                <p class="article-excerpt">
+                  Cara pengujian getaran mengidentifikasi frekuensi alami, rasio redaman, dan perubahan karakteristik struktur akibat kerusakan.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <article class="article-card reveal-up">
+            <a href="artikel-detail.html?slug=vibrationmeter" class="article-card-link">
+              <div class="article-img-wrap">
+                <img src="assets/img/article_vibration_meter.jpg" alt="Infografis vibration meter menampilkan akselerasi, kecepatan, dan perpindahan" width="600" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="article-body">
+                <p class="article-kicker">INSTRUMEN · ALAT UKUR</p>
+                <h3 class="article-title">Vibration Meter: Alat Penting Mengukur Getaran</h3>
+                <p class="article-excerpt">
+                  Mengenal tiga parameter utama getaran: akselerasi, kecepatan, dan perpindahan, serta kapan masing-masing dipakai.
+                </p>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="articles-more">
+          <a href="artikel.html" class="btn-bildora btn-bildora-accent">
+            <span>Selengkapnya</span>
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PRE-FOOTER BANNER -->
+    <section class="prefooter-section" aria-labelledby="prefooter-title">
+      <img src="assets/img/hero_minimalist_arch.jpg" alt="" width="1440" height="460" loading="lazy" decoding="async" class="prefooter-bg">
+      <div class="prefooter-scrim" aria-hidden="true"></div>
+      <div class="prefooter-content reveal-up">
+        <h2 id="prefooter-title" class="prefooter-title blur-reveal">Siap Menguji Struktur Anda?</h2>
+        <p class="prefooter-subtitle">
+          PT Persada Muda Berkarya: mulai dari Rp 10 juta untuk sewa perangkat dan Rp 12 juta dengan jasa tim assessment lapangan.
+        </p>
+        <a href="https://wa.me/6287885971995?text=Halo%20PT%20Persada%20Muda%20Berkarya%20(Project%2028)%2C%20saya%20ingin%20konsultasi%20assessment%20struktur." target="_blank" rel="noopener noreferrer" class="btn-bildora btn-bildora-white">
+          <span>Konsultasi via WhatsApp</span>
+          <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 11. OFFICE GOOGLE MAPS & DIRECT WHATSAPP CARD (NO EMAIL FORM) -->
+    <section class="section-dark contact-section" id="kontak" aria-labelledby="office-title">
+      <div class="container">
+        <div class="office-card">
+          <div class="office-map-visual">
+            <iframe
+              title="Peta Google Maps Kantor PT Persada Muda Berkarya Pakis Malang"
+              src="https://maps.google.com/maps?q=Jl.+Dipomanggolo+5+No.277,+Tirtomoyo,+Pakis,+Malang,+Jawa+Timur+65154&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="640"
+              height="320"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="gmap-iframe"
+            ></iframe>
+          </div>
+          <div class="office-info-panel">
+            <span class="pill-kicker">LOKASI KANTOR &amp; LAB</span>
+            <h2 id="office-title" class="office-heading blur-reveal">PT Persada Muda Berkarya</h2>
+            <p class="office-addr">
+              Jl. Dipomanggolo 5 No.277, Sumber Bening, Tirtomoyo, Kec. Pakis, Kabupaten Malang, Jawa Timur 65154
+            </p>
+            <p class="office-wa-line">
+              WhatsApp Resmi: <a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="office-wa">+62 878-8597-1995</a>
+            </p>
+            <a href="https://wa.me/6287885971995?text=Halo%20PT%20Persada%20Muda%20Berkarya%20(Project%2028)%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20sewa%20alat." target="_blank" rel="noopener noreferrer" class="btn-bildora btn-bildora-accent">
+              <span>Chat Langsung WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-thumb-col">
+          <img src="assets/img/hero_bridge_arch.jpg" alt="Dokumentasi struktur Project 28" width="140" height="100" loading="lazy" decoding="async" class="footer-thumb-img">
+          <p class="footer-entity">PT Persada Muda Berkarya</p>
+          <p class="footer-sub">Malang, Jawa Timur</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">NAVIGASI</h3>
+          <ul class="footer-links">
+            <li><a href="#tentang">About Project 28</a></li>
+            <li><a href="#portofolio">Peta Portofolio</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#alur-layanan">Alur Layanan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">LAYANAN</h3>
+          <ul class="footer-links">
+            <li><a href="#sewa-alat">Persewaan Alat</a></li>
+            <li><a href="#vertical-showcase">Proyek &amp; Metodologi</a></li>
+            <li><a href="#kalkulator">Kalkulator Getaran</a></li>
+            <li><a href="#artikel">Artikel Teknis</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">KONTAK</h3>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer">+62 878-8597-1995</a></li>
+            <li><a href="#kontak">Pakis, Kab. Malang</a></li>
+            <li><a href="#sewa-alat">Start from Rp 10 Jt</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">Project 28</div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PT Persada Muda Berkarya. Seluruh hak cipta dilindungi.</p>
+        <p>Spesialis Assessment Bangunan &amp; Uji Getaran</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/6287885971995?text=Halo%20PT%20Persada%20Muda%20Berkarya%20(Project%2028)%2C%20saya%20ingin%20konsultasi."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float-btn"
+    aria-label="Hubungi PT Persada Muda Berkarya via WhatsApp"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38a9.9 9.9 0 0 0 4.78 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.31-1.95 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.12.66-.07.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.12.08.7-.16 1.38z"></path>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- MAP PROJECT POPUP MODAL (OPENS OUTSIDE MAP, NO SCROLLBAR) -->
+  <div class="modal-backdrop" id="map-popup-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title" hidden>
+    <div class="map-modal-panel">
+      <button type="button" class="map-modal-close" id="map-modal-close" aria-label="Tutup detail lokasi">&times;</button>
+      <div class="map-modal-img-wrap">
+        <img id="map-modal-img" src="assets/img/asset_1.jpg" alt="" width="540" height="300">
+      </div>
+      <div class="map-modal-body">
+        <p class="map-modal-meta" id="map-modal-meta"></p>
+        <h2 id="map-modal-title" class="map-modal-title"></h2>
+        <p class="map-modal-desc" id="map-modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE MODAL -->
+  <div class="modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="pill-kicker" id="modal-kicker">WAWASAN TEKNIS</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup ringkasan artikel">Tutup</button>
+      </div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.0-beta.21/bundled/locomotive-scroll.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel Teknis | Project 28 - PT Persada Muda Berkarya</title>
+  <meta name="description" content="Kumpulan artikel teknis Project 28 tentang standar getaran DIN 4150-3, protokol monitoring struktur, pengujian vibrasi bangunan, dan vibration meter.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#ai-main" class="skip-link">Lewati ke konten utama</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="index.html#hero" class="brand-link" aria-label="PT Persada Muda Berkarya Beranda">
+        <img src="assets/img/logo_persada_wide.png" alt="Logo PT Persada Muda Berkarya" width="162" height="50" class="brand-logo-wide">
+      </a>
+
+      <nav class="pill-nav" aria-label="Navigasi utama">
+        <a href="index.html#tentang" class="nav-link">About</a>
+        <a href="index.html#portofolio" class="nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="nav-link">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="nav-link">Tim</a>
+        <a href="artikel.html" class="nav-link is-active">Artikel</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header-cta">Home</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+        <a href="index.html#tentang" class="mobile-nav-link">About</a>
+        <a href="index.html#portofolio" class="mobile-nav-link">Portofolio</a>
+        <a href="index.html#layanan" class="mobile-nav-link">Layanan</a>
+        <a href="index.html#sewa-alat" class="mobile-nav-link">Sewa Alat</a>
+        <a href="index.html#vertical-showcase" class="mobile-nav-link">Proyek</a>
+        <a href="index.html#kalkulator" class="mobile-nav-link">Kalkulator</a>
+        <a href="index.html#fasilitas" class="mobile-nav-link">Tim</a>
+        <a href="artikel.html" class="mobile-nav-link">Artikel</a>
+        <a href="index.html" class="mobile-nav-cta">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ai-main" class="section-light ai-page-main">
+    <div class="container">
+      <div class="ai-hero section-header-center">
+        <span class="pill-kicker">ARTIKEL</span>
+        <h1 class="section-heading">Wawasan Teknis Getaran Struktur.</h1>
+        <p class="section-lead">Referensi standar, metode pengujian, dan instrumen yang dipakai tim Project 28 di lapangan.</p>
+      </div>
+
+      <div class="ai-list">
+        <article class="ai-item" id="ppv">
+          <img src="assets/img/service_daq.jpg" alt="Layar osiloskop sinyal getaran" width="600" height="400" loading="lazy" decoding="async">
+          <div>
+            <p class="article-kicker">STANDAR TEKNIS · PARAMETER GETARAN</p>
+            <h2><a href="artikel-detail.html?slug=ppv" class="ai-title-link">Memahami Ambang Batas Getaran DIN 4150-3</a></h2>
+            <p>Sensor akselerometer mengukur percepatan getaran (m/s²), sedangkan standar keamanan bangunan DIN 4150-3 menggunakan kecepatan partikel puncak atau Peak Particle Velocity (PPV) dalam mm/s.</p>
+            <p>Hubungan harmonik mengonversi percepatan puncak a dan frekuensi dominan f menjadi PPV = a / (2πf). Getaran berfrekuensi rendah pada percepatan yang sama menghasilkan PPV serta perpindahan yang lebih besar.</p>
+            <p>Dengan sensor tri-axial dan analisis spektrum FFT, tim engineer mengevaluasi keamanan struktur gedung, jembatan, hingga rumah tinggal secara objektif.</p>
+          </div>
+        </article>
+
+        <article class="ai-item" id="shms">
+          <img src="assets/img/article_shm_protocol.jpg" alt="Infografis protokol komunikasi structural health monitoring" width="600" height="400" loading="lazy" decoding="async">
+          <div>
+            <p class="article-kicker">TELEMETRI · SHMS</p>
+            <h2><a href="artikel-detail.html?slug=shms" class="ai-title-link">Protokol Komunikasi Nirkabel untuk Monitoring Jembatan</a></h2>
+            <p>Pemantauan struktur jembatan memerlukan transmisi data yang stabil antara node sensor dan server analitik. Project 28 memadukan IEEE 802.11 (Wi-Fi) untuk throughput waveform tinggi, Zigbee (IEEE 802.15.4) untuk jaringan lokal, dan LoRa untuk jarak jauh berdaya rendah.</p>
+            <p>Pemilihan protokol disesuaikan dengan sampling rate, panjang bentang jembatan, serta ketersediaan catu daya di lokasi pengujian.</p>
+          </div>
+        </article>
+
+        <article class="ai-item" id="ujivibrasi">
+          <img src="assets/img/article_uji_vibrasi.jpg" alt="Infografis pengujian vibrasi pada struktur bangunan" width="600" height="400" loading="lazy" decoding="async">
+          <div>
+            <p class="article-kicker">METODE · PENGUJIAN</p>
+            <h2><a href="artikel-detail.html?slug=ujivibrasi" class="ai-title-link">Pengujian Vibrasi pada Struktur Bangunan</a></h2>
+            <p>Getaran berlebih atau tidak terkontrol dapat menjadi indikasi masalah struktural, keausan material, atau kesalahan desain.</p>
+            <p>Pada gedung dan jembatan, pengujian getaran mengevaluasi perilaku struktur terhadap beban dinamis seperti lalu lintas, angin, dan aktivitas manusia. Data yang diperoleh dipakai untuk mengidentifikasi frekuensi alami, rasio redaman, serta perubahan karakteristik struktur akibat kerusakan atau penuaan.</p>
+          </div>
+        </article>
+
+        <article class="ai-item" id="vibrationmeter">
+          <img src="assets/img/article_vibration_meter.jpg" alt="Infografis vibration meter" width="600" height="400" loading="lazy" decoding="async">
+          <div>
+            <p class="article-kicker">INSTRUMEN · ALAT UKUR</p>
+            <h2><a href="artikel-detail.html?slug=vibrationmeter" class="ai-title-link">Vibration Meter: Alat Penting Mengukur Getaran</a></h2>
+            <p>Vibration meter membaca tiga parameter: akselerasi (m/s² atau g), kecepatan (mm/s), dan perpindahan (µm).</p>
+            <p>Akselerasi peka pada frekuensi tinggi seperti kerusakan bantalan mesin, kecepatan dipakai untuk standar keamanan struktur seperti DIN 4150-3, dan perpindahan relevan untuk getaran frekuensi rendah seperti goyangan gedung tinggi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <a href="https://wa.me/6287885971995" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Chat WhatsApp Project 28">
+    <span>WhatsApp</span>
+  </a>
+  <script src="nav.js"></script>
+</body>
+</html>
