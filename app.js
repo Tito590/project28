@@ -150,6 +150,25 @@
     });
   }
 
+  // 1b. Tentang Project 28 / Visi & Misi Tab Switcher
+  const aboutTabs = document.querySelectorAll('.about-tab[data-about-tab]');
+  const aboutPanels = document.querySelectorAll('.about-tab-panel[data-about-panel]');
+  aboutTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.aboutTab;
+      aboutTabs.forEach((t) => {
+        const active = t.dataset.aboutTab === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      aboutPanels.forEach((panel) => {
+        const active = panel.dataset.aboutPanel === target;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      });
+    });
+  });
+
   // 2. Bildora Word-by-Word Blur Appear Animation
   // 2. Bildora Word-by-Word Blur Reveal (di-split pada section 7 sebelum IntersectionObserver)
 
@@ -525,8 +544,14 @@
   }
 
   const blurNodes = document.querySelectorAll('.blur-reveal');
+  const isMobileMotion = window.innerWidth < 860;
   if (!reducedMotionQuery.matches) {
-    blurNodes.forEach((el) => splitBlurWords(el));
+    blurNodes.forEach((el) => {
+      // On mobile, only split headings (not long paragraphs) to avoid DOM/layer lag
+      if (isMobileMotion && el.tagName === 'P') return;
+      el.classList.add('is-word-split');
+      splitBlurWords(el);
+    });
   }
 
   const revealNodes = document.querySelectorAll('.reveal-up, .blur-reveal');

@@ -215,13 +215,43 @@
     <section class="section-dark about-section" id="tentang" aria-labelledby="about-title">
       <div class="container">
         <div class="section-header-center section-header-dark">
-          <span class="pill-kicker">TENTANG PROJECT 28</span>
-          <h2 id="about-title" class="section-heading heading-dark blur-reveal">
-            Mengukur Getaran dengan <span class="font-editorial">Presisi Tinggi.</span>
-          </h2>
-          <p class="section-lead lead-dark blur-reveal">
-            PT Persada Muda Berkarya menghadirkan teknologi pemantauan struktur (SHMS) dan tim engineer lapangan berpengalaman untuk jembatan, gedung bertingkat, rumah, hingga fasilitas energi.
-          </p>
+          <div class="about-tabs" role="tablist" aria-label="Pilih informasi Tentang atau Visi dan Misi">
+            <button type="button" class="about-tab is-active" role="tab" aria-selected="true" aria-controls="about-panel-tentang" id="tab-tentang" data-about-tab="tentang">TENTANG PROJECT 28</button>
+            <button type="button" class="about-tab" role="tab" aria-selected="false" aria-controls="about-panel-visi" id="tab-visi" data-about-tab="visi-misi">VISI &amp; MISI</button>
+          </div>
+
+          <div class="about-tab-panel is-active" id="about-panel-tentang" role="tabpanel" aria-labelledby="tab-tentang" data-about-panel="tentang">
+            <h2 id="about-title" class="section-heading heading-dark blur-reveal">
+              Mengukur Getaran dengan <span class="font-editorial">Presisi Tinggi.</span>
+            </h2>
+            <p class="section-lead lead-dark blur-reveal">
+              PT Persada Muda Berkarya menghadirkan teknologi pemantauan struktur (SHMS) dan tim engineer lapangan berpengalaman untuk jembatan, gedung bertingkat, rumah, hingga fasilitas energi.
+            </p>
+          </div>
+
+          <div class="about-tab-panel" id="about-panel-visi" role="tabpanel" aria-labelledby="tab-visi" data-about-panel="visi-misi" hidden>
+            <h2 class="section-heading heading-dark">
+              Arah Strategis &amp; <span class="font-editorial">Komitmen Teknis.</span>
+            </h2>
+            <div class="about-vision-grid about-vision-tabs-grid about-vision-plain">
+              <div class="about-vision-col">
+                <span class="vision-eyebrow">VISI PERUSAHAAN</span>
+                <h3 class="vision-title">Standar Presisi Instrumentasi Struktur Indonesia</h3>
+                <p class="vision-text">
+                  Menjadi mitra utama pengujian getaran bangunan, assessment struktur, dan solusi Structural Health Monitoring System (SHMS) berstandar internasional di Indonesia.
+                </p>
+              </div>
+              <div class="about-vision-col">
+                <span class="vision-eyebrow">MISI KAMI</span>
+                <h3 class="vision-title">Akurasi Sensor, Riset Lokal &amp; Pelaporan Cepat</h3>
+                <ul class="mission-list">
+                  <li>Menyediakan layanan uji getaran dan OMA/EMA berpedoman pada DIN 4150-3 &amp; ISO 2631.</li>
+                  <li>Mengembangkan perangkat akuisisi data (DAQ) dan sensor IoT nirkabel karya anak bangsa.</li>
+                  <li>Menyajikan laporan analisis teknis yang jelas, terukur, dan siap ditindaklanjuti di lapangan.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
