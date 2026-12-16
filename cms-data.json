@@ -1,0 +1,301 @@
+{
+  "homepage": {
+    "hero": {
+      "meta": "PT PERSADA MUDA BERKARYA · SPESIALIS UJI GETARAN BANGUNAN",
+      "title": "Spesialis Uji Getaran & Assessment Struktur.",
+      "ctaText": "Jelajahi",
+      "ctaHref": "#tentang"
+    },
+    "tentang": {
+      "heading": "Mengukur Getaran dengan Presisi Tinggi.",
+      "lead": "PT Persada Muda Berkarya menghadirkan teknologi pemantauan struktur (SHMS) dan tim engineer lapangan berpengalaman untuk jembatan, gedung bertingkat, rumah, hingga fasilitas energi.",
+      "visiEyebrow": "VISI PERUSAHAAN",
+      "visiTitle": "Standar Presisi Instrumentasi Struktur Indonesia",
+      "visiText": "Menjadi mitra utama pengujian getaran bangunan, assessment struktur, dan solusi Structural Health Monitoring System (SHMS) berstandar internasional di Indonesia.",
+      "misiEyebrow": "MISI KAMI",
+      "misiTitle": "Akurasi Sensor, Riset Lokal & Pelaporan Cepat",
+      "misiBullets": [
+        "Menyediakan layanan uji getaran dan OMA/EMA berpedoman pada DIN 4150-3 & ISO 2631.",
+        "Mengembangkan perangkat akuisisi data (DAQ) dan sensor IoT nirkabel karya anak bangsa.",
+        "Menyajikan laporan analisis teknis yang jelas, terukur, dan siap ditindaklanjuti di lapangan."
+      ]
+    },
+    "layanan": [
+      {
+        "title": "Pemasangan Sensor Vibrasi",
+        "desc": "Instalasi akselerometer tri-axial dan node nirkabel pada bangunan, jembatan, dan fasilitas industri.",
+        "img": "assets/img/service_sensor.webp"
+      },
+      {
+        "title": "Pengujian Getaran & Assessment",
+        "desc": "Uji getaran dinamis, identifikasi frekuensi natural, dan evaluasi keamanan struktur standar DIN 4150-3.",
+        "img": "assets/img/service_bridge.webp"
+      },
+      {
+        "title": "Akuisisi Data & SHMS 24/7",
+        "desc": "Pemantauan kesehatan struktur jarak jauh dengan telemetri real-time dan sistem peringatan dini.",
+        "img": "assets/img/service_daq.webp"
+      }
+    ],
+    "testimoni": [
+      {
+        "quote": "\"Data frekuensi natural dan spektrum FFT dari tim Project 28 sangat membantu validasi keamanan struktur jembatan bentang panjang kami.\"",
+        "author": "Ir. Hendra Wijaya",
+        "role": "Lead Structural Engineer · Infrastruktur"
+      },
+      {
+        "quote": "\"Sewa unit DAQ sekaligus pendampingan tim lapangan mempercepat proses assessment gedung bertingkat tanpa mengganggu operasional.\"",
+        "author": "Rizky Pratama, S.T.",
+        "role": "Project Manager · Konstruksi Komersial"
+      },
+      {
+        "quote": "\"Laporan DIN 4150-3 yang disajikan jelas, terukur, dan mudah dipresentasikan kepada manajemen serta pemilik aset.\"",
+        "author": "Dian Kusuma",
+        "role": "HSE & Asset Integrity · Energi"
+      }
+    ],
+    "tim": [
+      {
+        "id": "rauzan",
+        "name": "Rauzan Fikri M., S.T., M.T.",
+        "role": "CEO & Hardware Design",
+        "img": "assets/img/team_rauzan_portrait.webp"
+      },
+      {
+        "id": "pandy",
+        "name": "Pandy Aldrige S.",
+        "role": "Embedded Programming Lead",
+        "img": "assets/img/team_pandy_portrait.webp"
+      },
+      {
+        "id": "yoga",
+        "name": "Yoga Saputra H.K.",
+        "role": "Software Development & SHMS",
+        "img": "assets/img/team_yoga_portrait.webp"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Apa perbedaan paket Sewa Alat Saja dan Sewa Alat + Jasa Tim?",
+        "a": "Paket Sewa Alat Saja (mulai Rp 10 juta) menyediakan sensor akselerometer tri-axial terkalibrasi dan unit akuisisi siap pakai untuk tim Anda. Paket Sewa Alat + Jasa Tim (mulai Rp 12 juta) sudah mencakup mobilisasi tim engineer ke lokasi, instalasi sensor, pengujian, hingga presentasi laporan hasil."
+      },
+      {
+        "q": "Standar apa yang digunakan dalam pengujian getaran struktur?",
+        "a": "Pengujian getaran dan evaluasi keamanan bangunan menggunakan rujukan standar DIN 4150-3 (PPV dalam mm/s), ISO 2631 untuk kenyamanan getaran, serta metode Operational Modal Analysis (OMA) dan Experimental Modal Analysis (EMA) untuk jembatan dan gedung."
+      },
+      {
+        "q": "Apakah Project 28 melayani proyek di luar Jawa Timur?",
+        "a": "Ya. Tim kami melayani mobilisasi lapangan serta pengiriman perangkat sewa ke seluruh Indonesia, mulai dari Sumatra, Jawa, Kalimantan, Sulawesi, hingga Papua."
+      },
+      {
+        "q": "Struktur atau objek apa saja yang dapat diuji dengan sensor ini?",
+        "a": "Perangkat kami digunakan untuk pengujian jembatan bentang panjang, gedung bertingkat, rumah tinggal, fasilitas energi/migas, menara telekomunikasi, hingga fasilitas produksi dan mesin industri."
+      },
+      {
+        "q": "Berapa lama proses pemasangan hingga hasil analisis siap?",
+        "a": "Instalasi sensor dan akuisisi data lapangan umumnya berlangsung 1–2 hari kerja tergantung jumlah titik ukur, sedangkan ringkasan hasil awal dapat langsung ditinjau melalui dashboard selama pengujian berlangsung."
+      }
+    ],
+    "kontak": {
+      "address": "Jl. Dipomanggolo 5 No.277, Sumber Bening, Tirtomoyo, Kec. Pakis, Kab. Malang, Jawa Timur 65154",
+      "phoneDisplay": "+62 878-8597-1995",
+      "waNumber": "6287885971995",
+      "email": "halo@project28.id",
+      "prefooterTitle": "Siap Menguji Struktur Anda?",
+      "prefooterSub": "Konsultasikan kebutuhan uji getaran bangunan, assessment jembatan, atau sewa sensor SHMS dengan tim engineer kami."
+    }
+  },
+  "articles": [
+    {
+      "slug": "ppv",
+      "category": "STANDAR TEKNIS",
+      "kicker": "STANDAR TEKNIS · PARAMETER GETARAN",
+      "title": "Memahami Ambang Batas Getaran DIN 4150-3",
+      "lead": "Panduan membaca Peak Particle Velocity (PPV) dalam mm/s dari hasil sensor akselerometer untuk evaluasi keamanan struktur gedung dan jembatan.",
+      "readtime": "4 Menit Baca",
+      "img": "assets/img/service_daq.webp",
+      "sections": [
+        {
+          "heading": "Mengapa Memakai Kecepatan Partikel Puncak (PPV)?",
+          "paras": [
+            "Sensor akselerometer lapangan umumnya mengukur percepatan getaran dalam satuan m/s² atau g. Namun standar internasional keamanan struktur bangunan seperti DIN 4150-3 merujuk pada kecepatan partikel puncak atau Peak Particle Velocity (PPV) dalam mm/s karena berkorelasi erat dengan tegangan regangan pada material konstruksi.",
+            "Melalui hubungan harmonik, percepatan puncak a dan frekuensi dominan f dikonversi menjadi PPV = a / (2πf). Karena f berada di penyebut, getaran berfrekuensi rendah pada tingkat percepatan yang sama akan menghasilkan PPV serta perpindahan yang jauh lebih besar."
+          ],
+          "inlineImg": {
+            "src": "assets/img/field_sensor_bridge.webp",
+            "alt": "Pemasangan sensor akselerometer tri-axial pada struktur beton jembatan",
+            "caption": "Pemasangan sensor akselerometer pada elemen beton jembatan untuk pembacaan respons getaran."
+          }
+        },
+        {
+          "heading": "Klasifikasi Batas Dasar Struktur",
+          "paras": [
+            "DIN 4150-3 membagi ambang indikasi awal berdasarkan jenis bangunan: gedung industri dan komersial memiliki batas toleransi lebih tinggi dibanding gedung hunian/perkantoran maupun bangunan sensitif atau cagar budaya.",
+            "Dengan kombinasi sensor tri-axial dan analisis spektrum FFT, tim engineer dapat mengidentifikasi frekuensi dominan secara objektif sebagai dasar rekomendasi teknis."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shms",
+      "category": "TELEMETRI",
+      "kicker": "TELEMETRI · SHMS",
+      "title": "Protokol Komunikasi Nirkabel untuk Monitoring Jembatan",
+      "lead": "Penerapan IEEE 802.11, Zigbee, dan LoRa pada jaringan sensor getaran untuk merekam respons struktur secara real-time tanpa mengganggu lalu lintas.",
+      "readtime": "5 Menit Baca",
+      "img": "assets/img/article_shm_protocol.webp",
+      "sections": [
+        {
+          "heading": "Tantangan Transmisi Data di Bentang Panjang",
+          "paras": [
+            "Pemantauan struktur jembatan memerlukan komunikasi yang stabil antara node sensor di bentang utama dengan gateway maupun server analitik. Penarikan kabel terlalu panjang kerap terhambat kondisi lapangan, medan sungai, serta arus lalu lintas.",
+            "Project 28 memadukan beberapa protokol komunikasi sesuai kebutuhan aplikasi: IEEE 802.11 (Wi-Fi) untuk throughput waveform tinggi, Zigbee (IEEE 802.15.4) untuk jaringan lokal hemat daya, serta LoRa untuk transmisi jarak jauh."
+          ],
+          "inlineImg": {
+            "src": "assets/img/id_prj_ampera_lrt.webp",
+            "alt": "Jembatan bentang panjang Ampera Palembang dengan lintasan beban dinamis",
+            "caption": "Pemantauan jembatan bentang panjang membutuhkan jaringan sensor sinkron tanpa mengganggu arus lalu lintas."
+          }
+        },
+        {
+          "heading": "Sinkronisasi dan Keandalan Server",
+          "paras": [
+            "Setiap node mengirim paket waktu yang tersinkronisasi agar analisis modal seperti OMA dan EMA mampu membaca beda fasa antar titik ukur secara presisi."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ujivibrasi",
+      "category": "METODE",
+      "kicker": "METODE · PENGUJIAN",
+      "title": "Pengujian Vibrasi pada Struktur Bangunan",
+      "lead": "Bagaimana pengujian getaran mengidentifikasi frekuensi alami, rasio redaman, dan indikasi penurunan kekakuan struktur.",
+      "readtime": "4 Menit Baca",
+      "img": "assets/img/article_uji_vibrasi.webp",
+      "sections": [
+        {
+          "heading": "Operational vs Experimental Modal Analysis",
+          "paras": [
+            "Dalam assessment struktur eksisting, terdapat dua pendekatan utama: Operational Modal Analysis (OMA) yang memanfaatkan eksitasi alami seperti lalu lintas dan angin, serta Experimental Modal Analysis (EMA) dengan gaya eksitasi terukur.",
+            "Hasil rekaman akselerometer diolah menggunakan Fast Fourier Transform (FFT) untuk menemukan puncak frekuensi alami (natural frequency) struktur."
+          ],
+          "inlineImg": {
+            "src": "assets/img/id_prj_suramadu.webp",
+            "alt": "Pengujian dinamis jembatan bentang panjang untuk identifikasi frekuensi natural",
+            "caption": "Identifikasi frekuensi alami dan mode shape pada struktur jembatan bentang panjang."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vibrationmeter",
+      "category": "INSTRUMENTASI",
+      "kicker": "INSTRUMENTASI · SENSOR",
+      "title": "Mengenal Vibration Meter dan Akselerometer",
+      "lead": "Perbedaan parameter akselerasi, kecepatan, serta perpindahan dalam memilih instrumen pengujian lapangan.",
+      "readtime": "3 Menit Baca",
+      "img": "assets/img/article_vibration_meter.webp",
+      "sections": [
+        {
+          "heading": "Memilih Parameter yang Tepat",
+          "paras": [
+            "Akselerometer unggul pada rentang frekuensi menengah hingga tinggi dan menjadi sensor standar dalam pemantauan dinamis mesin serta struktur sipil.",
+            "Melalui kalkulator konversi harmonik standar seperti metode Hansford Sensors, pembacaan akselerometer dapat dikonversi langsung menjadi kecepatan (PPV) maupun simpangan tanpa pengulangan pengukuran."
+          ],
+          "inlineImg": {
+            "src": "assets/img/gallery_arch_5.webp",
+            "alt": "Perangkat akuisisi data dan sensor getaran tri-axial Project 28",
+            "caption": "Modul sensor dan perangkat akuisisi data presisi untuk pengukuran multi-titik."
+          }
+        }
+      ]
+    }
+  ],
+  "rentals": [
+    {
+      "id": "sewa-alat",
+      "kicker": "UNIT MANDIRI · MULAI RP 10 JUTA",
+      "title": "Sewa Alat Saja",
+      "summary": "Paket sensor akselerometer tri-axial terkalibrasi lengkap dengan kabel lapangan dan unit akuisisi siap pakai.",
+      "img": "assets/img/field_sensor_bridge.webp",
+      "price": "Mulai Rp 10 Juta",
+      "fungsi": "Digunakan untuk merekam percepatan getaran pada tiga sumbu (X, Y, Z) di gedung bertingkat, jembatan, maupun mesin produksi secara akurat. Data rekaman menjadi dasar pengecekan ambang batas getaran sesuai DIN 4150-3 maupun ISO 2631.",
+      "steps": [
+        "Pasang sensor akselerometer secara kaku pada titik struktur yang akan diuji menggunakan mounting bracket atau perekat struktural.",
+        "Hubungkan kabel sensor menuju unit akuisisi data (DAQ) dan nyalakan catu daya perangkat.",
+        "Lakukan pengecekan baseline sinyal pada software monitoring sebelum beban uji bekerja.",
+        "Rekam gelombang getaran selama pengujian berlangsung lalu ekspor data untuk analisis spektrum frekuensi dan PPV."
+      ],
+      "specs": [
+        "Sensor akselerometer tri-axial terkalibrasi",
+        "Unit akuisisi data lapangan siap pakai",
+        "Kabel sinyal + koper pelindung standar proyek",
+        "Panduan pengoperasian & dukungan teknis jarak jauh"
+      ]
+    },
+    {
+      "id": "paket-tim",
+      "kicker": "ALAT + JASA ENGINEER · MULAI RP 12 JUTA",
+      "title": "Sewa Alat + Jasa Tim",
+      "summary": "Perangkat lengkap beserta tim engineer ke lapangan, akuisisi data, analisis standar, hingga presentasi hasil.",
+      "img": "assets/img/gallery_arch_5.webp",
+      "price": "Mulai Rp 12 Juta",
+      "fungsi": "Paket lengkap untuk pemilik aset atau konsultan yang membutuhkan hasil pengujian struktur siap pakai tanpa harus mengoperasikan instrumen sendiri. Tim Project 28 menangani survei titik ukur, instalasi sensor, pengujian, dan laporan akhir.",
+      "steps": [
+        "Tim engineer melakukan survei lokasi dan menentukan titik pemasangan sensor sesuai karakteristik struktur.",
+        "Instalasi perangkat sensor dan sinkronisasi unit akuisisi dilakukan langsung oleh tim lapangan.",
+        "Pengujian dijalankan pada kondisi beban operasional atau beban uji kendaraan terkontrol.",
+        "Data diolah menjadi laporan teknis frekuensi natural, PPV, dan rekomendasi yang dipresentasikan kepada klien."
+      ],
+      "specs": [
+        "Seluruh perangkat sensor dan DAQ siap operasi",
+        "Mobilisasi tim engineer Project 28 ke lokasi",
+        "Pengolahan spektrum FFT, OMA/EMA, dan evaluasi DIN 4150-3",
+        "Laporan teknis resmi dan sesi presentasi hasil"
+      ]
+    },
+    {
+      "id": "daq-jembatan",
+      "kicker": "MULTI-CHANNEL DAQ",
+      "title": "Unit DAQ Jembatan",
+      "summary": "Sistem perekam multi-titik sinkron untuk pengujian beban dinamis, frekuensi natural, dan mode shape (OMA/EMA).",
+      "img": "assets/img/service_daq.webp",
+      "price": "Sesuai Jumlah Kanal",
+      "fungsi": "Berfungsi merekam sinyal getaran dari banyak titik bentang jembatan secara serentak (tersinkronisasi waktu) untuk mengidentifikasi frekuensi natural, rasio redaman, serta bentuk ragam getar (mode shape) struktur jembatan bentang panjang.",
+      "steps": [
+        "Sebarkan node atau saluran kabel menuju beberapa titik ukur di sepanjang bentang jembatan.",
+        "Aktifkan sinkronisasi waktu antar-channel pada unit DAQ sebelum pengambilan data.",
+        "Jalankan skenario eksitasi beban dinamis kendaraan atau rekaman ambient vibration.",
+        "Simpan data multi-channel untuk diolah pada perangkat lunak analisis modal OMA/EMA."
+      ],
+      "specs": [
+        "Akuisisi multi-channel sinkron untuk bentang panjang",
+        "Mendukung metode Operational & Experimental Modal Analysis",
+        "Ketahanan operasional untuk pengujian siang atau malam",
+        "Ekspor format siap analisis spektrum FFT"
+      ]
+    },
+    {
+      "id": "sensor-iot",
+      "kicker": "SHMS & IOT NODE",
+      "title": "Sensor Monitoring IoT",
+      "summary": "Node sensor nirkabel untuk pemantauan getaran gedung bertingkat, fasilitas energi, hingga kandang dan mesin industri.",
+      "img": "assets/img/service_sensor.webp",
+      "price": "Skema Bulanan / Proyek",
+      "fungsi": "Dirancang untuk pemantauan kesehatan struktur (SHMS) dan kondisi aset jangka panjang secara kontinu. Node mengirimkan data getaran via protokol nirkabel (Wi-Fi, Zigbee, atau LoRa) ke server agar anomali getaran terdeteksi sejak dini.",
+      "steps": [
+        "Tempatkan node sensor pada titik kritis bangunan, menara, fasilitas energi, atau rumah mesin.",
+        "Hubungkan gateway komunikasi nirkabel (IEEE 802.11, Zigbee, atau LoRa) dengan jaringan internet.",
+        "Tetapkan jadwal pencuplikan data dan ambang peringatan dini di dashboard monitoring.",
+        "Pantau grafik tren getaran secara real-time untuk dasar perawatan preventif."
+      ],
+      "specs": [
+        "Transmisi nirkabel (Wi-Fi / Zigbee / LoRa)",
+        "Cocok untuk pemantauan berkelanjutan 24/7",
+        "Deteksi dini ketidakwajaran getaran & peringatan ambang batas",
+        "Dapat diintegrasikan ke sistem monitoring klien"
+      ]
+    }
+  ]
+}

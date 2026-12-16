@@ -175,16 +175,16 @@
   </a>
 
   <script src="nav.js"></script>
+  <script src="cms-sync.js"></script>
   <script>
     (() => {
       const btns = document.querySelectorAll('.bravelle-filter-btn');
-      const cards = document.querySelectorAll('.bravelle-card');
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
           btns.forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
           const cat = btn.dataset.filter;
-          cards.forEach((c) => {
+          document.querySelectorAll('.bravelle-card').forEach((c) => {
             c.hidden = cat !== 'all' && c.dataset.cat !== cat;
           });
         });
