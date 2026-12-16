@@ -461,6 +461,33 @@
     });
   }
 
+  const officeMapEl = document.getElementById('office-leaflet-map');
+  if (officeMapEl && typeof window.L !== 'undefined') {
+    const officeCoords = [-7.9585, 112.7124];
+    const isMobileOfficeMap = window.innerWidth < 860 || (window.L.Browser && window.L.Browser.mobile);
+    const officeMap = window.L.map(officeMapEl, {
+      center: officeCoords,
+      zoom: 15,
+      scrollWheelZoom: false,
+      dragging: !isMobileOfficeMap,
+      tap: !isMobileOfficeMap,
+      attributionControl: true
+    });
+    window.L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      maxZoom: 18,
+      attribution: '&copy; Google Maps'
+    }).addTo(officeMap);
+    const officeIcon = window.L.divIcon({
+      className: 'p28-leaflet-pin-wrap',
+      html: '<span class="p28-office-pin" aria-hidden="true"></span>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11]
+    });
+    window.L.marker(officeCoords, { icon: officeIcon })
+      .addTo(officeMap)
+      .bindPopup('<strong>PT Persada Muda Berkarya</strong><br>Pakis, Kab. Malang');
+  }
+
   // 6. Pinned Scroll-Driven Full-Bleed Image Swap ("Proyek & Metodologi")
   // Pinned stays locked in place while only the image/text changes as user scrolls
   const vpOuter = document.getElementById('vprojects-track-outer');
