@@ -551,8 +551,8 @@
   const isMobileMotion = window.innerWidth < 860;
   if (!reducedMotionQuery.matches) {
     blurNodes.forEach((el) => {
-      // On mobile, only split headings (not long paragraphs) to avoid DOM/layer lag
-      if (isMobileMotion && el.tagName === 'P') return;
+      // On mobile, keep 1 single GPU layer per heading/paragraph (no per-word DOM split) for 60fps
+      if (isMobileMotion) return;
       el.classList.add('is-word-split');
       splitBlurWords(el);
     });

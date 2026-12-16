@@ -2133,7 +2133,7 @@ section[id] {
     will-change: auto;
   }
 
-  /* Mobile (< 860px): GPU compositor-only (opacity + transform) without expensive per-word blur filter */
+  /* Mobile (< 860px): 1-layer GPU blur-to-clear on headings only (no per-word spans = zero lag) */
   @media (max-width: 859px) {
     .blur-word {
       filter: none;
@@ -2144,12 +2144,18 @@ section[id] {
 
     .blur-reveal:not(.is-word-split) {
       opacity: 0.001;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 420ms var(--ease-bildora), transform 420ms var(--ease-bildora);
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 440ms var(--ease-bildora), transform 440ms var(--ease-bildora);
+    }
+
+    .blur-reveal:not(.is-word-split):is(h1, h2, .section-heading, .hero-title, .prefooter-title, .office-heading) {
+      filter: blur(6px);
+      transition: opacity 480ms var(--ease-bildora), filter 520ms var(--ease-bildora), transform 480ms var(--ease-bildora);
     }
 
     .blur-reveal:not(.is-word-split).is-visible {
       opacity: 1;
+      filter: blur(0px);
       transform: translate3d(0, 0, 0);
     }
   }
