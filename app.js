@@ -442,7 +442,11 @@
 
     map.fitBounds([[-10.2, 95.2], [5.8, 140.8]]);
 
-    PROJECT_PINS.forEach((pin) => {
+    const activePins = (window.P28_CMS_DATA && Array.isArray(window.P28_CMS_DATA.mapPins) && window.P28_CMS_DATA.mapPins.length)
+      ? window.P28_CMS_DATA.mapPins.map((p) => ({ ...p, coords: p.coords || [Number(p.lat), Number(p.lng)] }))
+      : PROJECT_PINS;
+
+    activePins.forEach((pin) => {
       const icon = window.L.divIcon({
         className: 'p28-leaflet-pin-wrap',
         html: `<button type="button" class="p28-pin-btn" data-pin-id="${pin.id}" aria-label="Lihat detail ${pin.title}"></button>`,

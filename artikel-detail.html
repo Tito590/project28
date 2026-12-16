@@ -260,29 +260,41 @@
       imgEl.alt = item.title;
 
       const bodyEl = document.getElementById('ad-body');
-      item.sections.forEach((sec) => {
-        const h3 = document.createElement('h3');
-        h3.textContent = sec.heading;
-        bodyEl.appendChild(h3);
-        sec.paras.forEach((t) => {
-          const p = document.createElement('p');
-          p.textContent = t;
-          bodyEl.appendChild(p);
+      if (item.contentHtml) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = item.contentHtml;
+        tpl.content.querySelectorAll('script, iframe, object, embed').forEach((el) => el.remove());
+        tpl.content.querySelectorAll('*').forEach((el) => {
+          Array.from(el.attributes).forEach((attr) => {
+            if (attr.name.toLowerCase().startsWith('on')) el.removeAttribute(attr.name);
+          });
         });
-        if (sec.inlineImg) {
-          const fig = document.createElement('figure');
-          fig.className = 'detail-inline-figure';
-          const im = document.createElement('img');
-          im.src = sec.inlineImg.src;
-          im.alt = sec.inlineImg.alt;
-          im.loading = 'lazy';
-          const cap = document.createElement('figcaption');
-          cap.textContent = sec.inlineImg.caption;
-          fig.appendChild(im);
-          fig.appendChild(cap);
-          bodyEl.appendChild(fig);
-        }
-      });
+        bodyEl.appendChild(tpl.content);
+      } else {
+        (item.sections || []).forEach((sec) => {
+          const h3 = document.createElement('h3');
+          h3.textContent = sec.heading;
+          bodyEl.appendChild(h3);
+          (sec.paras || []).forEach((t) => {
+            const p = document.createElement('p');
+            p.textContent = t;
+            bodyEl.appendChild(p);
+          });
+          if (sec.inlineImg) {
+            const fig = document.createElement('figure');
+            fig.className = 'detail-inline-figure';
+            const im = document.createElement('img');
+            im.src = sec.inlineImg.src;
+            im.alt = sec.inlineImg.alt;
+            im.loading = 'lazy';
+            const cap = document.createElement('figcaption');
+            cap.textContent = sec.inlineImg.caption;
+            fig.appendChild(im);
+            fig.appendChild(cap);
+            bodyEl.appendChild(fig);
+          }
+        });
+      }
 
       const otherEl = document.getElementById('ad-other');
       Object.entries(DATA).filter(([k]) => k !== slug).forEach(([k, art]) => {

@@ -1,10 +1,56 @@
 (() => {
   const STORAGE_KEY = 'p28_cms_data';
+  const AUTH_KEY = 'p28_cms_auth';
   let cmsData = null;
+
+  const loginGate = document.getElementById('cms-login-gate');
+  const appOuter = document.getElementById('cms-app-outer');
+  const loginForm = document.getElementById('cms-login-form');
+  const loginError = document.getElementById('login-error');
+  const loginPass = document.getElementById('login-pass');
+  const togglePassBtn = document.getElementById('btn-toggle-pass');
+  const logoutBtn = document.getElementById('cms-logout-btn');
+
+  function setAuthenticated(authed) {
+    if (loginGate) loginGate.hidden = authed;
+    if (appOuter) appOuter.hidden = !authed;
+    if (authed) {
+      window.sessionStorage.setItem(AUTH_KEY, '1');
+      if (!cmsData) loadInitialData();
+    } else {
+      window.sessionStorage.removeItem(AUTH_KEY);
+    }
+  }
+
+  if (togglePassBtn && loginPass) {
+    togglePassBtn.addEventListener('click', () => {
+      const show = loginPass.type === 'password';
+      loginPass.type = show ? 'text' : 'password';
+      togglePassBtn.textContent = show ? 'Tutup' : 'Lihat';
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (loginError) loginError.hidden = true;
+      loginPass.value = '';
+      setAuthenticated(true);
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      setAuthenticated(false);
+    });
+  }
   let activeArticleSlug = null;
   let activeRentalId = null;
+  let activePinId = null;
+  let savedSelectionRange = null;
 
   const toastEl = document.getElementById('cms-toast');
+  const rteEditor = document.getElementById('art-rich-editor');
   let toastTimer = null;
 
   function showToast(msg) {
@@ -23,6 +69,52 @@
       .replace(/^-+|-+$/g, '') || 'item';
   }
 
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/"/g, '&quot;');
+  }
+
+  // Compress uploaded image to crisp WebP data URL (max 1000px) for inline & cover uploads
+  function fileToWebpDataUrl(file, maxWidth = 1000, quality = 0.84) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('File gambar tidak valid'));
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/webp', quality));
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function sectionsToHtml(art) {
+    if (art.contentHtml && art.contentHtml.trim()) return art.contentHtml;
+    const parts = [];
+    (art.sections || []).forEach((sec) => {
+      if (sec.heading) parts.push(`<h3>${escapeHtml(sec.heading)}</h3>`);
+      (sec.paras || []).forEach((p) => parts.push(`<p>${escapeHtml(p)}</p>`));
+      if (sec.inlineImg && sec.inlineImg.src) {
+        parts.push(
+          `<figure class="ad-inline-figure"><img src="${escapeAttr(sec.inlineImg.src)}" alt="${escapeAttr(sec.inlineImg.alt || '')}"><figcaption>${escapeHtml(sec.inlineImg.caption || '')}</figcaption></figure>`
+        );
+      }
+    });
+    return parts.join('');
+  }
+
   function saveData(msg = 'Perubahan tersimpan & tersinkron ke website.') {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
     refreshOverview();
@@ -30,11 +122,34 @@
     showToast(msg);
   }
 
+  function cloneDefault() {
+    const base = window.P28_CMS_DEFAULT || { homepage: {}, articles: [], rentals: [], mapPins: [] };
+    return JSON.parse(JSON.stringify(base));
+  }
+
+  function mergeWithDefault(stored) {
+    const def = cloneDefault();
+    if (!stored || typeof stored !== 'object') return def;
+    const hp = { ...(def.homepage || {}), ...(stored.homepage || {}) };
+    hp.hero = { ...(def.homepage.hero || {}), ...(hp.hero || {}) };
+    hp.tentang = { ...(def.homepage.tentang || {}), ...(hp.tentang || {}) };
+    hp.kontak = { ...(def.homepage.kontak || {}), ...(hp.kontak || {}) };
+    ['layanan', 'alurLayanan', 'proyekSlides', 'testimoni', 'tim', 'partners', 'faq'].forEach((k) => {
+      if (!Array.isArray(hp[k]) || !hp[k].length) hp[k] = def.homepage[k] || [];
+    });
+    return {
+      homepage: hp,
+      articles: Array.isArray(stored.articles) && stored.articles.length ? stored.articles : def.articles,
+      rentals: Array.isArray(stored.rentals) && stored.rentals.length ? stored.rentals : def.rentals,
+      mapPins: Array.isArray(stored.mapPins) && stored.mapPins.length ? stored.mapPins : def.mapPins
+    };
+  }
+
   async function loadInitialData() {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        cmsData = JSON.parse(stored);
+        cmsData = mergeWithDefault(JSON.parse(stored));
         initUI();
         return;
       }
@@ -43,29 +158,30 @@
     try {
       const res = await fetch('cms-data.json', { cache: 'no-store' });
       if (res.ok) {
-        cmsData = await res.json();
+        cmsData = mergeWithDefault(await res.json());
         initUI();
         return;
       }
     } catch {}
 
-    cmsData = { homepage: {}, articles: [], rentals: [] };
+    cmsData = cloneDefault();
     initUI();
   }
 
-  // Navigation & Sidebar
+  // Navigation & Chrome Search
   const sidebar = document.getElementById('cms-sidebar');
   const menuToggle = document.getElementById('cms-menu-toggle');
-  const navBtns = document.querySelectorAll('.cms-nav-btn[data-view]');
+  const navBtns = document.querySelectorAll('.lm-nav-btn[data-view]');
   const views = document.querySelectorAll('.cms-view');
   const viewTitle = document.getElementById('cms-view-title');
   const viewSub = document.getElementById('cms-view-sub');
 
   const VIEW_META = {
     overview: ['Overview Studio', 'Ringkasan konten website Project 28 & akses cepat editing.'],
-    homepage: ['Homepage Editor', 'Perbarui teks Hero, Tentang & Visi Misi, Layanan, Tim, Testimoni, FAQ, dan Kontak.'],
-    articles: ['Kelola Artikel', 'Buat artikel baru atau edit artikel teknis yang tampil di beranda dan index.'],
-    rentals: ['Kelola Alat Sewa', 'Tambah unit alat baru atau perbarui fungsi, spesifikasi, dan panduan sewa.'],
+    homepage: ['Homepage Editor', 'Perbarui Hero, Tentang & Visi Misi, Layanan, Alur, Proyek, Tim, Partners, Testimoni, FAQ & Kontak.'],
+    articles: ['Artikel (Rich Text Editor)', 'Tulis artikel dengan format tebal, miring, kutipan, list, dan upload gambar di tengah artikel.'],
+    rentals: ['Kelola Alat Sewa', 'Tambah unit alat baru atau perbarui fungsi, spesifikasi, foto, dan panduan sewa.'],
+    mappins: ['Peta Proyek Indonesia', 'Tambah, ubah koordinat, foto, atau keterangan titik proyek pada peta Indonesia.'],
     publish: ['Publish & Backup', 'Unduh cms-data.json untuk commit ke GitHub Pages atau impor cadangan JSON.']
   };
 
@@ -76,6 +192,9 @@
       viewTitle.textContent = VIEW_META[viewId][0];
       viewSub.textContent = VIEW_META[viewId][1];
     }
+    if (viewId === 'mappins') {
+      window.setTimeout(() => ensurePinMap(), 60);
+    }
     if (sidebar) sidebar.classList.remove('is-open');
   }
 
@@ -83,9 +202,7 @@
     menuToggle.addEventListener('click', () => sidebar.classList.toggle('is-open'));
   }
 
-  navBtns.forEach((btn) => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
-  });
+  navBtns.forEach((btn) => btn.addEventListener('click', () => switchView(btn.dataset.view)));
 
   document.querySelectorAll('[data-jump-view]').forEach((btn) => {
     btn.addEventListener('click', () => switchView(btn.dataset.jumpView));
@@ -103,6 +220,18 @@
     });
   });
 
+  const globalSearch = document.getElementById('cms-global-search');
+  if (globalSearch) {
+    globalSearch.addEventListener('input', (e) => {
+      const q = e.target.value.trim();
+      if (!q) return;
+      switchView('articles');
+      const artSearch = document.getElementById('art-search');
+      if (artSearch) artSearch.value = q;
+      renderArticleList(q);
+    });
+  }
+
   // Homepage Sub-tabs
   const hpTabs = document.querySelectorAll('.cms-subtab[data-hp-tab]');
   const hpPanels = document.querySelectorAll('.cms-subpanel[data-hp-panel]');
@@ -117,15 +246,29 @@
   function refreshOverview() {
     const kArt = document.getElementById('kpi-articles');
     const kRen = document.getElementById('kpi-rentals');
-    const kFaq = document.getElementById('kpi-faq');
+    const kPins = document.getElementById('kpi-pins');
     if (kArt) kArt.textContent = String((cmsData.articles || []).length);
     if (kRen) kRen.textContent = String((cmsData.rentals || []).length);
-    if (kFaq) kFaq.textContent = String(((cmsData.homepage && cmsData.homepage.faq) || []).length);
+    if (kPins) kPins.textContent = String((cmsData.mapPins || []).length);
   }
 
   function refreshJsonPreview() {
     const box = document.getElementById('cms-json-preview');
     if (box) box.value = JSON.stringify(cmsData, null, 2);
+  }
+
+  function imgUploadField(label, attrName, idx, val) {
+    return `
+      <div class="cms-field cms-field-full">
+        <label class="cms-label">${label}</label>
+        <div class="cms-input-row">
+          <input class="cms-input" ${attrName}="${idx}" value="${escapeAttr(val)}">
+          <label class="lm-btn" style="flex-shrink:0;">
+            Upload
+            <input type="file" accept="image/*" class="hp-img-upload" data-target-attr="${attrName}" data-target-idx="${idx}" hidden>
+          </label>
+        </div>
+      </div>`;
   }
 
   function populateHomepageForm() {
@@ -144,23 +287,64 @@
     document.getElementById('hp-visi-text').value = tentang.visiText || '';
     document.getElementById('hp-misi-bullets').value = (tentang.misiBullets || []).join('\n');
 
-    const svcWrap = document.getElementById('hp-layanan-fields');
-    svcWrap.innerHTML = (hp.layanan || [])
+    document.getElementById('hp-layanan-fields').innerHTML = (hp.layanan || [])
       .map(
         (s, i) => `
         <div class="cms-card-group">
           <h3>Layanan #${i + 1}</h3>
           <div class="cms-form-grid">
-            <div class="cms-field"><label class="cms-label">Judul</label><input class="cms-input" data-svc-title="${i}" value="${escapeAttr(s.title)}"></div>
-            <div class="cms-field"><label class="cms-label">Gambar (.webp)</label><input class="cms-input" data-svc-img="${i}" value="${escapeAttr(s.img)}"></div>
+            <div class="cms-field cms-field-full"><label class="cms-label">Judul</label><input class="cms-input" data-svc-title="${i}" value="${escapeAttr(s.title)}"></div>
+            ${imgUploadField('Gambar (.webp)', 'data-svc-img', i, s.img)}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-svc-desc="${i}">${escapeHtml(s.desc)}</textarea></div>
           </div>
         </div>`
       )
       .join('');
 
-    const timWrap = document.getElementById('hp-tim-fields');
-    timWrap.innerHTML = (hp.tim || [])
+    document.getElementById('hp-alur-fields').innerHTML = (hp.alurLayanan || [])
+      .map(
+        (a, i) => `
+        <div class="cms-card-group">
+          <h3>Tahap #${i + 1}</h3>
+          <div class="cms-form-grid">
+            <div class="cms-field"><label class="cms-label">Kicker</label><input class="cms-input" data-alur-kicker="${i}" value="${escapeAttr(a.kicker)}"></div>
+            <div class="cms-field"><label class="cms-label">Judul Tahap</label><input class="cms-input" data-alur-title="${i}" value="${escapeAttr(a.title)}"></div>
+            ${imgUploadField('Gambar (.webp)', 'data-alur-img', i, a.img)}
+            <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-alur-desc="${i}">${escapeHtml(a.desc)}</textarea></div>
+          </div>
+        </div>`
+      )
+      .join('');
+
+    document.getElementById('hp-proyek-fields').innerHTML = (hp.proyekSlides || [])
+      .map(
+        (p, i) => `
+        <div class="cms-card-group">
+          <h3>Slide Proyek #${i + 1}</h3>
+          <div class="cms-form-grid">
+            <div class="cms-field"><label class="cms-label">Nomor</label><input class="cms-input" data-prj-num="${i}" value="${escapeAttr(p.num)}"></div>
+            <div class="cms-field"><label class="cms-label">Judul Proyek</label><input class="cms-input" data-prj-title="${i}" value="${escapeAttr(p.title)}"></div>
+            ${imgUploadField('Gambar Full (.webp)', 'data-prj-img', i, p.img)}
+            <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-prj-desc="${i}">${escapeHtml(p.desc)}</textarea></div>
+          </div>
+        </div>`
+      )
+      .join('');
+
+    document.getElementById('hp-partners-fields').innerHTML = (hp.partners || [])
+      .map(
+        (pt, i) => `
+        <div class="cms-card-group">
+          <h3>Partner #${i + 1}</h3>
+          <div class="cms-form-grid">
+            <div class="cms-field cms-field-full"><label class="cms-label">Nama Perusahaan</label><input class="cms-input" data-prt-name="${i}" value="${escapeAttr(pt.name)}"></div>
+            ${imgUploadField('Logo Partner (.svg / .webp)', 'data-prt-logo', i, pt.logo)}
+          </div>
+        </div>`
+      )
+      .join('');
+
+    document.getElementById('hp-tim-fields').innerHTML = (hp.tim || [])
       .map(
         (m, i) => `
         <div class="cms-card-group">
@@ -168,14 +352,13 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Nama Lengkap</label><input class="cms-input" data-tim-name="${i}" value="${escapeAttr(m.name)}"></div>
             <div class="cms-field"><label class="cms-label">Jabatan</label><input class="cms-input" data-tim-role="${i}" value="${escapeAttr(m.role)}"></div>
-            <div class="cms-field cms-field-full"><label class="cms-label">Foto (.webp)</label><input class="cms-input" data-tim-img="${i}" value="${escapeAttr(m.img)}"></div>
+            ${imgUploadField('Foto Profil (.webp)', 'data-tim-img', i, m.img)}
           </div>
         </div>`
       )
       .join('');
 
-    const testWrap = document.getElementById('hp-testimoni-fields');
-    testWrap.innerHTML = (hp.testimoni || [])
+    document.getElementById('hp-testimoni-fields').innerHTML = (hp.testimoni || [])
       .map(
         (t, i) => `
         <div class="cms-card-group">
@@ -189,8 +372,7 @@
       )
       .join('');
 
-    const faqWrap = document.getElementById('hp-faq-fields');
-    faqWrap.innerHTML = (hp.faq || [])
+    document.getElementById('hp-faq-fields').innerHTML = (hp.faq || [])
       .map(
         (f, i) => `
         <div class="cms-card-group">
@@ -209,13 +391,6 @@
     document.getElementById('hp-office-addr').value = k.address || '';
     document.getElementById('hp-phone-disp').value = k.phoneDisplay || '';
     document.getElementById('hp-wa-num').value = k.waNumber || '';
-  }
-
-  function escapeHtml(s) {
-    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function escapeAttr(s) {
-    return escapeHtml(s).replace(/"/g, '&quot;');
   }
 
   function readHomepageForm() {
@@ -244,6 +419,22 @@
       img: document.querySelector(`[data-svc-img="${i}"]`).value.trim(),
       desc: document.querySelector(`[data-svc-desc="${i}"]`).value.trim()
     }));
+    hp.alurLayanan = (hp.alurLayanan || []).map((a, i) => ({
+      kicker: document.querySelector(`[data-alur-kicker="${i}"]`).value.trim(),
+      title: document.querySelector(`[data-alur-title="${i}"]`).value.trim(),
+      img: document.querySelector(`[data-alur-img="${i}"]`).value.trim(),
+      desc: document.querySelector(`[data-alur-desc="${i}"]`).value.trim()
+    }));
+    hp.proyekSlides = (hp.proyekSlides || []).map((p, i) => ({
+      num: document.querySelector(`[data-prj-num="${i}"]`).value.trim(),
+      title: document.querySelector(`[data-prj-title="${i}"]`).value.trim(),
+      img: document.querySelector(`[data-prj-img="${i}"]`).value.trim(),
+      desc: document.querySelector(`[data-prj-desc="${i}"]`).value.trim()
+    }));
+    hp.partners = (hp.partners || []).map((pt, i) => ({
+      name: document.querySelector(`[data-prt-name="${i}"]`).value.trim(),
+      logo: document.querySelector(`[data-prt-logo="${i}"]`).value.trim()
+    }));
     hp.tim = (hp.tim || []).map((m, i) => ({
       ...m,
       name: document.querySelector(`[data-tim-name="${i}"]`).value.trim(),
@@ -270,18 +461,144 @@
     cmsData.homepage = hp;
   }
 
+  document.getElementById('hp-form').addEventListener('change', async (e) => {
+    const input = e.target;
+    if (!input.classList || !input.classList.contains('hp-img-upload')) return;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const attr = input.dataset.targetAttr;
+    const idx = input.dataset.targetIdx;
+    const targetInput = document.querySelector(`[${attr}="${idx}"]`);
+    if (targetInput) {
+      targetInput.value = await fileToWebpDataUrl(file, 1080, 0.85);
+      showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+    }
+    input.value = '';
+  });
+
   document.getElementById('hp-form').addEventListener('submit', (e) => {
     e.preventDefault();
     readHomepageForm();
     saveData('Konten Homepage berhasil disimpan!');
   });
 
+  // Rich Text Editor Toolbar Wiring
+  function saveSelection() {
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && rteEditor.contains(sel.anchorNode)) {
+      savedSelectionRange = sel.getRangeAt(0).cloneRange();
+    }
+  }
+
+  function restoreSelection() {
+    rteEditor.focus();
+    if (savedSelectionRange) {
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedSelectionRange);
+    }
+  }
+
+  if (rteEditor) {
+    rteEditor.addEventListener('keyup', saveSelection);
+    rteEditor.addEventListener('mouseup', saveSelection);
+    rteEditor.addEventListener('blur', saveSelection);
+  }
+
+  document.querySelectorAll('.rte-btn[data-cmd]').forEach((btn) => {
+    btn.addEventListener('mousedown', (e) => e.preventDefault());
+    btn.addEventListener('click', () => {
+      rteEditor.focus();
+      document.execCommand(btn.dataset.cmd, false, null);
+      saveSelection();
+    });
+  });
+
+  document.querySelectorAll('.rte-btn[data-block]').forEach((btn) => {
+    btn.addEventListener('mousedown', (e) => e.preventDefault());
+    btn.addEventListener('click', () => {
+      rteEditor.focus();
+      document.execCommand('formatBlock', false, btn.dataset.block);
+      saveSelection();
+    });
+  });
+
+  const linkBtn = document.getElementById('rte-link-btn');
+  if (linkBtn) {
+    linkBtn.addEventListener('click', () => {
+      restoreSelection();
+      const url = window.prompt('Masukkan URL tujuan tautan:', 'https://');
+      if (url && /^https?:\/\//i.test(url)) {
+        document.execCommand('createLink', false, url);
+      }
+    });
+  }
+
+  function insertFigureAtCursor(src, captionText = '') {
+    restoreSelection();
+    const html = `<figure class="ad-inline-figure"><img src="${escapeAttr(src)}" alt="${escapeAttr(captionText || 'Ilustrasi artikel Project 28')}"><figcaption>${escapeHtml(captionText || 'Dokumentasi teknis Project 28')}</figcaption></figure><p><br></p>`;
+    document.execCommand('insertHTML', false, html);
+    saveSelection();
+  }
+
+  const rteImgUpload = document.getElementById('rte-img-upload');
+  if (rteImgUpload) {
+    rteImgUpload.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await fileToWebpDataUrl(file, 960, 0.84);
+        const cap = window.prompt('Keterangan gambar (opsional):', file.name.replace(/\.[^.]+$/, '')) || '';
+        insertFigureAtCursor(dataUrl, cap);
+        showToast('Gambar berhasil disisipkan di tengah artikel!');
+      } catch {
+        showToast('Gagal memproses gambar.');
+      }
+      e.target.value = '';
+    });
+  }
+
+  const rteImgUrlBtn = document.getElementById('rte-img-url-btn');
+  if (rteImgUrlBtn) {
+    rteImgUrlBtn.addEventListener('click', () => {
+      const url = window.prompt('Masukkan path/URL gambar:', 'assets/img/field_sensor_bridge.webp');
+      if (url) {
+        const cap = window.prompt('Keterangan gambar (opsional):', 'Dokumentasi Project 28') || '';
+        insertFigureAtCursor(url.trim(), cap);
+      }
+    });
+  }
+
+  const artCoverUpload = document.getElementById('art-cover-upload');
+  if (artCoverUpload) {
+    artCoverUpload.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const dataUrl = await fileToWebpDataUrl(file, 1080, 0.85);
+      document.getElementById('art-img').value = dataUrl;
+      showToast('Cover artikel berhasil diupload!');
+      e.target.value = '';
+    });
+  }
+
+  const renImgUpload = document.getElementById('ren-img-upload');
+  if (renImgUpload) {
+    renImgUpload.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const dataUrl = await fileToWebpDataUrl(file, 960, 0.85);
+      document.getElementById('ren-img').value = dataUrl;
+      showToast('Foto alat sewa berhasil diupload!');
+      e.target.value = '';
+    });
+  }
+
   // Articles Manager
   function renderArticleList(filter = '') {
     const listEl = document.getElementById('art-list');
     const q = filter.toLowerCase();
     const items = (cmsData.articles || []).filter(
-      (a) => !q || a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+      (a) => !q || a.title.toLowerCase().includes(q) || (a.category || '').toLowerCase().includes(q)
     );
     listEl.innerHTML = items
       .map(
@@ -313,11 +630,7 @@
     document.getElementById('art-readtime').value = art.readtime || '4 Menit Baca';
     document.getElementById('art-img').value = art.img || 'assets/img/service_daq.webp';
     document.getElementById('art-lead').value = art.lead || '';
-    const sec0 = (art.sections && art.sections[0]) || {};
-    document.getElementById('art-sec-heading').value = sec0.heading || '';
-    document.getElementById('art-paras').value = (sec0.paras || []).join('\n\n');
-    document.getElementById('art-inline-img').value = (sec0.inlineImg && sec0.inlineImg.src) || '';
-    document.getElementById('art-inline-cap').value = (sec0.inlineImg && sec0.inlineImg.caption) || '';
+    rteEditor.innerHTML = sectionsToHtml(art);
     document.getElementById('art-preview-link').href = `artikel-detail.html?slug=${encodeURIComponent(art.slug)}`;
     renderArticleList(document.getElementById('art-search').value);
   }
@@ -332,10 +645,7 @@
     document.getElementById('art-readtime').value = '4 Menit Baca';
     document.getElementById('art-img').value = 'assets/img/service_daq.webp';
     document.getElementById('art-lead').value = '';
-    document.getElementById('art-sec-heading').value = 'Pembahasan Teknis';
-    document.getElementById('art-paras').value = '';
-    document.getElementById('art-inline-img').value = '';
-    document.getElementById('art-inline-cap').value = '';
+    rteEditor.innerHTML = '';
     renderArticleList(document.getElementById('art-search').value);
   }
 
@@ -351,13 +661,7 @@
   document.getElementById('art-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const slug = slugify(document.getElementById('art-slug').value || document.getElementById('art-title').value);
-    const paras = document
-      .getElementById('art-paras')
-      .value.split(/\n+/)
-      .map((p) => p.trim())
-      .filter(Boolean);
-    const inlineSrc = document.getElementById('art-inline-img').value.trim();
-    const inlineCap = document.getElementById('art-inline-cap').value.trim();
+    const contentHtml = rteEditor.innerHTML.trim() || `<p>${escapeHtml(document.getElementById('art-lead').value.trim())}</p>`;
     const newItem = {
       slug,
       category: document.getElementById('art-category').value,
@@ -366,13 +670,7 @@
       lead: document.getElementById('art-lead').value.trim(),
       readtime: document.getElementById('art-readtime').value.trim() || '4 Menit Baca',
       img: document.getElementById('art-img').value.trim() || 'assets/img/service_daq.webp',
-      sections: [
-        {
-          heading: document.getElementById('art-sec-heading').value.trim() || 'Pembahasan Teknis',
-          paras: paras.length ? paras : [document.getElementById('art-lead').value.trim()],
-          ...(inlineSrc ? { inlineImg: { src: inlineSrc, alt: document.getElementById('art-title').value.trim(), caption: inlineCap } } : {})
-        }
-      ]
+      contentHtml
     };
 
     const idx = (cmsData.articles || []).findIndex((a) => a.slug === (activeArticleSlug || slug));
@@ -498,6 +796,246 @@
     saveData('Unit alat sewa dihapus.');
   });
 
+  // Map Pins Manager + Interactive Click-to-Pin Indonesia Map
+  let cmsPinMap = null;
+  let cmsActiveMarker = null;
+  let cmsPinLayerGroup = null;
+
+  const ID_CITY_PRESETS = {
+    jakarta: [-6.2088, 106.8456],
+    bandung: [-6.9175, 107.6191],
+    semarang: [-6.9667, 110.4167],
+    yogyakarta: [-7.7956, 110.3695],
+    jogja: [-7.7956, 110.3695],
+    surabaya: [-7.2575, 112.7521],
+    malang: [-7.9666, 112.6326],
+    bali: [-8.4095, 115.1889],
+    denpasar: [-8.6705, 115.2126],
+    medan: [3.5952, 98.6722],
+    palembang: [-2.9761, 104.7754],
+    pekanbaru: [0.5071, 101.4478],
+    padang: [-0.9471, 100.4172],
+    lampung: [-5.4292, 105.261],
+    balikpapan: [-1.2379, 116.8529],
+    samarinda: [-0.5022, 117.1536],
+    banjarmasin: [-3.3194, 114.5908],
+    pontianak: [-0.0263, 109.3425],
+    makassar: [-5.1477, 119.4327],
+    manado: [1.4748, 124.8421],
+    ambon: [-3.6954, 128.1814],
+    jayapura: [-2.5916, 140.669]
+  };
+
+  function setPinCoords(lat, lng, pan = false) {
+    const la = Number(lat);
+    const ln = Number(lng);
+    if (!Number.isFinite(la) || !Number.isFinite(ln)) return;
+    document.getElementById('pin-lat').value = la.toFixed(5);
+    document.getElementById('pin-lng').value = ln.toFixed(5);
+    if (cmsActiveMarker) {
+      cmsActiveMarker.setLatLng([la, ln]);
+    }
+    if (pan && cmsPinMap) {
+      cmsPinMap.setView([la, ln], Math.max(cmsPinMap.getZoom(), 7));
+    }
+  }
+
+  function renderMapPinsOverlay() {
+    if (!cmsPinMap || !cmsPinLayerGroup || typeof window.L === 'undefined') return;
+    cmsPinLayerGroup.clearLayers();
+    (cmsData.mapPins || []).forEach((p) => {
+      const m = window.L.circleMarker([Number(p.lat), Number(p.lng)], {
+        radius: p.id === activePinId ? 8 : 6,
+        color: '#0f172a',
+        weight: 2,
+        fillColor: p.id === activePinId ? '#f5b700' : '#0ea5e9',
+        fillOpacity: 0.9
+      });
+      m.bindTooltip(p.title);
+      m.on('click', () => loadPinIntoForm(p.id));
+      m.addTo(cmsPinLayerGroup);
+    });
+  }
+
+  function ensurePinMap() {
+    const mapEl = document.getElementById('cms-pin-map');
+    if (!mapEl || typeof window.L === 'undefined') return;
+    if (!cmsPinMap) {
+      const indonesiaBounds = window.L.latLngBounds([-11.5, 94.5], [6.5, 141.5]);
+      cmsPinMap = window.L.map(mapEl, {
+        maxBounds: indonesiaBounds,
+        maxBoundsViscosity: 0.9,
+        minZoom: 4,
+        maxZoom: 16
+      });
+      window.L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 18,
+        attribution: '&copy; Google Maps'
+      }).addTo(cmsPinMap);
+      cmsPinMap.fitBounds([[-10.2, 95.2], [5.8, 140.8]]);
+      cmsPinLayerGroup = window.L.layerGroup().addTo(cmsPinMap);
+
+      const lat0 = Number.parseFloat(document.getElementById('pin-lat').value) || -6.2;
+      const lng0 = Number.parseFloat(document.getElementById('pin-lng').value) || 106.8;
+      cmsActiveMarker = window.L.marker([lat0, lng0], { draggable: true }).addTo(cmsPinMap);
+      cmsActiveMarker.on('dragend', () => {
+        const pos = cmsActiveMarker.getLatLng();
+        setPinCoords(pos.lat, pos.lng, false);
+        showToast('Titik lokasi pin diperbarui.');
+      });
+      cmsPinMap.on('click', (e) => {
+        setPinCoords(e.latlng.lat, e.latlng.lng, false);
+        showToast('Titik lokasi dipilih dari peta!');
+      });
+    }
+    cmsPinMap.invalidateSize();
+    renderMapPinsOverlay();
+    const curLat = Number.parseFloat(document.getElementById('pin-lat').value);
+    const curLng = Number.parseFloat(document.getElementById('pin-lng').value);
+    if (Number.isFinite(curLat) && Number.isFinite(curLng)) {
+      setPinCoords(curLat, curLng, false);
+    }
+  }
+
+  const pinSearchBtn = document.getElementById('btn-pin-city-search');
+  if (pinSearchBtn) {
+    pinSearchBtn.addEventListener('click', async () => {
+      const q = (document.getElementById('pin-city-search').value || '').trim().toLowerCase();
+      if (!q) return;
+      ensurePinMap();
+      const presetKey = Object.keys(ID_CITY_PRESETS)
+        .sort((a, b) => b.length - a.length)
+        .find((k) => q.includes(k));
+      if (presetKey) {
+        const [la, ln] = ID_CITY_PRESETS[presetKey];
+        setPinCoords(la, ln, true);
+        showToast(`Lokasi dipindah ke ${presetKey.toUpperCase()}. Klik peta untuk presisi.`);
+        return;
+      }
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?countrycodes=id&format=json&limit=1&q=${encodeURIComponent(q)}`);
+        const items = await res.json();
+        if (items && items[0]) {
+          setPinCoords(items[0].lat, items[0].lon, true);
+          showToast(`Lokasi "${items[0].display_name.split(',')[0]}" dipilih.`);
+          return;
+        }
+      } catch {}
+      showToast('Kota tidak ditemukan. Silakan klik langsung di peta Indonesia.');
+    });
+  }
+
+  function renderPinList() {
+    const listEl = document.getElementById('pin-list');
+    if (!listEl) return;
+    listEl.innerHTML = (cmsData.mapPins || [])
+      .map(
+        (p) => `
+        <button type="button" class="cms-item-row${p.id === activePinId ? ' is-active' : ''}" data-pin-id="${escapeAttr(p.id)}">
+          <img class="cms-item-thumb" src="${escapeAttr(p.img)}" alt="">
+          <span class="cms-item-meta">
+            <span class="cms-item-title">${escapeHtml(p.title)}</span>
+            <span class="cms-item-sub">${escapeHtml(p.meta)}</span>
+          </span>
+        </button>`
+      )
+      .join('');
+    listEl.querySelectorAll('[data-pin-id]').forEach((btn) => {
+      btn.addEventListener('click', () => loadPinIntoForm(btn.dataset.pinId));
+    });
+  }
+
+  function loadPinIntoForm(id) {
+    const p = (cmsData.mapPins || []).find((x) => x.id === id);
+    if (!p) return;
+    activePinId = p.id;
+    document.getElementById('pin-editor-heading').textContent = 'Edit Pin Proyek';
+    document.getElementById('pin-title').value = p.title || '';
+    document.getElementById('pin-id').value = p.id || '';
+    document.getElementById('pin-meta').value = p.meta || '';
+    document.getElementById('pin-lat').value = p.lat ?? -6.2;
+    document.getElementById('pin-lng').value = p.lng ?? 106.8;
+    document.getElementById('pin-img').value = p.img || 'assets/img/asset_1.webp';
+    document.getElementById('pin-desc').value = p.desc || '';
+    setPinCoords(p.lat ?? -6.2, p.lng ?? 106.8, true);
+    renderPinList();
+    renderMapPinsOverlay();
+  }
+
+  function startNewPin() {
+    activePinId = null;
+    document.getElementById('pin-editor-heading').textContent = 'Tambah Pin Peta Baru (Klik Peta)';
+    document.getElementById('pin-title').value = '';
+    document.getElementById('pin-id').value = '';
+    document.getElementById('pin-meta').value = 'PROYEK BARU · INDONESIA';
+    setPinCoords(-2.5, 118.0, false);
+    if (cmsPinMap) cmsPinMap.fitBounds([[-10.2, 95.2], [5.8, 140.8]]);
+    document.getElementById('pin-img').value = 'assets/img/asset_1.webp';
+    document.getElementById('pin-desc').value = '';
+    renderPinList();
+    renderMapPinsOverlay();
+  }
+
+  const pinTitleInput = document.getElementById('pin-title');
+  if (pinTitleInput) {
+    pinTitleInput.addEventListener('input', (e) => {
+      if (!activePinId) document.getElementById('pin-id').value = slugify(e.target.value);
+    });
+  }
+  const btnNewPin = document.getElementById('btn-new-pin');
+  if (btnNewPin) btnNewPin.addEventListener('click', startNewPin);
+
+  const pinImgUpload = document.getElementById('pin-img-upload');
+  if (pinImgUpload) {
+    pinImgUpload.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById('pin-img').value = await fileToWebpDataUrl(file, 960, 0.85);
+      showToast('Foto pin peta berhasil diupload!');
+      e.target.value = '';
+    });
+  }
+
+  const pinForm = document.getElementById('pin-form');
+  if (pinForm) {
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = slugify(document.getElementById('pin-id').value || document.getElementById('pin-title').value);
+      const newItem = {
+        id,
+        lat: Number.parseFloat(document.getElementById('pin-lat').value),
+        lng: Number.parseFloat(document.getElementById('pin-lng').value),
+        meta: document.getElementById('pin-meta').value.trim(),
+        title: document.getElementById('pin-title').value.trim(),
+        desc: document.getElementById('pin-desc').value.trim(),
+        img: document.getElementById('pin-img').value.trim() || 'assets/img/asset_1.webp'
+      };
+      cmsData.mapPins = cmsData.mapPins || [];
+      const idx = cmsData.mapPins.findIndex((p) => p.id === (activePinId || id));
+      if (idx >= 0) cmsData.mapPins[idx] = newItem;
+      else cmsData.mapPins.push(newItem);
+      activePinId = id;
+      renderPinList();
+      loadPinIntoForm(id);
+      saveData(`Pin "${newItem.title}" berhasil disimpan!`);
+    });
+  }
+
+  const btnDeletePin = document.getElementById('btn-delete-pin');
+  if (btnDeletePin) {
+    btnDeletePin.addEventListener('click', () => {
+      if (!activePinId || (cmsData.mapPins || []).length <= 1) {
+        showToast('Minimal harus ada 1 pin peta.');
+        return;
+      }
+      cmsData.mapPins = cmsData.mapPins.filter((p) => p.id !== activePinId);
+      activePinId = cmsData.mapPins[0].id;
+      renderPinList();
+      loadPinIntoForm(activePinId);
+      saveData('Pin peta dihapus.');
+    });
+  }
+
   // Global Save, Export, Import, Reset
   document.getElementById('cms-global-save').addEventListener('click', () => {
     readHomepageForm();
@@ -536,8 +1074,11 @@
 
   document.getElementById('btn-reset-default').addEventListener('click', async () => {
     window.localStorage.removeItem(STORAGE_KEY);
-    const res = await fetch('cms-data.json', { cache: 'no-store' });
-    if (res.ok) cmsData = await res.json();
+    cmsData = cloneDefault();
+    try {
+      const res = await fetch('cms-data.json', { cache: 'no-store' });
+      if (res.ok) cmsData = mergeWithDefault(await res.json());
+    } catch {}
     initUI();
     showToast('Data dikembalikan ke default.');
   });
@@ -554,9 +1095,18 @@
       renderRentalList();
       loadRentalIntoForm(activeRentalId);
     }
+    if (cmsData.mapPins && cmsData.mapPins.length) {
+      activePinId = cmsData.mapPins[0].id;
+      renderPinList();
+      loadPinIntoForm(activePinId);
+    }
     refreshOverview();
     refreshJsonPreview();
   }
 
-  loadInitialData();
+  if (window.sessionStorage.getItem(AUTH_KEY) === '1') {
+    setAuthenticated(true);
+  } else {
+    setAuthenticated(false);
+  }
 })();

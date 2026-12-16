@@ -23,35 +23,35 @@
     "layanan": [
       {
         "title": "Pemasangan Sensor Vibrasi",
-        "desc": "Instalasi akselerometer tri-axial dan node nirkabel pada bangunan, jembatan, dan fasilitas industri.",
-        "img": "assets/img/service_sensor.webp"
+        "desc": "Pemasangan sensor oleh tenaga ahli pada titik optimal gedung, jembatan, mesin produksi, beserta konfigurasi sistem akuisisi data dan verifikasi kualitas sinyal.",
+        "img": "assets/img/field_sensor_bridge.webp"
       },
       {
-        "title": "Pengujian Getaran & Assessment",
-        "desc": "Uji getaran dinamis, identifikasi frekuensi natural, dan evaluasi keamanan struktur standar DIN 4150-3.",
-        "img": "assets/img/service_bridge.webp"
+        "title": "Layanan Pengujian Getaran",
+        "desc": "Evaluasi respons dinamis, frekuensi alami, rasio redaman, dan deteksi dini ketidakwajaran getaran pada gedung, jembatan, serta peralatan industri.",
+        "img": "assets/img/id_prj_barelang.webp"
       },
       {
-        "title": "Akuisisi Data & SHMS 24/7",
-        "desc": "Pemantauan kesehatan struktur jarak jauh dengan telemetri real-time dan sistem peringatan dini.",
+        "title": "Pengambilan Data Getaran",
+        "desc": "Akuisisi data getaran presisi dengan peralatan terkalibrasi untuk mendukung evaluasi kinerja struktur, kondisi mesin, dan pengambilan keputusan teknis.",
         "img": "assets/img/service_daq.webp"
       }
     ],
     "testimoni": [
       {
-        "quote": "\"Data frekuensi natural dan spektrum FFT dari tim Project 28 sangat membantu validasi keamanan struktur jembatan bentang panjang kami.\"",
-        "author": "Ir. Hendra Wijaya",
-        "role": "Lead Structural Engineer · Infrastruktur"
+        "quote": "Tim datang tepat waktu, pemasangan sensor rapi, dan hasil frekuensi natural jembatan dipresentasikan dengan jelas sehingga mudah kami tindak lanjuti.",
+        "author": "Tim Teknis Pengujian Jembatan",
+        "role": "Dynamic Loading Test, Palembang 2021"
       },
       {
-        "quote": "\"Sewa unit DAQ sekaligus pendampingan tim lapangan mempercepat proses assessment gedung bertingkat tanpa mengganggu operasional.\"",
-        "author": "Rizky Pratama, S.T.",
-        "role": "Project Manager · Konstruksi Komersial"
+        "quote": "Data lendutan, regangan, dan getaran tersaji lengkap dalam satu laporan. Perbandingan dengan nilai teoritik membantu proses evaluasi struktur.",
+        "author": "Pengawas Proyek Jembatan",
+        "role": "Uji Statik & Dinamis, Tangerang 2024"
       },
       {
-        "quote": "\"Laporan DIN 4150-3 yang disajikan jelas, terukur, dan mudah dipresentasikan kepada manajemen serta pemilik aset.\"",
-        "author": "Dian Kusuma",
-        "role": "HSE & Asset Integrity · Energi"
+        "quote": "Rekomendasi mitigasi getaran dan kebisingan disusun berdasarkan standar yang jelas, sangat membantu keputusan operasional fasilitas kami.",
+        "author": "Tim HSE Fasilitas Energi",
+        "role": "Studi Getaran EHTFS"
       }
     ],
     "tim": [
@@ -103,8 +103,173 @@
       "email": "halo@project28.id",
       "prefooterTitle": "Siap Menguji Struktur Anda?",
       "prefooterSub": "Konsultasikan kebutuhan uji getaran bangunan, assessment jembatan, atau sewa sensor SHMS dengan tim engineer kami."
-    }
+    },
+    "alurLayanan": [
+      {
+        "kicker": "TAHAP 01 · MOBILISASI",
+        "title": "Tim Datang ke Lapangan",
+        "desc": "Engineer Project 28 turun langsung ke lokasi gedung, jembatan, atau fasilitas industri membawa perangkat terkalibrasi lengkap.",
+        "img": "assets/img/team_field_engineers.webp"
+      },
+      {
+        "kicker": "TAHAP 02 · SURVEI & PEMETAAN",
+        "title": "Assessment Gedung & Struktur",
+        "desc": "Inspeksi awal kondisi elemen struktur serta penentuan titik nodal optimal untuk penempatan sensor akselerometer tri-axial.",
+        "img": "assets/img/hero_minimalist_arch.webp"
+      },
+      {
+        "kicker": "TAHAP 03 · AKUISISI DATA",
+        "title": "Pengujian Menggunakan Sensor",
+        "desc": "Pemasangan node sensor dan perekaman data getaran (ambient vibration, OMA/EMA, dan uji beban) secara real-time dan sinkron.",
+        "img": "assets/img/field_sensor_bridge.webp"
+      },
+      {
+        "kicker": "TAHAP 04 · PELAPORAN RESMI",
+        "title": "Presentasi Hasil & Rekomendasi",
+        "desc": "Pengolahan spektrum frekuensi FFT, evaluasi ambang batas DIN 4150-3 / ISO 2631, serta pemaparan hasil teknis kepada klien.",
+        "img": "assets/img/service_daq.webp"
+      }
+    ],
+    "proyekSlides": [
+      {
+        "num": "01",
+        "title": "Dynamic Loading Test Jembatan Ampera",
+        "desc": "Identifikasi frekuensi natural dan mode shape getar di Palembang (2021) menggunakan jaringan sensor akselerometer melalui metode OMA dan EMA dengan eksitasi beban kendaraan.",
+        "img": "assets/img/id_prj_ampera_lrt.webp"
+      },
+      {
+        "num": "02",
+        "title": "Uji Statik & Dinamis Jembatan BSD",
+        "desc": "Evaluasi struktur atas jembatan di Tangerang (2024) melalui pengukuran lendutan, regangan, dan respons getaran dinamis terhadap kriteria teoritik dan standar teknis nasional.",
+        "img": "assets/img/id_prj_suramadu.webp"
+      },
+      {
+        "num": "03",
+        "title": "Akuisisi Dinamis Viaduct & Koridor Rel",
+        "desc": "Pemantauan respons getaran struktur beton prategang dan jembatan layang terhadap beban operasional menggunakan sistem akuisisi multi-channel tersinkronisasi.",
+        "img": "assets/img/id_prj_mrt_elevated.webp"
+      },
+      {
+        "num": "04",
+        "title": "Studi Getaran Gedung Tinggi & EHTFS Pertamina",
+        "desc": "Evaluasi gangguan getaran dan kebisingan di sekitar fasilitas flare stack Pertamina serta assessment gedung bertingkat berdasarkan standar kenyamanan dan keamanan struktur.",
+        "img": "assets/img/id_prj_scbd_jakarta.webp"
+      }
+    ],
+    "partners": [
+      { "name": "Pertamina", "logo": "assets/img/partners/pertamina.svg" },
+      { "name": "Wijaya Karya (WIKA)", "logo": "assets/img/partners/wika.svg" },
+      { "name": "Jasa Marga", "logo": "assets/img/partners/jasamarga.svg" },
+      { "name": "Hutama Karya", "logo": "assets/img/partners/hutamakarya.svg" },
+      { "name": "PLN Persero", "logo": "assets/img/partners/pln.svg" },
+      { "name": "Kementerian PUPR", "logo": "assets/img/partners/pupr.svg" },
+      { "name": "Bukit Asam", "logo": "assets/img/partners/bukitasam.webp" },
+      { "name": "Pelindo", "logo": "assets/img/partners/pelindo.webp" },
+      { "name": "Kereta Api Indonesia (KAI)", "logo": "assets/img/partners/kai.svg" },
+      { "name": "MIND ID", "logo": "assets/img/partners/mindid.svg" }
+    ]
   },
+  "mapPins": [
+    {
+      "id": "palembang",
+      "lat": -2.9919,
+      "lng": 104.7634,
+      "meta": "PROYEK TERDOKUMENTASI · PALEMBANG (2021)",
+      "title": "Pengujian Getaran Jembatan Ampera",
+      "desc": "Pekerjaan: Dynamic loading test menggunakan jaringan sensor akselerometer untuk identifikasi frekuensi natural dan mode shape melalui metode OMA dan EMA.",
+      "img": "assets/img/asset_1.webp"
+    },
+    {
+      "id": "jambi",
+      "lat": -1.6101,
+      "lng": 103.6131,
+      "meta": "PROTOTIPE WILAYAH · JAMBI",
+      "title": "Prototipe Monitoring Getaran Infrastruktur Jambi",
+      "desc": "Cakupan prototipe: Pemantauan getaran struktur jembatan dan bangunan layanan publik menggunakan node sensor akselerometer tri-axial.",
+      "img": "assets/img/field_sensor_bridge.webp"
+    },
+    {
+      "id": "pangkalpinang",
+      "lat": -2.1316,
+      "lng": 106.1169,
+      "meta": "PROTOTIPE WILAYAH · PANGKALPINANG",
+      "title": "Prototipe Assessment Struktur Pangkalpinang",
+      "desc": "Cakupan prototipe: Pengujian respons dinamis bangunan bertingkat dan fasilitas pelabuhan dengan standar evaluasi getaran DIN 4150-3.",
+      "img": "assets/img/service_bridge.webp"
+    },
+    {
+      "id": "bsd",
+      "lat": -6.3024,
+      "lng": 106.6522,
+      "meta": "PROYEK TERDOKUMENTASI · TANGERANG (2024)",
+      "title": "Pengujian Statik & Dinamis Jembatan BSD",
+      "desc": "Pekerjaan: Pengukuran lendutan, regangan, dan respons getaran struktur atas jembatan akibat beban kendaraan terhadap standar kelayakan.",
+      "img": "assets/img/asset_3.webp"
+    },
+    {
+      "id": "jogja",
+      "lat": -7.7956,
+      "lng": 110.3695,
+      "meta": "PROTOTIPE WILAYAH · YOGYAKARTA",
+      "title": "Prototipe Uji Getaran Struktur Yogyakarta",
+      "desc": "Cakupan prototipe: Assessment getaran gedung dan struktur sensitif menggunakan sensor akselerometer presisi tinggi.",
+      "img": "assets/img/hero_minimalist_arch.webp"
+    },
+    {
+      "id": "surabaya",
+      "lat": -7.2575,
+      "lng": 112.7521,
+      "meta": "PROTOTIPE WILAYAH · SURABAYA",
+      "title": "Prototipe Pemantauan Getaran Surabaya",
+      "desc": "Cakupan prototipe: Pengujian getaran gedung bertingkat, fasilitas industri, dan jalan layang perkotaan berbasis akuisisi multi-channel.",
+      "img": "assets/img/gallery_arch_1.webp"
+    },
+    {
+      "id": "malang",
+      "lat": -7.9585,
+      "lng": 112.7124,
+      "meta": "KANTOR PUSAT & LAB · KABUPATEN MALANG",
+      "title": "Workshop PT Persada Muda Berkarya (Pakis)",
+      "desc": "Pusat riset, perakitan hardware sensor akselerometer, firmware akuisisi, dan kalibrasi peralatan uji getaran Project 28.",
+      "img": "assets/img/team_field_engineers.webp"
+    },
+    {
+      "id": "pamekasan",
+      "lat": -7.1613,
+      "lng": 113.4825,
+      "meta": "PROTOTIPE WILAYAH · PAMEKASAN",
+      "title": "Prototipe Assessment Bangunan Pamekasan",
+      "desc": "Cakupan prototipe: Pengukuran getaran struktur bangunan di Madura lengkap dengan analisis spektrum frekuensi dan presentasi hasil.",
+      "img": "assets/img/service_daq.webp"
+    },
+    {
+      "id": "kalimantan",
+      "lat": -1.2379,
+      "lng": 116.8529,
+      "meta": "PROTOTIPE WILAYAH · KALIMANTAN",
+      "title": "Prototipe Pemantauan Struktur Kalimantan",
+      "desc": "Cakupan prototipe: Monitoring getaran struktur jembatan dan fasilitas energi menggunakan sistem telemetri SHMS.",
+      "img": "assets/img/gallery_arch_2.webp"
+    },
+    {
+      "id": "sulawesi",
+      "lat": -5.1477,
+      "lng": 119.4327,
+      "meta": "PROTOTIPE WILAYAH · SULAWESI",
+      "title": "Prototipe Monitoring Infrastruktur Sulawesi",
+      "desc": "Cakupan prototipe: Assessment jembatan dan bangunan komersial menggunakan jaringan sensor akselerometer portabel.",
+      "img": "assets/img/gallery_arch_4.webp"
+    },
+    {
+      "id": "papua",
+      "lat": -2.5916,
+      "lng": 140.669,
+      "meta": "PROTOTIPE WILAYAH · PAPUA",
+      "title": "Prototipe Assessment Struktur Papua",
+      "desc": "Cakupan prototipe: Pengambilan data getaran dan evaluasi kelayakan struktur jembatan bentang panjang serta bangunan vital.",
+      "img": "assets/img/service_construction.webp"
+    }
+  ],
   "articles": [
     {
       "slug": "ppv",

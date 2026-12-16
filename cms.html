@@ -3,407 +3,573 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project 28 CMS Studio | Glass Dashboard</title>
+  <title>Project 28 CMS Studio </title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="cms.css">
 </head>
 <body>
-  <div class="cms-ambient" aria-hidden="true"></div>
+  <div class="lm-backdrop" aria-hidden="true"></div>
 
-  <div class="cms-shell">
-    <!-- GLASS SIDEBAR -->
-    <aside class="cms-sidebar" id="cms-sidebar" aria-label="Navigasi CMS Project 28">
-      <div class="cms-brand-row">
-        <span class="cms-brand-pill">
-          <img src="assets/img/logo_persada_wide.webp" alt="PT Persada Muda Berkarya" width="130" height="40">
-        </span>
-        <span class="cms-badge">CMS</span>
+  <!-- LOGIN GATE -->
+  <section class="lm-login-gate" id="cms-login-gate" aria-labelledby="login-title">
+    <div class="lm-login-card">
+      <div class="lm-login-brand">
+        <img src="assets/img/logo_persada_wide.webp" alt="Logo PT Persada Muda Berkarya" width="144" height="44">
+        <span class="lm-brand-tag">CMS STUDIO</span>
       </div>
+      <h1 class="lm-login-title" id="login-title">Masuk ke Studio Konten</h1>
+      <p class="lm-login-sub">Kelola beranda, artikel rich-text, katalog alat sewa, dan peta proyek Project 28.</p>
 
-      <nav class="cms-nav" role="tablist" aria-label="Menu utama CMS">
-        <button type="button" class="cms-nav-btn is-active" data-view="overview">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-          <span>Overview</span>
-        </button>
-        <button type="button" class="cms-nav-btn" data-view="homepage">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-          <span>Homepage Editor</span>
-        </button>
-        <button type="button" class="cms-nav-btn" data-view="articles">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-          <span>Kelola Artikel</span>
-        </button>
-        <button type="button" class="cms-nav-btn" data-view="rentals">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          <span>Kelola Alat Sewa</span>
-        </button>
-        <button type="button" class="cms-nav-btn" data-view="publish">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Publish &amp; Backup</span>
-        </button>
-      </nav>
-
-      <div class="cms-sidebar-foot">
-        <a href="index.html" target="_blank" rel="noopener noreferrer" class="cms-btn">Lihat Website Live &#8599;</a>
-        <button type="button" class="cms-btn cms-btn-accent" id="cms-quick-export">Export cms-data.json</button>
-      </div>
-    </aside>
-
-    <!-- MAIN WORKSPACE -->
-    <main class="cms-main">
-      <header class="glass-panel cms-topbar">
-        <div class="cms-topbar-left">
-          <button type="button" class="cms-menu-toggle" id="cms-menu-toggle" aria-label="Buka menu CMS">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <div>
-            <h1 class="cms-page-title" id="cms-view-title">Overview Studio</h1>
-            <p class="cms-page-sub" id="cms-view-sub">Kelola seluruh konten homepage, artikel teknis, dan katalog sewa alat Project 28.</p>
+      <form id="cms-login-form" class="lm-login-form" novalidate>
+        <div class="cms-field">
+          <label class="cms-label" for="login-user">Email / Username Admin</label>
+          <input class="cms-input" id="login-user" type="text" autocomplete="username" placeholder="admin@project28.id" required>
+        </div>
+        <div class="cms-field">
+          <label class="cms-label" for="login-pass">Kata Sandi</label>
+          <div class="cms-input-row">
+            <input class="cms-input" id="login-pass" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" class="lm-btn" id="btn-toggle-pass" aria-label="Tampilkan atau sembunyikan kata sandi" style="flex-shrink:0;">Lihat</button>
           </div>
         </div>
+        <div class="lm-login-error" id="login-error" role="alert" hidden></div>
+        <button type="submit" class="lm-btn lm-btn-dark lm-login-submit">Masuk ke Dashboard</button>
+      </form>
 
-        <div class="cms-topbar-actions">
-          <span class="cms-sync-pill"><span class="cms-sync-dot" aria-hidden="true"></span>Live Sync Aktif</span>
-          <a href="index.html" target="_blank" rel="noopener noreferrer" class="cms-btn">Preview Beranda</a>
-          <button type="button" class="cms-btn cms-btn-accent" id="cms-global-save">Simpan Semua</button>
+      <div class="lm-login-foot">
+        <a href="index.html" class="lm-login-back">&larr; Kembali ke Beranda Project 28</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lm-outer" id="cms-app-outer" hidden>
+    <div class="lm-app-frame" id="cms-app-frame">
+      <!-- LAMORA CHROME TOPBAR -->
+      <header class="lm-chrome-bar">
+        <div class="lm-chrome-left">
+          <button type="button" class="lm-menu-btn" id="cms-menu-toggle" aria-label="Buka menu CMS">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a href="index.html" class="lm-brand" aria-label="Project 28 Beranda">
+            <img src="assets/img/logo_persada_wide.webp" alt="Logo PT Persada Muda Berkarya" width="128" height="40">
+            <span class="lm-brand-tag">CMS STUDIO</span>
+          </a>
+        </div>
+
+        <div class="lm-chrome-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="cms-global-search" placeholder="Cari artikel atau lompat ke editor..." aria-label="Pencarian cepat CMS">
+        </div>
+
+        <div class="lm-chrome-actions">
+          <span class="lm-sync-pill"><span class="lm-sync-dot" aria-hidden="true"></span>Live Sync</span>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="lm-btn">Preview Web &#8599;</a>
+          <button type="button" class="lm-btn lm-btn-dark" id="cms-global-save">Simpan Semua</button>
+          <button type="button" class="lm-btn lm-btn-danger" id="cms-logout-btn">Keluar</button>
         </div>
       </header>
 
-      <!-- VIEW 1: OVERVIEW -->
-      <section class="cms-view is-active" id="view-overview">
-        <div class="cms-kpi-grid">
-          <article class="glass-panel cms-kpi-card">
-            <span class="cms-kpi-label">Section Homepage</span>
-            <strong class="cms-kpi-value">8 Blok</strong>
-            <span class="cms-kpi-note">Hero, Tentang, Layanan, Tim, FAQ, Kontak</span>
-          </article>
-          <article class="glass-panel cms-kpi-card">
-            <span class="cms-kpi-label">Artikel Terbit</span>
-            <strong class="cms-kpi-value" id="kpi-articles">4</strong>
-            <span class="cms-kpi-note">Tampil di Beranda &amp; Index Artikel</span>
-          </article>
-          <article class="glass-panel cms-kpi-card">
-            <span class="cms-kpi-label">Unit Alat Sewa</span>
-            <strong class="cms-kpi-value" id="kpi-rentals">4</strong>
-            <span class="cms-kpi-note">Tersinkron ke halaman Sewa Detail</span>
-          </article>
-          <article class="glass-panel cms-kpi-card">
-            <span class="cms-kpi-label">Pertanyaan FAQ</span>
-            <strong class="cms-kpi-value" id="kpi-faq">5</strong>
-            <span class="cms-kpi-note">Accordion interaktif siap edit</span>
-          </article>
-        </div>
+      <div class="lm-body">
+        <!-- SIDEBAR -->
+        <aside class="lm-sidebar" id="cms-sidebar" aria-label="Navigasi CMS Project 28">
+          <button type="button" class="lm-nav-btn is-active" data-view="overview">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="lm-nav-btn" data-view="homepage">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Homepage</span>
+          </button>
+          <button type="button" class="lm-nav-btn" data-view="articles">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            <span>Artikel (Rich Editor)</span>
+          </button>
+          <button type="button" class="lm-nav-btn" data-view="rentals">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span>Alat Sewa</span>
+          </button>
+          <button type="button" class="lm-nav-btn" data-view="mappins">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Peta Proyek</span>
+          </button>
+          <button type="button" class="lm-nav-btn" data-view="publish">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Publish &amp; Backup</span>
+          </button>
 
-        <div class="glass-panel cms-editor-panel">
-          <div class="cms-editor-head">
-            <h2>Aksi Cepat Pengelolaan Konten</h2>
-            <div class="cms-editor-actions">
-              <button type="button" class="cms-btn cms-btn-accent" data-jump-action="new-article">+ Buat Artikel Baru</button>
-              <button type="button" class="cms-btn" data-jump-action="new-rental">+ Tambah Alat Sewa</button>
-              <button type="button" class="cms-btn" data-jump-view="homepage">Edit Hero &amp; Tentang</button>
-            </div>
+          <div class="lm-sidebar-foot">
+            <button type="button" class="lm-btn lm-btn-accent" id="cms-quick-export">Export cms-data.json</button>
           </div>
-          <p class="cms-page-sub">
-            Setiap perubahan yang Anda simpan langsung memperbarui tampilan <strong>index.html</strong>, <strong>artikel.html</strong>, <strong>artikel-detail.html</strong>, dan <strong>sewa-detail.html</strong> secara real-time di browser. Gunakan menu <strong>Publish &amp; Backup</strong> untuk mengunduh <code>cms-data.json</code> sebelum commit ke GitHub Pages.
-          </p>
-        </div>
-      </section>
+        </aside>
 
-      <!-- VIEW 2: HOMEPAGE EDITOR -->
-      <section class="cms-view" id="view-homepage">
-        <div class="glass-panel cms-subtabs" role="tablist" aria-label="Pilih blok homepage">
-          <button type="button" class="cms-subtab is-active" data-hp-tab="hero">Hero Section</button>
-          <button type="button" class="cms-subtab" data-hp-tab="tentang">Tentang &amp; Visi Misi</button>
-          <button type="button" class="cms-subtab" data-hp-tab="layanan">Layanan</button>
-          <button type="button" class="cms-subtab" data-hp-tab="tim">Tim &amp; Testimoni</button>
-          <button type="button" class="cms-subtab" data-hp-tab="faq">FAQ &amp; Kontak</button>
-        </div>
-
-        <form id="hp-form" class="glass-panel">
-          <!-- Hero Tab -->
-          <div class="cms-subpanel is-active" data-hp-panel="hero">
-            <div class="cms-editor-head">
-              <h2>Hero Section</h2>
-              <button type="submit" class="cms-btn cms-btn-accent">Simpan Homepage</button>
-            </div>
-            <div class="cms-form-grid">
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-hero-meta">Kicker / Tagline Atas</label>
-                <input class="cms-input" id="hp-hero-meta" type="text">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-hero-title">Judul Utama Hero (H1)</label>
-                <input class="cms-input" id="hp-hero-title" type="text">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="hp-hero-cta">Teks Tombol CTA</label>
-                <input class="cms-input" id="hp-hero-cta" type="text">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="hp-hero-href">Target Link CTA</label>
-                <input class="cms-input" id="hp-hero-href" type="text">
-              </div>
+        <!-- MAIN WORKSPACE -->
+        <main class="lm-main">
+          <div class="lm-view-header">
+            <div>
+              <h1 class="lm-view-title" id="cms-view-title">Overview Studio</h1>
+              <p class="lm-view-sub" id="cms-view-sub">Kelola seluruh konten homepage, artikel rich-text, dan katalog alat sewa Project 28.</p>
             </div>
           </div>
 
-          <!-- Tentang & Visi Misi Tab -->
-          <div class="cms-subpanel" data-hp-panel="tentang">
-            <div class="cms-editor-head">
-              <h2>Tentang Project 28 &amp; Visi Misi</h2>
-              <button type="submit" class="cms-btn cms-btn-accent">Simpan Homepage</button>
+          <!-- VIEW 1: OVERVIEW -->
+          <section class="cms-view is-active" id="view-overview">
+            <div class="lm-kpi-grid">
+              <article class="lm-card lm-kpi-card">
+                <div class="lm-kpi-top"><span class="lm-kpi-label">Section Homepage</span><span class="lm-kpi-chip is-amber">Lengkap</span></div>
+                <strong class="lm-kpi-value">12 Blok</strong>
+              </article>
+              <article class="lm-card lm-kpi-card">
+                <div class="lm-kpi-top"><span class="lm-kpi-label">Artikel Terbit</span><span class="lm-kpi-chip">WYSIWYG</span></div>
+                <strong class="lm-kpi-value" id="kpi-articles">4</strong>
+              </article>
+              <article class="lm-card lm-kpi-card">
+                <div class="lm-kpi-top"><span class="lm-kpi-label">Unit Alat Sewa</span><span class="lm-kpi-chip is-amber">Katalog</span></div>
+                <strong class="lm-kpi-value" id="kpi-rentals">4</strong>
+              </article>
+              <article class="lm-card lm-kpi-card">
+                <div class="lm-kpi-top"><span class="lm-kpi-label">Pin Peta Proyek</span><span class="lm-kpi-chip">Indonesia</span></div>
+                <strong class="lm-kpi-value" id="kpi-pins">11</strong>
+              </article>
             </div>
-            <div class="cms-form-grid">
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-about-heading">Judul Tentang</label>
-                <input class="cms-input" id="hp-about-heading" type="text">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-about-lead">Deskripsi Tentang</label>
-                <textarea class="cms-textarea" id="hp-about-lead"></textarea>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="hp-visi-title">Judul Visi</label>
-                <input class="cms-input" id="hp-visi-title" type="text">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="hp-misi-title">Judul Misi</label>
-                <input class="cms-input" id="hp-misi-title" type="text">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-visi-text">Isi Visi Perusahaan</label>
-                <textarea class="cms-textarea" id="hp-visi-text"></textarea>
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="hp-misi-bullets">Poin Misi (1 poin per baris)</label>
-                <textarea class="cms-textarea" id="hp-misi-bullets"></textarea>
-              </div>
-            </div>
-          </div>
 
-          <!-- Layanan Tab -->
-          <div class="cms-subpanel" data-hp-panel="layanan">
-            <div class="cms-editor-head">
-              <h2>3 Kartu Layanan Utama</h2>
-              <button type="submit" class="cms-btn cms-btn-accent">Simpan Homepage</button>
-            </div>
-            <div id="hp-layanan-fields"></div>
-          </div>
-
-          <!-- Tim & Testimoni Tab -->
-          <div class="cms-subpanel" data-hp-panel="tim">
-            <div class="cms-editor-head">
-              <h2>Tim Inti &amp; Testimoni Klien</h2>
-              <button type="submit" class="cms-btn cms-btn-accent">Simpan Homepage</button>
-            </div>
-            <div id="hp-tim-fields"></div>
-            <div id="hp-testimoni-fields"></div>
-          </div>
-
-          <!-- FAQ & Kontak Tab -->
-          <div class="cms-subpanel" data-hp-panel="faq">
-            <div class="cms-editor-head">
-              <h2>FAQ Accordion &amp; Informasi Kontak</h2>
-              <button type="submit" class="cms-btn cms-btn-accent">Simpan Homepage</button>
-            </div>
-            <div id="hp-faq-fields"></div>
-            <div class="cms-card-group">
-              <h3>Kontak &amp; Pre-Footer</h3>
-              <div class="cms-form-grid">
-                <div class="cms-field cms-field-full">
-                  <label class="cms-label" for="hp-prefooter-title">Judul Banner Pre-Footer</label>
-                  <input class="cms-input" id="hp-prefooter-title" type="text">
-                </div>
-                <div class="cms-field cms-field-full">
-                  <label class="cms-label" for="hp-prefooter-sub">Subjudul Pre-Footer</label>
-                  <textarea class="cms-textarea" id="hp-prefooter-sub"></textarea>
-                </div>
-                <div class="cms-field cms-field-full">
-                  <label class="cms-label" for="hp-office-addr">Alamat Kantor &amp; Lab</label>
-                  <input class="cms-input" id="hp-office-addr" type="text">
-                </div>
-                <div class="cms-field">
-                  <label class="cms-label" for="hp-phone-disp">Nomor Tampil</label>
-                  <input class="cms-input" id="hp-phone-disp" type="text">
-                </div>
-                <div class="cms-field">
-                  <label class="cms-label" for="hp-wa-num">Nomor WhatsApp (628...)</label>
-                  <input class="cms-input" id="hp-wa-num" type="text">
+            <div class="lm-card">
+              <div class="cms-editor-head">
+                <h2>Aksi Cepat Pengelolaan Konten</h2>
+                <div class="cms-editor-actions">
+                  <button type="button" class="lm-btn lm-btn-dark" data-jump-action="new-article">+ Buat Artikel Baru</button>
+                  <button type="button" class="lm-btn lm-btn-accent" data-jump-action="new-rental">+ Tambah Alat Sewa</button>
+                  <button type="button" class="lm-btn" data-jump-view="homepage">Edit Homepage</button>
                 </div>
               </div>
+              <p class="lm-view-sub">
+                Perubahan langsung tersinkron ke <strong>index.html</strong>, <strong>artikel.html</strong>, <strong>artikel-detail.html</strong>, dan <strong>sewa-detail.html</strong>. Gunakan menu <strong>Artikel (Rich Editor)</strong> untuk menulis dengan format tebal, miring, kutipan, daftar, serta upload gambar langsung di tengah paragraf artikel.
+              </p>
             </div>
-          </div>
-        </form>
-      </section>
+          </section>
 
-      <!-- VIEW 3: ARTICLES MANAGER -->
-      <section class="cms-view" id="view-articles">
-        <div class="cms-split">
-          <div class="glass-panel cms-list-panel">
-            <div class="cms-list-head">
-              <h2>Daftar Artikel</h2>
-              <button type="button" class="cms-btn cms-btn-accent" id="btn-new-article">+ Baru</button>
-            </div>
-            <input type="search" class="cms-input" id="art-search" placeholder="Cari judul artikel...">
-            <div class="cms-item-list" id="art-list"></div>
-          </div>
-
-          <form class="glass-panel cms-editor-panel" id="art-form">
-            <div class="cms-editor-head">
-              <h2 id="art-editor-heading">Edit Artikel</h2>
-              <div class="cms-editor-actions">
-                <a href="artikel-detail.html" target="_blank" rel="noopener noreferrer" class="cms-btn" id="art-preview-link">Preview &#8599;</a>
-                <button type="button" class="cms-btn cms-btn-danger" id="btn-delete-article">Hapus</button>
-                <button type="submit" class="cms-btn cms-btn-accent">Simpan Artikel</button>
-              </div>
+          <!-- VIEW 2: HOMEPAGE EDITOR -->
+          <section class="cms-view" id="view-homepage">
+            <div class="cms-subtabs" role="tablist" aria-label="Pilih blok homepage">
+              <button type="button" class="cms-subtab is-active" data-hp-tab="hero">Hero</button>
+              <button type="button" class="cms-subtab" data-hp-tab="tentang">Tentang &amp; Visi</button>
+              <button type="button" class="cms-subtab" data-hp-tab="layanan">Layanan</button>
+              <button type="button" class="cms-subtab" data-hp-tab="alur">Alur Layanan</button>
+              <button type="button" class="cms-subtab" data-hp-tab="proyek">Proyek &amp; Metodologi</button>
+              <button type="button" class="cms-subtab" data-hp-tab="tim">Tim &amp; Testimoni</button>
+              <button type="button" class="cms-subtab" data-hp-tab="partners">Partners</button>
+              <button type="button" class="cms-subtab" data-hp-tab="faq">FAQ &amp; Kontak</button>
             </div>
 
-            <div class="cms-form-grid">
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="art-title">Judul Artikel</label>
-                <input class="cms-input" id="art-title" type="text" required>
+            <form id="hp-form" class="lm-card">
+              <div class="cms-subpanel is-active" data-hp-panel="hero">
+                <div class="cms-editor-head">
+                  <h2>Hero Section</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div class="cms-form-grid">
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-hero-meta">Kicker / Tagline Atas</label>
+                    <input class="cms-input" id="hp-hero-meta" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-hero-title">Judul Utama Hero (H1)</label>
+                    <input class="cms-input" id="hp-hero-title" type="text">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="hp-hero-cta">Teks Tombol CTA</label>
+                    <input class="cms-input" id="hp-hero-cta" type="text">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="hp-hero-href">Target Link CTA</label>
+                    <input class="cms-input" id="hp-hero-href" type="text">
+                  </div>
+                </div>
               </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-slug">Slug URL (?slug=...)</label>
-                <input class="cms-input" id="art-slug" type="text" required>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-category">Kategori</label>
-                <select class="cms-select" id="art-category">
-                  <option value="STANDAR TEKNIS">STANDAR TEKNIS</option>
-                  <option value="TELEMETRI">TELEMETRI</option>
-                  <option value="METODE">METODE</option>
-                  <option value="INSTRUMENTASI">INSTRUMENTASI</option>
-                </select>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-kicker">Kicker Label</label>
-                <input class="cms-input" id="art-kicker" type="text">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-readtime">Estimasi Baca</label>
-                <input class="cms-input" id="art-readtime" type="text" placeholder="4 Menit Baca">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="art-img">Path / URL Gambar Cover (.webp)</label>
-                <input class="cms-input" id="art-img" type="text" placeholder="assets/img/service_daq.webp">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="art-lead">Ringkasan / Lead Artikel</label>
-                <textarea class="cms-textarea" id="art-lead" required></textarea>
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="art-sec-heading">Sub-Judul Pembahasan</label>
-                <input class="cms-input" id="art-sec-heading" type="text">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="art-paras">Isi Paragraf Artikel (pisahkan tiap paragraf dengan baris baru)</label>
-                <textarea class="cms-textarea" id="art-paras" style="min-height: 140px;"></textarea>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-inline-img">Gambar Dalam Artikel (Opsional)</label>
-                <input class="cms-input" id="art-inline-img" type="text" placeholder="assets/img/field_sensor_bridge.webp">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="art-inline-cap">Caption Gambar Dalam Artikel</label>
-                <input class="cms-input" id="art-inline-cap" type="text">
-              </div>
-            </div>
-          </form>
-        </div>
-      </section>
 
-      <!-- VIEW 4: RENTALS MANAGER -->
-      <section class="cms-view" id="view-rentals">
-        <div class="cms-split">
-          <div class="glass-panel cms-list-panel">
-            <div class="cms-list-head">
-              <h2>Daftar Alat Sewa</h2>
-              <button type="button" class="cms-btn cms-btn-accent" id="btn-new-rental">+ Tambah</button>
-            </div>
-            <div class="cms-item-list" id="rental-list"></div>
-          </div>
+              <div class="cms-subpanel" data-hp-panel="tentang">
+                <div class="cms-editor-head">
+                  <h2>Tentang Project 28 &amp; Visi Misi</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div class="cms-form-grid">
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-about-heading">Judul Tentang</label>
+                    <input class="cms-input" id="hp-about-heading" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-about-lead">Deskripsi Tentang</label>
+                    <textarea class="cms-textarea" id="hp-about-lead"></textarea>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="hp-visi-title">Judul Visi</label>
+                    <input class="cms-input" id="hp-visi-title" type="text">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="hp-misi-title">Judul Misi</label>
+                    <input class="cms-input" id="hp-misi-title" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-visi-text">Isi Visi Perusahaan</label>
+                    <textarea class="cms-textarea" id="hp-visi-text"></textarea>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="hp-misi-bullets">Poin Misi (1 poin per baris)</label>
+                    <textarea class="cms-textarea" id="hp-misi-bullets"></textarea>
+                  </div>
+                </div>
+              </div>
 
-          <form class="glass-panel cms-editor-panel" id="rental-form">
-            <div class="cms-editor-head">
-              <h2 id="rental-editor-heading">Edit Alat Sewa</h2>
-              <div class="cms-editor-actions">
-                <a href="sewa-detail.html" target="_blank" rel="noopener noreferrer" class="cms-btn" id="rental-preview-link">Preview &#8599;</a>
-                <button type="button" class="cms-btn cms-btn-danger" id="btn-delete-rental">Hapus</button>
-                <button type="submit" class="cms-btn cms-btn-accent">Simpan Alat</button>
+              <div class="cms-subpanel" data-hp-panel="layanan">
+                <div class="cms-editor-head">
+                  <h2>3 Kartu Layanan Utama</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-layanan-fields"></div>
               </div>
-            </div>
 
-            <div class="cms-form-grid">
-              <div class="cms-field">
-                <label class="cms-label" for="ren-title">Nama Unit / Paket Alat</label>
-                <input class="cms-input" id="ren-title" type="text" required>
+              <div class="cms-subpanel" data-hp-panel="alur">
+                <div class="cms-editor-head">
+                  <h2>Alur Layanan Lapangan (4 Tahap)</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-alur-fields"></div>
               </div>
-              <div class="cms-field">
-                <label class="cms-label" for="ren-id">ID / Slug (?alat=...)</label>
-                <input class="cms-input" id="ren-id" type="text" required>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="ren-price">Harga / Skema Sewa</label>
-                <input class="cms-input" id="ren-price" type="text" placeholder="Mulai Rp 10 Juta">
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="ren-kicker">Kicker / Badge</label>
-                <input class="cms-input" id="ren-kicker" type="text">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="ren-img">Path / URL Foto Alat (.webp)</label>
-                <input class="cms-input" id="ren-img" type="text" placeholder="assets/img/gallery_arch_5.webp">
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="ren-summary">Deskripsi Singkat Kartu Beranda</label>
-                <textarea class="cms-textarea" id="ren-summary" required></textarea>
-              </div>
-              <div class="cms-field cms-field-full">
-                <label class="cms-label" for="ren-fungsi">Fungsi &amp; Kegunaan Alat</label>
-                <textarea class="cms-textarea" id="ren-fungsi"></textarea>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="ren-specs">Spesifikasi Utama (1 poin per baris)</label>
-                <textarea class="cms-textarea" id="ren-specs" style="min-height: 120px;"></textarea>
-              </div>
-              <div class="cms-field">
-                <label class="cms-label" for="ren-steps">Cara Penggunaan (1 langkah per baris)</label>
-                <textarea class="cms-textarea" id="ren-steps" style="min-height: 120px;"></textarea>
-              </div>
-            </div>
-          </form>
-        </div>
-      </section>
 
-      <!-- VIEW 5: PUBLISH & BACKUP -->
-      <section class="cms-view" id="view-publish">
-        <div class="glass-panel cms-editor-panel">
-          <div class="cms-editor-head">
-            <h2>Export, Import &amp; Reset Data CMS</h2>
-            <div class="cms-editor-actions">
-              <button type="button" class="cms-btn cms-btn-accent" id="btn-export-json">Download cms-data.json</button>
-              <label class="cms-btn" style="cursor: pointer;">
-                Import JSON
-                <input type="file" id="input-import-json" accept=".json,application/json" hidden>
-              </label>
-              <button type="button" class="cms-btn cms-btn-danger" id="btn-reset-default">Reset Default</button>
+              <div class="cms-subpanel" data-hp-panel="proyek">
+                <div class="cms-editor-head">
+                  <h2>Proyek &amp; Metodologi (Sticky Showcase)</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-proyek-fields"></div>
+              </div>
+
+              <div class="cms-subpanel" data-hp-panel="partners">
+                <div class="cms-editor-head">
+                  <h2>Our Partners (Logo Perusahaan)</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-partners-fields"></div>
+              </div>
+
+              <div class="cms-subpanel" data-hp-panel="tim">
+                <div class="cms-editor-head">
+                  <h2>Tim Inti &amp; Testimoni Klien</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-tim-fields"></div>
+                <div id="hp-testimoni-fields"></div>
+              </div>
+
+              <div class="cms-subpanel" data-hp-panel="faq">
+                <div class="cms-editor-head">
+                  <h2>FAQ Accordion &amp; Informasi Kontak</h2>
+                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
+                </div>
+                <div id="hp-faq-fields"></div>
+                <div class="cms-card-group">
+                  <h3>Kontak &amp; Pre-Footer</h3>
+                  <div class="cms-form-grid">
+                    <div class="cms-field cms-field-full">
+                      <label class="cms-label" for="hp-prefooter-title">Judul Banner Pre-Footer</label>
+                      <input class="cms-input" id="hp-prefooter-title" type="text">
+                    </div>
+                    <div class="cms-field cms-field-full">
+                      <label class="cms-label" for="hp-prefooter-sub">Subjudul Pre-Footer</label>
+                      <textarea class="cms-textarea" id="hp-prefooter-sub"></textarea>
+                    </div>
+                    <div class="cms-field cms-field-full">
+                      <label class="cms-label" for="hp-office-addr">Alamat Kantor &amp; Lab</label>
+                      <input class="cms-input" id="hp-office-addr" type="text">
+                    </div>
+                    <div class="cms-field">
+                      <label class="cms-label" for="hp-phone-disp">Nomor Tampil</label>
+                      <input class="cms-input" id="hp-phone-disp" type="text">
+                    </div>
+                    <div class="cms-field">
+                      <label class="cms-label" for="hp-wa-num">Nomor WhatsApp (628...)</label>
+                      <input class="cms-input" id="hp-wa-num" type="text">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- VIEW 3: ARTICLES RICH TEXT EDITOR -->
+          <section class="cms-view" id="view-articles">
+            <div class="cms-split">
+              <div class="lm-card">
+                <div class="cms-list-head">
+                  <h2>Daftar Artikel</h2>
+                  <button type="button" class="lm-btn lm-btn-dark" id="btn-new-article">+ Baru</button>
+                </div>
+                <input type="search" class="cms-input" id="art-search" placeholder="Cari judul artikel...">
+                <div class="cms-item-list" id="art-list"></div>
+              </div>
+
+              <form class="lm-card" id="art-form">
+                <div class="cms-editor-head">
+                  <h2 id="art-editor-heading">Edit Artikel</h2>
+                  <div class="cms-editor-actions">
+                    <a href="artikel-detail.html" target="_blank" rel="noopener noreferrer" class="lm-btn" id="art-preview-link">Preview &#8599;</a>
+                    <button type="button" class="lm-btn lm-btn-danger" id="btn-delete-article">Hapus</button>
+                    <button type="submit" class="lm-btn lm-btn-dark">Simpan Artikel</button>
+                  </div>
+                </div>
+
+                <div class="cms-form-grid">
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="art-title">Judul Artikel</label>
+                    <input class="cms-input" id="art-title" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="art-slug">Slug URL (?slug=...)</label>
+                    <input class="cms-input" id="art-slug" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="art-category">Kategori</label>
+                    <select class="cms-select" id="art-category">
+                      <option value="STANDAR TEKNIS">STANDAR TEKNIS</option>
+                      <option value="TELEMETRI">TELEMETRI</option>
+                      <option value="METODE">METODE</option>
+                      <option value="INSTRUMENTASI">INSTRUMENTASI</option>
+                    </select>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="art-kicker">Kicker Label</label>
+                    <input class="cms-input" id="art-kicker" type="text">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="art-readtime">Estimasi Baca</label>
+                    <input class="cms-input" id="art-readtime" type="text" placeholder="4 Menit Baca">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="art-img">Cover Artikel (Path atau Upload Gambar)</label>
+                    <div class="cms-input-row">
+                      <input class="cms-input" id="art-img" type="text" placeholder="assets/img/service_daq.webp">
+                      <label class="lm-btn" style="flex-shrink:0;">
+                        Upload Cover
+                        <input type="file" id="art-cover-upload" accept="image/*" hidden>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="art-lead">Ringkasan / Lead Artikel</label>
+                    <textarea class="cms-textarea" id="art-lead" required></textarea>
+                  </div>
+
+                  <!-- FULL WYSIWYG RICH TEXT EDITOR -->
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label">Editor Konten Artikel Lengkap (Tebal, Miring, Kutipan, List &amp; Upload Gambar di Tengah Artikel)</label>
+                    <div class="rte-shell">
+                      <div class="rte-toolbar" role="toolbar" aria-label="Alat format teks artikel">
+                        <button type="button" class="rte-btn" data-cmd="bold" title="Tebal (Ctrl+B)"><strong>B</strong></button>
+                        <button type="button" class="rte-btn" data-cmd="italic" title="Garis Miring / Italic (Ctrl+I)"><em>I</em></button>
+                        <button type="button" class="rte-btn" data-cmd="underline" title="Garis Bawah (Ctrl+U)"><u>U</u></button>
+                        <button type="button" class="rte-btn" data-cmd="strikeThrough" title="Coret"><s>S</s></button>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" data-block="h2" title="Judul Bagian (H2)">H2</button>
+                        <button type="button" class="rte-btn" data-block="h3" title="Sub-judul (H3)">H3</button>
+                        <button type="button" class="rte-btn" data-block="p" title="Paragraf Normal">P</button>
+                        <button type="button" class="rte-btn" data-block="blockquote" title="Kutipan">&ldquo; Kutipan</button>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="Bullet List">&bull; List</button>
+                        <button type="button" class="rte-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+                        <button type="button" class="rte-btn" data-cmd="insertHorizontalRule" title="Garis Pemisah">&mdash; Garis</button>
+                        <button type="button" class="rte-btn" id="rte-link-btn" title="Sisipkan Tautan">Link</button>
+                        <span class="rte-sep"></span>
+                        <label class="rte-btn rte-btn-accent" title="Upload gambar langsung di posisi kursor">
+                          + Upload Gambar
+                          <input type="file" id="rte-img-upload" accept="image/*" hidden>
+                        </label>
+                        <button type="button" class="rte-btn" id="rte-img-url-btn" title="Sisipkan gambar via path/URL">URL Gambar</button>
+                        <span class="rte-sep"></span>
+                        <button type="button" class="rte-btn" data-cmd="undo" title="Undo">&#8630;</button>
+                        <button type="button" class="rte-btn" data-cmd="redo" title="Redo">&#8631;</button>
+                      </div>
+                      <div
+                        class="rte-editor"
+                        id="art-rich-editor"
+                        contenteditable="true"
+                        data-placeholder="Tulis isi artikel di sini... Letakkan kursor di tengah paragraf lalu klik '+ Upload Gambar' untuk menyisipkan foto atau grafik."
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </form>
             </div>
-          </div>
-          <p class="cms-page-sub" style="margin-bottom: 12px;">
-            Preview JSON aktif yang tersimpan di browser (`localStorage: p28_cms_data`):
-          </p>
-          <textarea class="cms-code-box" id="cms-json-preview" readonly></textarea>
-        </div>
-      </section>
-    </main>
+          </section>
+
+          <!-- VIEW 4: RENTALS MANAGER -->
+          <section class="cms-view" id="view-rentals">
+            <div class="cms-split">
+              <div class="lm-card">
+                <div class="cms-list-head">
+                  <h2>Daftar Alat Sewa</h2>
+                  <button type="button" class="lm-btn lm-btn-dark" id="btn-new-rental">+ Tambah</button>
+                </div>
+                <div class="cms-item-list" id="rental-list"></div>
+              </div>
+
+              <form class="lm-card" id="rental-form">
+                <div class="cms-editor-head">
+                  <h2 id="rental-editor-heading">Edit Alat Sewa</h2>
+                  <div class="cms-editor-actions">
+                    <a href="sewa-detail.html" target="_blank" rel="noopener noreferrer" class="lm-btn" id="rental-preview-link">Preview &#8599;</a>
+                    <button type="button" class="lm-btn lm-btn-danger" id="btn-delete-rental">Hapus</button>
+                    <button type="submit" class="lm-btn lm-btn-dark">Simpan Alat</button>
+                  </div>
+                </div>
+
+                <div class="cms-form-grid">
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-title">Nama Unit / Paket Alat</label>
+                    <input class="cms-input" id="ren-title" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-id">ID / Slug (?alat=...)</label>
+                    <input class="cms-input" id="ren-id" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-price">Harga / Skema Sewa</label>
+                    <input class="cms-input" id="ren-price" type="text" placeholder="Mulai Rp 10 Juta">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-kicker">Kicker / Badge</label>
+                    <input class="cms-input" id="ren-kicker" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="ren-img">Foto Alat (Path atau Upload Gambar)</label>
+                    <div class="cms-input-row">
+                      <input class="cms-input" id="ren-img" type="text" placeholder="assets/img/gallery_arch_5.webp">
+                      <label class="lm-btn" style="flex-shrink:0;">
+                        Upload Foto
+                        <input type="file" id="ren-img-upload" accept="image/*" hidden>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="ren-summary">Deskripsi Singkat Kartu Beranda</label>
+                    <textarea class="cms-textarea" id="ren-summary" required></textarea>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="ren-fungsi">Fungsi &amp; Kegunaan Alat</label>
+                    <textarea class="cms-textarea" id="ren-fungsi"></textarea>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-specs">Spesifikasi Utama (1 poin per baris)</label>
+                    <textarea class="cms-textarea" id="ren-specs" style="min-height: 120px;"></textarea>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="ren-steps">Cara Penggunaan (1 langkah per baris)</label>
+                    <textarea class="cms-textarea" id="ren-steps" style="min-height: 120px;"></textarea>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- VIEW 5: MAP PINS MANAGER -->
+          <section class="cms-view" id="view-mappins">
+            <div class="cms-split">
+              <div class="lm-card">
+                <div class="cms-list-head">
+                  <h2>Pin Peta Indonesia</h2>
+                  <button type="button" class="lm-btn lm-btn-dark" id="btn-new-pin">+ Tambah Pin</button>
+                </div>
+                <div class="cms-item-list" id="pin-list"></div>
+              </div>
+
+              <form class="lm-card" id="pin-form">
+                <div class="cms-editor-head">
+                  <h2 id="pin-editor-heading">Edit Pin Proyek</h2>
+                  <div class="cms-editor-actions">
+                    <button type="button" class="lm-btn lm-btn-danger" id="btn-delete-pin">Hapus</button>
+                    <button type="submit" class="lm-btn lm-btn-dark">Simpan Pin</button>
+                  </div>
+                </div>
+                <div class="cms-form-grid">
+                  <div class="cms-field">
+                    <label class="cms-label" for="pin-title">Judul Proyek / Lokasi</label>
+                    <input class="cms-input" id="pin-title" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="pin-id">ID Pin</label>
+                    <input class="cms-input" id="pin-id" type="text" required>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="pin-meta">Tag Meta / Tahun</label>
+                    <input class="cms-input" id="pin-meta" type="text" placeholder="PROYEK TERDOKUMENTASI · SURABAYA (2025)">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label">Klik Langsung di Peta Indonesia untuk Menentukan Titik Lokasi</label>
+                    <div class="cms-input-row" style="margin-bottom: 8px;">
+                      <input class="cms-input" id="pin-city-search" type="text" placeholder="Ketik nama kota/wilayah (misal: Balikpapan, Medan, Makassar)...">
+                      <button type="button" class="lm-btn lm-btn-accent" id="btn-pin-city-search" style="flex-shrink:0;">Cari Lokasi</button>
+                    </div>
+                    <div id="cms-pin-map" class="cms-pin-map" aria-label="Peta interaktif pemilihan lokasi pin proyek"></div>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="pin-lat">Latitude (Otomatis dari Peta)</label>
+                    <input class="cms-input" id="pin-lat" type="number" step="any" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="pin-lng">Longitude (Otomatis dari Peta)</label>
+                    <input class="cms-input" id="pin-lng" type="number" step="any" required>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="pin-img">Foto Popup (Path atau Upload)</label>
+                    <div class="cms-input-row">
+                      <input class="cms-input" id="pin-img" type="text" placeholder="assets/img/asset_1.webp">
+                      <label class="lm-btn" style="flex-shrink:0;">
+                        Upload Foto
+                        <input type="file" id="pin-img-upload" accept="image/*" hidden>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="pin-desc">Keterangan Pekerjaan</label>
+                    <textarea class="cms-textarea" id="pin-desc" required></textarea>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- VIEW 6: PUBLISH & BACKUP -->
+          <section class="cms-view" id="view-publish">
+            <div class="lm-card">
+              <div class="cms-editor-head">
+                <h2>Export, Import &amp; Reset Data CMS</h2>
+                <div class="cms-editor-actions">
+                  <button type="button" class="lm-btn lm-btn-dark" id="btn-export-json">Download cms-data.json</button>
+                  <label class="lm-btn">
+                    Import JSON
+                    <input type="file" id="input-import-json" accept=".json,application/json" hidden>
+                  </label>
+                  <button type="button" class="lm-btn lm-btn-danger" id="btn-reset-default">Reset Default</button>
+                </div>
+              </div>
+              <p class="lm-view-sub" style="margin-bottom: 12px;">
+                Preview JSON aktif yang tersimpan di browser (<code>localStorage: p28_cms_data</code>):
+              </p>
+              <textarea class="cms-code-box" id="cms-json-preview" readonly></textarea>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
   </div>
 
   <div class="cms-toast" id="cms-toast" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="cms-default.js"></script>
   <script src="cms.js" defer></script>
 </body>
 </html>

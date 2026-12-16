@@ -69,14 +69,63 @@
         }
       }
 
+      if (Array.isArray(hp.alurLayanan) && hp.alurLayanan.length) {
+        const tlCards = document.querySelectorAll('#alur-layanan .timeline-card');
+        hp.alurLayanan.forEach((step, idx) => {
+          const card = tlCards[idx];
+          if (!card) return;
+          const img = card.querySelector('.timeline-card-img img');
+          const kicker = card.querySelector('.timeline-kicker');
+          const title = card.querySelector('.timeline-title');
+          const desc = card.querySelector('.timeline-desc');
+          if (img && step.img) {
+            img.src = step.img;
+            img.alt = step.title || img.alt;
+          }
+          if (kicker && step.kicker) kicker.textContent = step.kicker;
+          if (title && step.title) title.textContent = step.title;
+          if (desc && step.desc) desc.textContent = step.desc;
+        });
+      }
+
+      if (Array.isArray(hp.proyekSlides) && hp.proyekSlides.length) {
+        const vpSlides = document.querySelectorAll('#vertical-showcase .vp-slide');
+        hp.proyekSlides.forEach((slide, idx) => {
+          const el = vpSlides[idx];
+          if (!el) return;
+          const img = el.querySelector('.vp-img');
+          const num = el.querySelector('.vp-num');
+          const title = el.querySelector('.vp-title');
+          const desc = el.querySelector('.vp-desc');
+          if (img && slide.img) {
+            img.src = slide.img;
+            img.alt = slide.title || img.alt;
+          }
+          if (num && slide.num) num.textContent = slide.num;
+          if (title && slide.title) title.textContent = slide.title;
+          if (desc && slide.desc) desc.textContent = slide.desc;
+        });
+      }
+
+      if (Array.isArray(hp.partners) && hp.partners.length) {
+        const pGrid = document.querySelector('#partners .partners-grid');
+        if (pGrid) {
+          pGrid.innerHTML = hp.partners
+            .map(
+              (p) => `<div class="partner-card"><img src="${esc(p.logo)}" alt="${esc(p.name)}" class="partner-logo-img" loading="lazy" decoding="async"></div>`
+            )
+            .join('');
+        }
+      }
+
       if (Array.isArray(hp.layanan) && hp.layanan.length) {
-        const svcCards = document.querySelectorAll('#layanan .service-uniform-card');
+        const svcCards = document.querySelectorAll('#layanan .service-portrait-card');
         hp.layanan.forEach((svc, idx) => {
           const card = svcCards[idx];
           if (!card) return;
-          const img = card.querySelector('.service-uniform-img img');
-          const title = card.querySelector('.service-uniform-title');
-          const desc = card.querySelector('.service-uniform-desc');
+          const img = card.querySelector('.service-portrait-img img');
+          const title = card.querySelector('.service-portrait-meta h3');
+          const desc = card.querySelector('.service-portrait-note');
           if (img && svc.img) {
             img.src = svc.img;
             img.alt = svc.title || img.alt;
