@@ -97,14 +97,6 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>Peta Proyek</span>
           </button>
-          <button type="button" class="lm-nav-btn" data-view="publish">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Publish &amp; Backup</span>
-          </button>
-
-          <div class="lm-sidebar-foot">
-            <button type="button" class="lm-btn lm-btn-accent" id="cms-quick-export">Export cms-data.json</button>
-          </div>
         </aside>
 
         <!-- MAIN WORKSPACE -->
@@ -538,27 +530,6 @@
                   </div>
                 </div>
               </form>
-            </div>
-          </section>
-
-          <!-- VIEW 6: PUBLISH & BACKUP -->
-          <section class="cms-view" id="view-publish">
-            <div class="lm-card">
-              <div class="cms-editor-head">
-                <h2>Export, Import &amp; Reset Data CMS</h2>
-                <div class="cms-editor-actions">
-                  <button type="button" class="lm-btn lm-btn-dark" id="btn-export-json">Download cms-data.json</button>
-                  <label class="lm-btn">
-                    Import JSON
-                    <input type="file" id="input-import-json" accept=".json,application/json" hidden>
-                  </label>
-                  <button type="button" class="lm-btn lm-btn-danger" id="btn-reset-default">Reset Default</button>
-                </div>
-              </div>
-              <p class="lm-view-sub" style="margin-bottom: 12px;">
-                Preview JSON aktif yang tersimpan di browser (<code>localStorage: p28_cms_data</code>):
-              </p>
-              <textarea class="cms-code-box" id="cms-json-preview" readonly></textarea>
             </div>
           </section>
         </main>

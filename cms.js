@@ -118,7 +118,6 @@
   function saveData(msg = 'Perubahan tersimpan & tersinkron ke website.') {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
     refreshOverview();
-    refreshJsonPreview();
     showToast(msg);
   }
 
@@ -181,8 +180,7 @@
     homepage: ['Homepage Editor', 'Perbarui Hero, Tentang & Visi Misi, Layanan, Alur, Proyek, Tim, Partners, Testimoni, FAQ & Kontak.'],
     articles: ['Artikel (Rich Text Editor)', 'Tulis artikel dengan format tebal, miring, kutipan, list, dan upload gambar di tengah artikel.'],
     rentals: ['Kelola Alat Sewa', 'Tambah unit alat baru atau perbarui fungsi, spesifikasi, foto, dan panduan sewa.'],
-    mappins: ['Peta Proyek Indonesia', 'Tambah, ubah koordinat, foto, atau keterangan titik proyek pada peta Indonesia.'],
-    publish: ['Publish & Backup', 'Unduh cms-data.json untuk commit ke GitHub Pages atau impor cadangan JSON.']
+    mappins: ['Peta Proyek Indonesia', 'Tambah, ubah koordinat, foto, atau keterangan titik proyek pada peta Indonesia.']
   };
 
   function switchView(viewId) {
@@ -250,11 +248,6 @@
     if (kArt) kArt.textContent = String((cmsData.articles || []).length);
     if (kRen) kRen.textContent = String((cmsData.rentals || []).length);
     if (kPins) kPins.textContent = String((cmsData.mapPins || []).length);
-  }
-
-  function refreshJsonPreview() {
-    const box = document.getElementById('cms-json-preview');
-    if (box) box.value = JSON.stringify(cmsData, null, 2);
   }
 
   function imgUploadField(label, attrName, idx, val) {
@@ -1036,51 +1029,10 @@
     });
   }
 
-  // Global Save, Export, Import, Reset
+  // Global Save
   document.getElementById('cms-global-save').addEventListener('click', () => {
     readHomepageForm();
     saveData('Semua perubahan berhasil disimpan!');
-  });
-
-  function exportJson() {
-    const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'cms-data.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('File cms-data.json diunduh.');
-  }
-
-  document.getElementById('btn-export-json').addEventListener('click', exportJson);
-  document.getElementById('cms-quick-export').addEventListener('click', exportJson);
-
-  document.getElementById('input-import-json').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        cmsData = JSON.parse(String(reader.result));
-        initUI();
-        saveData('Data JSON berhasil diimpor!');
-      } catch {
-        showToast('Format JSON tidak valid.');
-      }
-    };
-    reader.readAsText(file);
-  });
-
-  document.getElementById('btn-reset-default').addEventListener('click', async () => {
-    window.localStorage.removeItem(STORAGE_KEY);
-    cmsData = cloneDefault();
-    try {
-      const res = await fetch('cms-data.json', { cache: 'no-store' });
-      if (res.ok) cmsData = mergeWithDefault(await res.json());
-    } catch {}
-    initUI();
-    showToast('Data dikembalikan ke default.');
   });
 
   function initUI() {
@@ -1101,7 +1053,6 @@
       loadPinIntoForm(activePinId);
     }
     refreshOverview();
-    refreshJsonPreview();
   }
 
   if (window.sessionStorage.getItem(AUTH_KEY) === '1') {
