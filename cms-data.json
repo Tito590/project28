@@ -4,7 +4,8 @@
       "meta": "PT PERSADA MUDA BERKARYA · SPESIALIS UJI GETARAN BANGUNAN",
       "title": "Spesialis Uji Getaran & Assessment Struktur.",
       "ctaText": "Jelajahi",
-      "ctaHref": "#tentang"
+      "ctaHref": "#tentang",
+      "posterSrc": "assets/img/hero_bridge_arch.webp"
     },
     "tentang": {
       "heading": "Mengukur Getaran dengan Presisi Tinggi.",
@@ -18,6 +19,14 @@
         "Menyediakan layanan uji getaran dan OMA/EMA berpedoman pada DIN 4150-3 & ISO 2631.",
         "Mengembangkan perangkat akuisisi data (DAQ) dan sensor IoT nirkabel karya anak bangsa.",
         "Menyajikan laporan analisis teknis yang jelas, terukur, dan siap ditindaklanjuti di lapangan."
+      ],
+      "sliderImages": [
+        "assets/img/service_construction.webp",
+        "assets/img/gallery_arch_4.webp",
+        "assets/img/field_sensor_bridge.webp",
+        "assets/img/service_bridge.webp",
+        "assets/img/team_field_engineers.webp",
+        "assets/img/service_sensor.webp"
       ]
     },
     "layanan": [
@@ -102,7 +111,10 @@
       "waNumber": "6287885971995",
       "email": "halo@project28.id",
       "prefooterTitle": "Siap Menguji Struktur Anda?",
-      "prefooterSub": "Konsultasikan kebutuhan uji getaran bangunan, assessment jembatan, atau sewa sensor SHMS dengan tim engineer kami."
+      "prefooterSub": "Konsultasikan kebutuhan uji getaran bangunan, assessment jembatan, atau sewa sensor SHMS dengan tim engineer kami.",
+      "logoSrc": "assets/img/logo_persada_wide.webp",
+      "prefooterBg": "assets/img/hero_minimalist_arch.webp",
+      "footerThumb": "assets/img/hero_bridge_arch.webp"
     },
     "alurLayanan": [
       {

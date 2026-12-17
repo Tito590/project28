@@ -601,6 +601,35 @@ html, body {
   align-items: center;
 }
 
+.cms-img-preview {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--lm-border-strong);
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.cms-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cms-size-hint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lm-sky-soft);
+  color: #0369a1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .cms-card-group {
   padding: 16px;
   border-radius: 12px;

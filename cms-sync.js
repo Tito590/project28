@@ -40,6 +40,12 @@
           if (spanText && hp.hero.ctaText) spanText.textContent = hp.hero.ctaText;
           if (hp.hero.ctaHref) ctaEl.setAttribute('href', hp.hero.ctaHref);
         }
+        if (hp.hero.posterSrc) {
+          const posterEl = document.querySelector('#hero .hero-poster');
+          const videoEl = document.getElementById('hero-video');
+          if (posterEl) posterEl.src = hp.hero.posterSrc;
+          if (videoEl) videoEl.setAttribute('poster', hp.hero.posterSrc);
+        }
       }
 
       if (hp.tentang) {
@@ -66,6 +72,12 @@
           if (ml && Array.isArray(hp.tentang.misiBullets) && hp.tentang.misiBullets.length) {
             ml.innerHTML = hp.tentang.misiBullets.map((b) => `<li>${esc(b)}</li>`).join('');
           }
+        }
+        if (Array.isArray(hp.tentang.sliderImages) && hp.tentang.sliderImages.length) {
+          const cylImgs = document.querySelectorAll('#cylinder-rotator .cyl-card img');
+          hp.tentang.sliderImages.forEach((src, i) => {
+            if (cylImgs[i] && src) cylImgs[i].src = src;
+          });
         }
       }
 
@@ -219,6 +231,18 @@
         const waBtns = document.querySelectorAll('a[href*="wa.me/"]');
         if (preTitle && hp.kontak.prefooterTitle) preTitle.textContent = hp.kontak.prefooterTitle;
         if (preSub && hp.kontak.prefooterSub) preSub.textContent = hp.kontak.prefooterSub;
+        if (hp.kontak.prefooterBg) {
+          const preBg = document.querySelector('.prefooter-bg');
+          if (preBg) preBg.src = hp.kontak.prefooterBg;
+        }
+        if (hp.kontak.footerThumb) {
+          const fThumb = document.querySelector('.footer-thumb-img');
+          if (fThumb) fThumb.src = hp.kontak.footerThumb;
+        }
+        if (hp.kontak.logoSrc) {
+          const bLogo = document.querySelector('.brand-logo-wide');
+          if (bLogo) bLogo.src = hp.kontak.logoSrc;
+        }
         if (officeAddr && hp.kontak.address) officeAddr.textContent = hp.kontak.address;
         if (officeWa && hp.kontak.phoneDisplay) officeWa.textContent = hp.kontak.phoneDisplay;
         if (hp.kontak.waNumber) {

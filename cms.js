@@ -132,6 +132,9 @@
     const hp = { ...(def.homepage || {}), ...(stored.homepage || {}) };
     hp.hero = { ...(def.homepage.hero || {}), ...(hp.hero || {}) };
     hp.tentang = { ...(def.homepage.tentang || {}), ...(hp.tentang || {}) };
+    if (!Array.isArray(hp.tentang.sliderImages) || !hp.tentang.sliderImages.length) {
+      hp.tentang.sliderImages = (def.homepage.tentang && def.homepage.tentang.sliderImages) || [];
+    }
     hp.kontak = { ...(def.homepage.kontak || {}), ...(hp.kontak || {}) };
     ['layanan', 'alurLayanan', 'proyekSlides', 'testimoni', 'tim', 'partners', 'faq'].forEach((k) => {
       if (!Array.isArray(hp[k]) || !hp[k].length) hp[k] = def.homepage[k] || [];
@@ -250,11 +253,16 @@
     if (kPins) kPins.textContent = String((cmsData.mapPins || []).length);
   }
 
-  function imgUploadField(label, attrName, idx, val) {
+  function imgUploadField(label, attrName, idx, val, sizeHint = '') {
+    const safeVal = escapeAttr(val || 'assets/img/hero_bridge_arch.webp');
     return `
       <div class="cms-field cms-field-full">
-        <label class="cms-label">${label}</label>
+        <div class="cms-label-row">
+          <label class="cms-label">${label}</label>
+          ${sizeHint ? `<span class="cms-size-hint">Ukuran Ideal: ${escapeHtml(sizeHint)}</span>` : ''}
+        </div>
         <div class="cms-input-row">
+          <img class="cms-img-preview" src="${safeVal}" alt="" data-prev-attr="${attrName}" data-prev-idx="${idx}">
           <input class="cms-input" ${attrName}="${idx}" value="${escapeAttr(val)}">
           <label class="lm-btn" style="flex-shrink:0;">
             Upload
@@ -271,6 +279,9 @@
     document.getElementById('hp-hero-title').value = hero.title || '';
     document.getElementById('hp-hero-cta').value = hero.ctaText || '';
     document.getElementById('hp-hero-href').value = hero.ctaHref || '';
+    const heroPoster = hero.posterSrc || 'assets/img/hero_bridge_arch.webp';
+    document.getElementById('hp-hero-poster').value = heroPoster;
+    document.getElementById('prev-hp-hero-poster').src = heroPoster;
 
     const tentang = hp.tentang || {};
     document.getElementById('hp-about-heading').value = tentang.heading || '';
@@ -280,6 +291,14 @@
     document.getElementById('hp-visi-text').value = tentang.visiText || '';
     document.getElementById('hp-misi-bullets').value = (tentang.misiBullets || []).join('\n');
 
+    document.getElementById('hp-slider-fields').innerHTML = `
+      <div class="cms-card-group">
+        <h3>Gambar Slider 3D Tentang Project 28</h3>
+        <div class="cms-form-grid">
+          ${(tentang.sliderImages || []).map((src, i) => imgUploadField(`Slide #${i + 1}`, 'data-slider-img', i, src, '260×370 px (7:10 Portrait)')).join('')}
+        </div>
+      </div>`;
+
     document.getElementById('hp-layanan-fields').innerHTML = (hp.layanan || [])
       .map(
         (s, i) => `
@@ -287,7 +306,7 @@
           <h3>Layanan #${i + 1}</h3>
           <div class="cms-form-grid">
             <div class="cms-field cms-field-full"><label class="cms-label">Judul</label><input class="cms-input" data-svc-title="${i}" value="${escapeAttr(s.title)}"></div>
-            ${imgUploadField('Gambar (.webp)', 'data-svc-img', i, s.img)}
+            ${imgUploadField('Gambar Layanan (.webp)', 'data-svc-img', i, s.img, '420×315 px (4:3)')}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-svc-desc="${i}">${escapeHtml(s.desc)}</textarea></div>
           </div>
         </div>`
@@ -302,7 +321,7 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Kicker</label><input class="cms-input" data-alur-kicker="${i}" value="${escapeAttr(a.kicker)}"></div>
             <div class="cms-field"><label class="cms-label">Judul Tahap</label><input class="cms-input" data-alur-title="${i}" value="${escapeAttr(a.title)}"></div>
-            ${imgUploadField('Gambar (.webp)', 'data-alur-img', i, a.img)}
+            ${imgUploadField('Gambar Tahap (.webp)', 'data-alur-img', i, a.img, '480×270 px (16:9)')}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-alur-desc="${i}">${escapeHtml(a.desc)}</textarea></div>
           </div>
         </div>`
@@ -317,7 +336,7 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Nomor</label><input class="cms-input" data-prj-num="${i}" value="${escapeAttr(p.num)}"></div>
             <div class="cms-field"><label class="cms-label">Judul Proyek</label><input class="cms-input" data-prj-title="${i}" value="${escapeAttr(p.title)}"></div>
-            ${imgUploadField('Gambar Full (.webp)', 'data-prj-img', i, p.img)}
+            ${imgUploadField('Gambar Full (.webp)', 'data-prj-img', i, p.img, '1440×900 px (16:10 Landscape)')}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-prj-desc="${i}">${escapeHtml(p.desc)}</textarea></div>
           </div>
         </div>`
@@ -331,7 +350,7 @@
           <h3>Partner #${i + 1}</h3>
           <div class="cms-form-grid">
             <div class="cms-field cms-field-full"><label class="cms-label">Nama Perusahaan</label><input class="cms-input" data-prt-name="${i}" value="${escapeAttr(pt.name)}"></div>
-            ${imgUploadField('Logo Partner (.svg / .webp)', 'data-prt-logo', i, pt.logo)}
+            ${imgUploadField('Logo Partner (.svg / .webp)', 'data-prt-logo', i, pt.logo, '240×80 px (3:1 Transparan)')}
           </div>
         </div>`
       )
@@ -345,7 +364,7 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Nama Lengkap</label><input class="cms-input" data-tim-name="${i}" value="${escapeAttr(m.name)}"></div>
             <div class="cms-field"><label class="cms-label">Jabatan</label><input class="cms-input" data-tim-role="${i}" value="${escapeAttr(m.role)}"></div>
-            ${imgUploadField('Foto Profil (.webp)', 'data-tim-img', i, m.img)}
+            ${imgUploadField('Foto Profil (.webp)', 'data-tim-img', i, m.img, '1080×1320 px (4:5 Portrait)')}
           </div>
         </div>`
       )
@@ -379,8 +398,17 @@
       .join('');
 
     const k = hp.kontak || {};
+    const logoSrc = k.logoSrc || 'assets/img/logo_persada_wide.webp';
+    const preBg = k.prefooterBg || 'assets/img/hero_minimalist_arch.webp';
+    const fThumb = k.footerThumb || 'assets/img/hero_bridge_arch.webp';
+    document.getElementById('hp-logo-src').value = logoSrc;
+    document.getElementById('prev-hp-logo-src').src = logoSrc;
     document.getElementById('hp-prefooter-title').value = k.prefooterTitle || '';
     document.getElementById('hp-prefooter-sub').value = k.prefooterSub || '';
+    document.getElementById('hp-prefooter-bg').value = preBg;
+    document.getElementById('prev-hp-prefooter-bg').src = preBg;
+    document.getElementById('hp-footer-thumb').value = fThumb;
+    document.getElementById('prev-hp-footer-thumb').src = fThumb;
     document.getElementById('hp-office-addr').value = k.address || '';
     document.getElementById('hp-phone-disp').value = k.phoneDisplay || '';
     document.getElementById('hp-wa-num').value = k.waNumber || '';
@@ -392,7 +420,8 @@
       meta: document.getElementById('hp-hero-meta').value.trim(),
       title: document.getElementById('hp-hero-title').value.trim(),
       ctaText: document.getElementById('hp-hero-cta').value.trim(),
-      ctaHref: document.getElementById('hp-hero-href').value.trim() || '#tentang'
+      ctaHref: document.getElementById('hp-hero-href').value.trim() || '#tentang',
+      posterSrc: document.getElementById('hp-hero-poster').value.trim() || 'assets/img/hero_bridge_arch.webp'
     };
     hp.tentang = {
       ...(hp.tentang || {}),
@@ -405,7 +434,8 @@
         .getElementById('hp-misi-bullets')
         .value.split('\n')
         .map((s) => s.trim())
-        .filter(Boolean)
+        .filter(Boolean),
+      sliderImages: Array.from(document.querySelectorAll('[data-slider-img]')).map((el) => el.value.trim()).filter(Boolean)
     };
     hp.layanan = (hp.layanan || []).map((s, i) => ({
       title: document.querySelector(`[data-svc-title="${i}"]`).value.trim(),
@@ -445,8 +475,11 @@
     }));
     hp.kontak = {
       ...(hp.kontak || {}),
+      logoSrc: document.getElementById('hp-logo-src').value.trim() || 'assets/img/logo_persada_wide.webp',
       prefooterTitle: document.getElementById('hp-prefooter-title').value.trim(),
       prefooterSub: document.getElementById('hp-prefooter-sub').value.trim(),
+      prefooterBg: document.getElementById('hp-prefooter-bg').value.trim() || 'assets/img/hero_minimalist_arch.webp',
+      footerThumb: document.getElementById('hp-footer-thumb').value.trim() || 'assets/img/hero_bridge_arch.webp',
       address: document.getElementById('hp-office-addr').value.trim(),
       phoneDisplay: document.getElementById('hp-phone-disp').value.trim(),
       waNumber: document.getElementById('hp-wa-num').value.trim()
@@ -456,17 +489,34 @@
 
   document.getElementById('hp-form').addEventListener('change', async (e) => {
     const input = e.target;
-    if (!input.classList || !input.classList.contains('hp-img-upload')) return;
-    const file = input.files && input.files[0];
-    if (!file) return;
-    const attr = input.dataset.targetAttr;
-    const idx = input.dataset.targetIdx;
-    const targetInput = document.querySelector(`[${attr}="${idx}"]`);
-    if (targetInput) {
-      targetInput.value = await fileToWebpDataUrl(file, 1080, 0.85);
-      showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+    if (!input.classList) return;
+    if (input.classList.contains('hp-img-upload')) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const attr = input.dataset.targetAttr;
+      const idx = input.dataset.targetIdx;
+      const targetInput = document.querySelector(`[${attr}="${idx}"]`);
+      const prevImg = document.querySelector(`[data-prev-attr="${attr}"][data-prev-idx="${idx}"]`);
+      if (targetInput) {
+        const dataUrl = await fileToWebpDataUrl(file, 1280, 0.85);
+        targetInput.value = dataUrl;
+        if (prevImg) prevImg.src = dataUrl;
+        showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+      }
+      input.value = '';
+    } else if (input.classList.contains('hp-static-upload')) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const targetInput = document.getElementById(input.dataset.targetId);
+      const prevImg = document.getElementById(input.dataset.previewId);
+      if (targetInput) {
+        const dataUrl = await fileToWebpDataUrl(file, 1440, 0.85);
+        targetInput.value = dataUrl;
+        if (prevImg) prevImg.src = dataUrl;
+        showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+      }
+      input.value = '';
     }
-    input.value = '';
   });
 
   document.getElementById('hp-form').addEventListener('submit', (e) => {

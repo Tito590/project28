@@ -180,6 +180,20 @@
                     <label class="cms-label" for="hp-hero-href">Target Link CTA</label>
                     <input class="cms-input" id="hp-hero-href" type="text">
                   </div>
+                  <div class="cms-field cms-field-full">
+                    <div class="cms-label-row">
+                      <label class="cms-label" for="hp-hero-poster">Poster Gambar Hero</label>
+                      <span class="cms-size-hint">Ukuran Ideal: 1280×720 px (16:9)</span>
+                    </div>
+                    <div class="cms-input-row">
+                      <img class="cms-img-preview" id="prev-hp-hero-poster" src="assets/img/hero_bridge_arch.webp" alt="">
+                      <input class="cms-input" id="hp-hero-poster" type="text">
+                      <label class="lm-btn" style="flex-shrink:0;">
+                        Upload
+                        <input type="file" accept="image/*" class="hp-static-upload" data-target-id="hp-hero-poster" data-preview-id="prev-hp-hero-poster" hidden>
+                      </label>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -209,12 +223,13 @@
                     <label class="cms-label" for="hp-visi-text">Isi Visi Perusahaan</label>
                     <textarea class="cms-textarea" id="hp-visi-text"></textarea>
                   </div>
-                  <div class="cms-field cms-field-full">
-                    <label class="cms-label" for="hp-misi-bullets">Poin Misi (1 poin per baris)</label>
-                    <textarea class="cms-textarea" id="hp-misi-bullets"></textarea>
-                  </div>
-                </div>
+              <div class="cms-field cms-field-full">
+                <label class="cms-label" for="hp-misi-bullets">Poin Misi (1 poin per baris)</label>
+                <textarea class="cms-textarea" id="hp-misi-bullets"></textarea>
               </div>
+            </div>
+            <div id="hp-slider-fields" style="margin-top: 16px;"></div>
+          </div>
 
               <div class="cms-subpanel" data-hp-panel="layanan">
                 <div class="cms-editor-head">
@@ -267,12 +282,45 @@
                   <h3>Kontak &amp; Pre-Footer</h3>
                   <div class="cms-form-grid">
                     <div class="cms-field cms-field-full">
+                      <div class="cms-label-row">
+                        <label class="cms-label" for="hp-logo-src">Logo Perusahaan (Header &amp; CMS)</label>
+                        <span class="cms-size-hint">Ukuran Ideal: 162×50 px (3:1)</span>
+                      </div>
+                      <div class="cms-input-row">
+                        <img class="cms-img-preview" id="prev-hp-logo-src" src="assets/img/logo_persada_wide.webp" alt="">
+                        <input class="cms-input" id="hp-logo-src" type="text">
+                        <label class="lm-btn" style="flex-shrink:0;">Upload<input type="file" accept="image/*" class="hp-static-upload" data-target-id="hp-logo-src" data-preview-id="prev-hp-logo-src" hidden></label>
+                      </div>
+                    </div>
+                    <div class="cms-field cms-field-full">
                       <label class="cms-label" for="hp-prefooter-title">Judul Banner Pre-Footer</label>
                       <input class="cms-input" id="hp-prefooter-title" type="text">
                     </div>
                     <div class="cms-field cms-field-full">
                       <label class="cms-label" for="hp-prefooter-sub">Subjudul Pre-Footer</label>
                       <textarea class="cms-textarea" id="hp-prefooter-sub"></textarea>
+                    </div>
+                    <div class="cms-field cms-field-full">
+                      <div class="cms-label-row">
+                        <label class="cms-label" for="hp-prefooter-bg">Gambar Background Pre-Footer</label>
+                        <span class="cms-size-hint">Ukuran Ideal: 1440×460 px (3:1)</span>
+                      </div>
+                      <div class="cms-input-row">
+                        <img class="cms-img-preview" id="prev-hp-prefooter-bg" src="assets/img/hero_minimalist_arch.webp" alt="">
+                        <input class="cms-input" id="hp-prefooter-bg" type="text">
+                        <label class="lm-btn" style="flex-shrink:0;">Upload<input type="file" accept="image/*" class="hp-static-upload" data-target-id="hp-prefooter-bg" data-preview-id="prev-hp-prefooter-bg" hidden></label>
+                      </div>
+                    </div>
+                    <div class="cms-field cms-field-full">
+                      <div class="cms-label-row">
+                        <label class="cms-label" for="hp-footer-thumb">Thumbnail Dokumentasi Footer</label>
+                        <span class="cms-size-hint">Ukuran Ideal: 140×100 px (7:5)</span>
+                      </div>
+                      <div class="cms-input-row">
+                        <img class="cms-img-preview" id="prev-hp-footer-thumb" src="assets/img/hero_bridge_arch.webp" alt="">
+                        <input class="cms-input" id="hp-footer-thumb" type="text">
+                        <label class="lm-btn" style="flex-shrink:0;">Upload<input type="file" accept="image/*" class="hp-static-upload" data-target-id="hp-footer-thumb" data-preview-id="prev-hp-footer-thumb" hidden></label>
+                      </div>
                     </div>
                     <div class="cms-field cms-field-full">
                       <label class="cms-label" for="hp-office-addr">Alamat Kantor &amp; Lab</label>
@@ -341,7 +389,10 @@
                     <input class="cms-input" id="art-readtime" type="text" placeholder="4 Menit Baca">
                   </div>
                   <div class="cms-field cms-field-full">
-                    <label class="cms-label" for="art-img">Cover Artikel (Path atau Upload Gambar)</label>
+                    <div class="cms-label-row">
+                      <label class="cms-label" for="art-img">Cover Artikel (Path atau Upload Gambar)</label>
+                      <span class="cms-size-hint">Ukuran Ideal: 600×400 px (3:2)</span>
+                    </div>
                     <div class="cms-input-row">
                       <input class="cms-input" id="art-img" type="text" placeholder="assets/img/service_daq.webp">
                       <label class="lm-btn" style="flex-shrink:0;">
@@ -436,7 +487,10 @@
                     <input class="cms-input" id="ren-kicker" type="text">
                   </div>
                   <div class="cms-field cms-field-full">
-                    <label class="cms-label" for="ren-img">Foto Alat (Path atau Upload Gambar)</label>
+                    <div class="cms-label-row">
+                      <label class="cms-label" for="ren-img">Foto Alat (Path atau Upload Gambar)</label>
+                      <span class="cms-size-hint">Ukuran Ideal: 320×400 px (4:5 Portrait)</span>
+                    </div>
                     <div class="cms-input-row">
                       <input class="cms-input" id="ren-img" type="text" placeholder="assets/img/gallery_arch_5.webp">
                       <label class="lm-btn" style="flex-shrink:0;">
@@ -515,7 +569,10 @@
                     <input class="cms-input" id="pin-lng" type="number" step="any" required>
                   </div>
                   <div class="cms-field cms-field-full">
-                    <label class="cms-label" for="pin-img">Foto Popup (Path atau Upload)</label>
+                    <div class="cms-label-row">
+                      <label class="cms-label" for="pin-img">Foto Popup (Path atau Upload)</label>
+                      <span class="cms-size-hint">Ukuran Ideal: 640×400 px (16:10)</span>
+                    </div>
                     <div class="cms-input-row">
                       <input class="cms-input" id="pin-img" type="text" placeholder="assets/img/asset_1.webp">
                       <label class="lm-btn" style="flex-shrink:0;">
