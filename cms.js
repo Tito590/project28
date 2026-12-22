@@ -46,6 +46,7 @@
   }
   let activeArticleSlug = null;
   let activeRentalId = null;
+  let activeLayananSlug = null;
   let activePinId = null;
   let savedSelectionRange = null;
 
@@ -77,7 +78,117 @@
     return escapeHtml(s).replace(/"/g, '&quot;');
   }
 
-  // Compress uploaded image to crisp WebP data URL (max 1000px) for inline & cover uploads
+  // Interactive Grid Cropper Modal (3x3 Rule-of-Thirds Grid locked to target standard dimensions)
+  const cropModal = document.getElementById('cms-crop-modal');
+  const cropFrame = document.getElementById('crop-frame');
+  const cropImg = document.getElementById('crop-img');
+  const cropZoom = document.getElementById('crop-zoom');
+  const cropZoomVal = document.getElementById('crop-zoom-val');
+  const cropSub = document.getElementById('crop-modal-sub');
+  const cropApplyBtn = document.getElementById('crop-apply-btn');
+  const cropCancelBtn = document.getElementById('crop-cancel-btn');
+
+  let cropState = { w: 1280, h: 720, scale: 1, baseScale: 1, offX: 0, offY: 0, dragging: false, sx: 0, sy: 0, resolver: null };
+
+  function updateCropTransform() {
+    const s = cropState.baseScale * cropState.scale;
+    cropImg.style.transform = `translate(calc(-50% + ${cropState.offX}px), calc(-50% + ${cropState.offY}px)) scale(${s})`;
+    if (cropZoomVal) cropZoomVal.textContent = `${Math.round(cropState.scale * 100)}%`;
+  }
+
+  function openCropModalForFile(file, targetW = 1280, targetH = 720, label = '') {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.onload = () => {
+        cropImg.onload = () => {
+          const maxBoxW = Math.min(440, window.innerWidth - 96);
+          const ratio = targetW / targetH;
+          let frameW = maxBoxW;
+          let frameH = frameW / ratio;
+          if (frameH > 320) {
+            frameH = 320;
+            frameW = frameH * ratio;
+          }
+          cropFrame.style.width = `${Math.round(frameW)}px`;
+          cropFrame.style.height = `${Math.round(frameH)}px`;
+
+          const baseScale = Math.max(frameW / cropImg.naturalWidth, frameH / cropImg.naturalHeight);
+          cropState = {
+            w: targetW,
+            h: targetH,
+            frameW,
+            frameH,
+            scale: 1,
+            baseScale,
+            offX: 0,
+            offY: 0,
+            dragging: false,
+            sx: 0,
+            sy: 0,
+            resolver: resolve
+          };
+          cropZoom.value = '1';
+          if (cropSub) cropSub.textContent = `Ukuran standar: ${targetW}×${targetH} px · Geser & atur zoom di dalam grid 3×3.`;
+          updateCropTransform();
+          cropModal.hidden = false;
+        };
+        cropImg.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (cropFrame) {
+    cropFrame.addEventListener('pointerdown', (e) => {
+      cropState.dragging = true;
+      cropState.sx = e.clientX - cropState.offX;
+      cropState.sy = e.clientY - cropState.offY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!cropState.dragging) return;
+      cropState.offX = e.clientX - cropState.sx;
+      cropState.offY = e.clientY - cropState.sy;
+      updateCropTransform();
+    });
+    window.addEventListener('pointerup', () => { cropState.dragging = false; });
+  }
+
+  if (cropZoom) {
+    cropZoom.addEventListener('input', () => {
+      cropState.scale = Number.parseFloat(cropZoom.value) || 1;
+      updateCropTransform();
+    });
+  }
+
+  if (cropCancelBtn) {
+    cropCancelBtn.addEventListener('click', () => {
+      cropModal.hidden = true;
+      cropState.resolver = null;
+    });
+  }
+
+  if (cropApplyBtn) {
+    cropApplyBtn.addEventListener('click', () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = cropState.w;
+      canvas.height = cropState.h;
+      const ctx = canvas.getContext('2d');
+      const s = cropState.baseScale * cropState.scale;
+      const scaleToOut = cropState.w / cropState.frameW;
+      const drawW = cropImg.naturalWidth * s * scaleToOut;
+      const drawH = cropImg.naturalHeight * s * scaleToOut;
+      const drawX = cropState.w / 2 + cropState.offX * scaleToOut - drawW / 2;
+      const drawY = cropState.h / 2 + cropState.offY * scaleToOut - drawH / 2;
+      ctx.drawImage(cropImg, drawX, drawY, drawW, drawH);
+      const out = canvas.toDataURL('image/webp', 0.86);
+      const done = cropState.resolver;
+      cropModal.hidden = true;
+      cropState.resolver = null;
+      if (done) done(out);
+    });
+  }
+
   function fileToWebpDataUrl(file, maxWidth = 1000, quality = 0.84) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -180,8 +291,9 @@
 
   const VIEW_META = {
     overview: ['Overview Studio', 'Ringkasan konten website Project 28 & akses cepat editing.'],
-    homepage: ['Homepage Editor', 'Perbarui Hero, Tentang & Visi Misi, Layanan, Alur, Proyek, Tim, Partners, Testimoni, FAQ & Kontak.'],
-    articles: ['Artikel (Rich Text Editor)', 'Tulis artikel dengan format tebal, miring, kutipan, list, dan upload gambar di tengah artikel.'],
+    homepage: ['Homepage Editor', 'Perbarui Hero, Tentang & Visi Misi, Alur, Proyek, Tim, Partners, Testimoni, FAQ & Kontak.'],
+    layanan: ['Kelola Layanan', 'Tambah/edit layanan dan centang maksimal 3 layanan untuk tampil di Beranda.'],
+    articles: ['Artikel', 'Tulis dan kelola artikel teknis yang tampil di beranda dan halaman artikel.'],
     rentals: ['Kelola Alat Sewa', 'Tambah unit alat baru atau perbarui fungsi, spesifikasi, foto, dan panduan sewa.'],
     mappins: ['Peta Proyek Indonesia', 'Tambah, ubah koordinat, foto, atau keterangan titik proyek pada peta Indonesia.']
   };
@@ -253,7 +365,7 @@
     if (kPins) kPins.textContent = String((cmsData.mapPins || []).length);
   }
 
-  function imgUploadField(label, attrName, idx, val, sizeHint = '') {
+  function imgUploadField(label, attrName, idx, val, sizeHint = '', targetW = 1280, targetH = 720) {
     const safeVal = escapeAttr(val || 'assets/img/hero_bridge_arch.webp');
     return `
       <div class="cms-field cms-field-full">
@@ -266,7 +378,7 @@
           <input class="cms-input" ${attrName}="${idx}" value="${escapeAttr(val)}">
           <label class="lm-btn" style="flex-shrink:0;">
             Upload
-            <input type="file" accept="image/*" class="hp-img-upload" data-target-attr="${attrName}" data-target-idx="${idx}" hidden>
+            <input type="file" accept="image/*" class="hp-img-upload" data-target-attr="${attrName}" data-target-idx="${idx}" data-w="${targetW}" data-h="${targetH}" hidden>
           </label>
         </div>
       </div>`;
@@ -295,23 +407,9 @@
       <div class="cms-card-group">
         <h3>Gambar Slider 3D Tentang Project 28</h3>
         <div class="cms-form-grid">
-          ${(tentang.sliderImages || []).map((src, i) => imgUploadField(`Slide #${i + 1}`, 'data-slider-img', i, src, '260×370 px (7:10 Portrait)')).join('')}
+          ${(tentang.sliderImages || []).map((src, i) => imgUploadField(`Slide #${i + 1}`, 'data-slider-img', i, src, '260×370 px (7:10 Portrait)', 520, 740)).join('')}
         </div>
       </div>`;
-
-    document.getElementById('hp-layanan-fields').innerHTML = (hp.layanan || [])
-      .map(
-        (s, i) => `
-        <div class="cms-card-group">
-          <h3>Layanan #${i + 1}</h3>
-          <div class="cms-form-grid">
-            <div class="cms-field cms-field-full"><label class="cms-label">Judul</label><input class="cms-input" data-svc-title="${i}" value="${escapeAttr(s.title)}"></div>
-            ${imgUploadField('Gambar Layanan (.webp)', 'data-svc-img', i, s.img, '420×315 px (4:3)')}
-            <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-svc-desc="${i}">${escapeHtml(s.desc)}</textarea></div>
-          </div>
-        </div>`
-      )
-      .join('');
 
     document.getElementById('hp-alur-fields').innerHTML = (hp.alurLayanan || [])
       .map(
@@ -321,7 +419,7 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Kicker</label><input class="cms-input" data-alur-kicker="${i}" value="${escapeAttr(a.kicker)}"></div>
             <div class="cms-field"><label class="cms-label">Judul Tahap</label><input class="cms-input" data-alur-title="${i}" value="${escapeAttr(a.title)}"></div>
-            ${imgUploadField('Gambar Tahap (.webp)', 'data-alur-img', i, a.img, '480×270 px (16:9)')}
+            ${imgUploadField('Gambar Tahap (.webp)', 'data-alur-img', i, a.img, '480×270 px (16:9)', 960, 540)}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-alur-desc="${i}">${escapeHtml(a.desc)}</textarea></div>
           </div>
         </div>`
@@ -336,7 +434,7 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Nomor</label><input class="cms-input" data-prj-num="${i}" value="${escapeAttr(p.num)}"></div>
             <div class="cms-field"><label class="cms-label">Judul Proyek</label><input class="cms-input" data-prj-title="${i}" value="${escapeAttr(p.title)}"></div>
-            ${imgUploadField('Gambar Full (.webp)', 'data-prj-img', i, p.img, '1440×900 px (16:10 Landscape)')}
+            ${imgUploadField('Gambar Full (.webp)', 'data-prj-img', i, p.img, '1440×900 px (16:10 Landscape)', 1440, 900)}
             <div class="cms-field cms-field-full"><label class="cms-label">Deskripsi</label><textarea class="cms-textarea" data-prj-desc="${i}">${escapeHtml(p.desc)}</textarea></div>
           </div>
         </div>`
@@ -350,7 +448,7 @@
           <h3>Partner #${i + 1}</h3>
           <div class="cms-form-grid">
             <div class="cms-field cms-field-full"><label class="cms-label">Nama Perusahaan</label><input class="cms-input" data-prt-name="${i}" value="${escapeAttr(pt.name)}"></div>
-            ${imgUploadField('Logo Partner (.svg / .webp)', 'data-prt-logo', i, pt.logo, '240×80 px (3:1 Transparan)')}
+            ${imgUploadField('Logo Partner (.svg / .webp)', 'data-prt-logo', i, pt.logo, '240×80 px (3:1 Transparan)', 480, 160)}
           </div>
         </div>`
       )
@@ -364,25 +462,55 @@
           <div class="cms-form-grid">
             <div class="cms-field"><label class="cms-label">Nama Lengkap</label><input class="cms-input" data-tim-name="${i}" value="${escapeAttr(m.name)}"></div>
             <div class="cms-field"><label class="cms-label">Jabatan</label><input class="cms-input" data-tim-role="${i}" value="${escapeAttr(m.role)}"></div>
-            ${imgUploadField('Foto Profil (.webp)', 'data-tim-img', i, m.img, '1080×1320 px (4:5 Portrait)')}
+            ${imgUploadField('Foto Profil (.webp)', 'data-tim-img', i, m.img, '1080×1320 px (4:5 Portrait)', 1080, 1320)}
           </div>
         </div>`
       )
       .join('');
 
-    document.getElementById('hp-testimoni-fields').innerHTML = (hp.testimoni || [])
-      .map(
-        (t, i) => `
-        <div class="cms-card-group">
-          <h3>Testimoni #${i + 1}</h3>
-          <div class="cms-form-grid">
-            <div class="cms-field"><label class="cms-label">Nama / Klien</label><input class="cms-input" data-test-author="${i}" value="${escapeAttr(t.author)}"></div>
-            <div class="cms-field"><label class="cms-label">Peran / Proyek</label><input class="cms-input" data-test-role="${i}" value="${escapeAttr(t.role)}"></div>
-            <div class="cms-field cms-field-full"><label class="cms-label">Kutipan</label><textarea class="cms-textarea" data-test-quote="${i}">${escapeHtml(t.quote)}</textarea></div>
-          </div>
-        </div>`
-      )
-      .join('');
+    function renderTestimoniFields() {
+      const list = hp.testimoni || [];
+      document.getElementById('hp-testimoni-fields').innerHTML = `
+        <div class="cms-editor-head" style="margin-top: 18px;">
+          <h2>Testimoni Slider (${list.length}/10)</h2>
+          <button type="button" class="lm-btn lm-btn-accent" id="btn-add-testimoni"${list.length >= 10 ? ' disabled' : ''}>+ Tambah Testimoni</button>
+        </div>
+        ${list
+          .map(
+            (t, i) => `
+            <div class="cms-card-group">
+              <div class="cms-list-head" style="margin-bottom:8px;">
+                <h3 style="margin:0;">Testimoni #${i + 1}</h3>
+                <button type="button" class="lm-btn lm-btn-danger" data-del-testi="${i}" style="min-height:30px;padding:4px 10px;font-size:0.74rem;">Hapus</button>
+              </div>
+              <div class="cms-form-grid">
+                <div class="cms-field"><label class="cms-label">Nama / Klien</label><input class="cms-input" data-test-author="${i}" value="${escapeAttr(t.author)}"></div>
+                <div class="cms-field"><label class="cms-label">Peran / Proyek</label><input class="cms-input" data-test-role="${i}" value="${escapeAttr(t.role)}"></div>
+                <div class="cms-field cms-field-full"><label class="cms-label">Kutipan</label><textarea class="cms-textarea" data-test-quote="${i}">${escapeHtml(t.quote)}</textarea></div>
+              </div>
+            </div>`
+          )
+          .join('')}`;
+
+      const addBtn = document.getElementById('btn-add-testimoni');
+      if (addBtn) {
+        addBtn.onclick = () => {
+          hp.testimoni = hp.testimoni || [];
+          if (hp.testimoni.length >= 10) return;
+          hp.testimoni.push({ author: 'Klien Baru', role: 'Proyek Struktur', quote: 'Tuliskan testimoni klien di sini.' });
+          renderTestimoniFields();
+        };
+      }
+      document.querySelectorAll('[data-del-testi]').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.delTesti);
+          if ((hp.testimoni || []).length <= 1) return;
+          hp.testimoni.splice(idx, 1);
+          renderTestimoniFields();
+        };
+      });
+    }
+    renderTestimoniFields();
 
     document.getElementById('hp-faq-fields').innerHTML = (hp.faq || [])
       .map(
@@ -437,11 +565,6 @@
         .filter(Boolean),
       sliderImages: Array.from(document.querySelectorAll('[data-slider-img]')).map((el) => el.value.trim()).filter(Boolean)
     };
-    hp.layanan = (hp.layanan || []).map((s, i) => ({
-      title: document.querySelector(`[data-svc-title="${i}"]`).value.trim(),
-      img: document.querySelector(`[data-svc-img="${i}"]`).value.trim(),
-      desc: document.querySelector(`[data-svc-desc="${i}"]`).value.trim()
-    }));
     hp.alurLayanan = (hp.alurLayanan || []).map((a, i) => ({
       kicker: document.querySelector(`[data-alur-kicker="${i}"]`).value.trim(),
       title: document.querySelector(`[data-alur-title="${i}"]`).value.trim(),
@@ -464,7 +587,7 @@
       role: document.querySelector(`[data-tim-role="${i}"]`).value.trim(),
       img: document.querySelector(`[data-tim-img="${i}"]`).value.trim()
     }));
-    hp.testimoni = (hp.testimoni || []).map((t, i) => ({
+    hp.testimoni = Array.from(document.querySelectorAll('[data-test-author]')).map((_, i) => ({
       author: document.querySelector(`[data-test-author="${i}"]`).value.trim(),
       role: document.querySelector(`[data-test-role="${i}"]`).value.trim(),
       quote: document.querySelector(`[data-test-quote="${i}"]`).value.trim()
@@ -487,6 +610,13 @@
     cmsData.homepage = hp;
   }
 
+  const STATIC_DIMS = {
+    'hp-hero-poster': [1280, 720],
+    'hp-logo-src': [486, 150],
+    'hp-prefooter-bg': [1440, 460],
+    'hp-footer-thumb': [420, 300]
+  };
+
   document.getElementById('hp-form').addEventListener('change', async (e) => {
     const input = e.target;
     if (!input.classList) return;
@@ -495,25 +625,29 @@
       if (!file) return;
       const attr = input.dataset.targetAttr;
       const idx = input.dataset.targetIdx;
+      const w = Number(input.dataset.w) || 1280;
+      const h = Number(input.dataset.h) || 720;
       const targetInput = document.querySelector(`[${attr}="${idx}"]`);
       const prevImg = document.querySelector(`[data-prev-attr="${attr}"][data-prev-idx="${idx}"]`);
       if (targetInput) {
-        const dataUrl = await fileToWebpDataUrl(file, 1280, 0.85);
+        const dataUrl = await openCropModalForFile(file, w, h);
         targetInput.value = dataUrl;
         if (prevImg) prevImg.src = dataUrl;
-        showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+        showToast('Gambar dicrop sesuai grid standar & siap disimpan!');
       }
       input.value = '';
     } else if (input.classList.contains('hp-static-upload')) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const targetInput = document.getElementById(input.dataset.targetId);
+      const targetId = input.dataset.targetId;
+      const [w, h] = STATIC_DIMS[targetId] || [1280, 720];
+      const targetInput = document.getElementById(targetId);
       const prevImg = document.getElementById(input.dataset.previewId);
       if (targetInput) {
-        const dataUrl = await fileToWebpDataUrl(file, 1440, 0.85);
+        const dataUrl = await openCropModalForFile(file, w, h);
         targetInput.value = dataUrl;
         if (prevImg) prevImg.src = dataUrl;
-        showToast('Gambar berhasil diupload! Klik Simpan Homepage untuk menerapkan.');
+        showToast('Gambar dicrop sesuai grid standar & siap disimpan!');
       }
       input.value = '';
     }
@@ -590,10 +724,10 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
-        const dataUrl = await fileToWebpDataUrl(file, 960, 0.84);
+        const dataUrl = await openCropModalForFile(file, 960, 540);
         const cap = window.prompt('Keterangan gambar (opsional):', file.name.replace(/\.[^.]+$/, '')) || '';
         insertFigureAtCursor(dataUrl, cap);
-        showToast('Gambar berhasil disisipkan di tengah artikel!');
+        showToast('Gambar dicrop sesuai grid & disisipkan di tengah artikel!');
       } catch {
         showToast('Gagal memproses gambar.');
       }
@@ -617,9 +751,9 @@
     artCoverUpload.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const dataUrl = await fileToWebpDataUrl(file, 1080, 0.85);
+      const dataUrl = await openCropModalForFile(file, 900, 600);
       document.getElementById('art-img').value = dataUrl;
-      showToast('Cover artikel berhasil diupload!');
+      showToast('Cover artikel dicrop sesuai standar 3:2!');
       e.target.value = '';
     });
   }
@@ -629,10 +763,181 @@
     renImgUpload.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const dataUrl = await fileToWebpDataUrl(file, 960, 0.85);
+      const dataUrl = await openCropModalForFile(file, 640, 800);
       document.getElementById('ren-img').value = dataUrl;
-      showToast('Foto alat sewa berhasil diupload!');
+      showToast('Foto alat sewa dicrop sesuai standar 4:5!');
       e.target.value = '';
+    });
+  }
+
+  // Layanan Manager (Dedicated Left Sidebar View, Max 3 Checked for Homepage)
+  function getLayananList() {
+    cmsData.homepage = cmsData.homepage || {};
+    cmsData.homepage.layanan = cmsData.homepage.layanan || [];
+    return cmsData.homepage.layanan;
+  }
+
+  function updateLayananHomeCount() {
+    const list = getLayananList();
+    const count = list.filter((s) => s.showOnHome !== false).length;
+    const badge = document.getElementById('layanan-home-count');
+    if (badge) badge.textContent = `${count}/3`;
+  }
+
+  function renderLayananList() {
+    const listEl = document.getElementById('layanan-list');
+    if (!listEl) return;
+    const list = getLayananList();
+    updateLayananHomeCount();
+    listEl.innerHTML = list
+      .map((s) => {
+        const checked = s.showOnHome !== false;
+        return `
+        <div class="cms-item-row${s.slug === activeLayananSlug ? ' is-active' : ''}" data-lay-wrap="${escapeAttr(s.slug)}">
+          <input type="checkbox" class="layanan-home-chk" data-lay-chk="${escapeAttr(s.slug)}" ${checked ? 'checked' : ''} title="Tampil di Beranda (Maks 3)" aria-label="Tampilkan ${escapeAttr(s.title)} di Beranda">
+          <img class="cms-item-thumb" src="${escapeAttr(s.img)}" alt="">
+          <button type="button" class="cms-item-meta" data-lay-slug="${escapeAttr(s.slug)}" style="border:0;background:transparent;padding:0;text-align:left;cursor:pointer;color:inherit;">
+            <span class="cms-item-title">${escapeHtml(s.title)}</span>
+            <span class="cms-item-sub">${checked ? 'Tampil di Beranda' : 'Hanya di Katalog'}</span>
+          </button>
+        </div>`;
+      })
+      .join('');
+
+    listEl.querySelectorAll('[data-lay-slug]').forEach((btn) => {
+      btn.addEventListener('click', () => loadLayananIntoForm(btn.dataset.laySlug));
+    });
+    listEl.querySelectorAll('.layanan-home-chk').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        const listNow = getLayananList();
+        const target = listNow.find((x) => x.slug === chk.dataset.layChk);
+        if (!target) return;
+        const currentChecked = listNow.filter((x) => x.showOnHome !== false).length;
+        if (chk.checked && currentChecked >= 3) {
+          chk.checked = false;
+          showToast('Maksimal hanya 3 layanan yang bisa tampil di Beranda.');
+          return;
+        }
+        target.showOnHome = chk.checked;
+        if (activeLayananSlug === target.slug) {
+          document.getElementById('layanan-show-home').checked = chk.checked;
+        }
+        renderLayananList();
+        saveData('Pilihan layanan Beranda diperbarui!');
+      });
+    });
+  }
+
+  function loadLayananIntoForm(slug) {
+    const s = getLayananList().find((x) => x.slug === slug);
+    if (!s) return;
+    activeLayananSlug = s.slug;
+    document.getElementById('layanan-editor-heading').textContent = 'Edit Layanan';
+    document.getElementById('layanan-show-home').checked = s.showOnHome !== false;
+    document.getElementById('layanan-title').value = s.title || '';
+    document.getElementById('layanan-slug').value = s.slug || '';
+    document.getElementById('layanan-kicker').value = s.kicker || '';
+    document.getElementById('layanan-duration').value = s.duration || '';
+    const imgVal = s.img || 'assets/img/field_sensor_bridge.webp';
+    document.getElementById('layanan-img').value = imgVal;
+    document.getElementById('prev-layanan-img').src = imgVal;
+    document.getElementById('layanan-desc').value = s.desc || '';
+    document.getElementById('layanan-standards').value = (s.standards || []).join('\n');
+    document.getElementById('layanan-deliverables').value = (s.deliverables || []).join('\n');
+    document.getElementById('layanan-dheading').value = s.detailHeading || '';
+    document.getElementById('layanan-dparas').value = (s.detailParas || []).join('\n\n');
+    document.getElementById('layanan-preview-link').href = `layanan-detail.html?layanan=${encodeURIComponent(s.slug)}`;
+    renderLayananList();
+  }
+
+  function startNewLayanan() {
+    activeLayananSlug = null;
+    document.getElementById('layanan-editor-heading').textContent = 'Tambah Layanan Baru';
+    const checkedCount = getLayananList().filter((x) => x.showOnHome !== false).length;
+    document.getElementById('layanan-show-home').checked = checkedCount < 3;
+    document.getElementById('layanan-title').value = '';
+    document.getElementById('layanan-slug').value = '';
+    document.getElementById('layanan-kicker').value = 'LAYANAN BARU · PROJECT 28';
+    document.getElementById('layanan-duration').value = '1–2 Hari Lapangan';
+    document.getElementById('layanan-img').value = 'assets/img/field_sensor_bridge.webp';
+    document.getElementById('prev-layanan-img').src = 'assets/img/field_sensor_bridge.webp';
+    document.getElementById('layanan-desc').value = '';
+    document.getElementById('layanan-standards').value = 'DIN 4150-3 (PPV)\nISO 2631';
+    document.getElementById('layanan-deliverables').value = 'Laporan teknis resmi\nSpektrum FFT & rekomendasi';
+    document.getElementById('layanan-dheading').value = 'Ruang Lingkup & Metodologi';
+    document.getElementById('layanan-dparas').value = '';
+    renderLayananList();
+  }
+
+  const layTitleInput = document.getElementById('layanan-title');
+  if (layTitleInput) {
+    layTitleInput.addEventListener('input', (e) => {
+      if (!activeLayananSlug) document.getElementById('layanan-slug').value = slugify(e.target.value);
+    });
+  }
+  const btnNewLay = document.getElementById('btn-new-layanan');
+  if (btnNewLay) btnNewLay.addEventListener('click', startNewLayanan);
+
+  const layImgUpload = document.getElementById('layanan-img-upload');
+  if (layImgUpload) {
+    layImgUpload.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const dataUrl = await openCropModalForFile(file, 840, 630);
+      document.getElementById('layanan-img').value = dataUrl;
+      document.getElementById('prev-layanan-img').src = dataUrl;
+      showToast('Gambar layanan dicrop sesuai standar 4:3!');
+      e.target.value = '';
+    });
+  }
+
+  const layForm = document.getElementById('layanan-form');
+  if (layForm) {
+    layForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = getLayananList();
+      const slug = slugify(document.getElementById('layanan-slug').value || document.getElementById('layanan-title').value);
+      const wantHome = document.getElementById('layanan-show-home').checked;
+      const otherChecked = list.filter((x) => x.slug !== activeLayananSlug && x.showOnHome !== false).length;
+      const showOnHome = wantHome && otherChecked < 3;
+      if (wantHome && otherChecked >= 3) {
+        document.getElementById('layanan-show-home').checked = false;
+        showToast('Maksimal 3 layanan di Beranda. Layanan disimpan ke Katalog.');
+      }
+      const newItem = {
+        slug,
+        showOnHome,
+        kicker: document.getElementById('layanan-kicker').value.trim(),
+        title: document.getElementById('layanan-title').value.trim(),
+        duration: document.getElementById('layanan-duration').value.trim(),
+        img: document.getElementById('layanan-img').value.trim() || 'assets/img/field_sensor_bridge.webp',
+        desc: document.getElementById('layanan-desc').value.trim(),
+        standards: document.getElementById('layanan-standards').value.split('\n').map((x) => x.trim()).filter(Boolean),
+        deliverables: document.getElementById('layanan-deliverables').value.split('\n').map((x) => x.trim()).filter(Boolean),
+        detailHeading: document.getElementById('layanan-dheading').value.trim(),
+        detailParas: document.getElementById('layanan-dparas').value.split(/\n+/).map((x) => x.trim()).filter(Boolean)
+      };
+      const idx = list.findIndex((x) => x.slug === (activeLayananSlug || slug));
+      if (idx >= 0) list[idx] = newItem;
+      else list.push(newItem);
+      activeLayananSlug = slug;
+      loadLayananIntoForm(slug);
+      saveData(`Layanan "${newItem.title}" berhasil disimpan!`);
+    });
+  }
+
+  const btnDelLay = document.getElementById('btn-delete-layanan');
+  if (btnDelLay) {
+    btnDelLay.addEventListener('click', () => {
+      const list = getLayananList();
+      if (!activeLayananSlug || list.length <= 1) {
+        showToast('Minimal harus ada 1 layanan tersisa.');
+        return;
+      }
+      cmsData.homepage.layanan = list.filter((x) => x.slug !== activeLayananSlug);
+      activeLayananSlug = cmsData.homepage.layanan[0].slug;
+      loadLayananIntoForm(activeLayananSlug);
+      saveData('Layanan dihapus.');
     });
   }
 
@@ -1033,8 +1338,8 @@
     pinImgUpload.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      document.getElementById('pin-img').value = await fileToWebpDataUrl(file, 960, 0.85);
-      showToast('Foto pin peta berhasil diupload!');
+      document.getElementById('pin-img').value = await openCropModalForFile(file, 640, 400);
+      showToast('Foto pin peta dicrop sesuai standar 16:10!');
       e.target.value = '';
     });
   }
@@ -1087,6 +1392,10 @@
 
   function initUI() {
     populateHomepageForm();
+    if (cmsData.homepage && cmsData.homepage.layanan && cmsData.homepage.layanan.length) {
+      activeLayananSlug = cmsData.homepage.layanan[0].slug || 'sensor-vibrasi';
+      loadLayananIntoForm(activeLayananSlug);
+    }
     if (cmsData.articles && cmsData.articles.length) {
       activeArticleSlug = cmsData.articles[0].slug;
       renderArticleList();

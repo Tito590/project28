@@ -953,6 +953,91 @@
     });
   });
 
+  // 11. Testimonial Slider (supports up to 10+ items, auto-slide, prev/next, dots, swipe)
+  function initTestimonialSlider() {
+    const track = document.getElementById('testimonial-track');
+    const viewport = document.getElementById('testimonial-viewport');
+    const dotsWrap = document.getElementById('testimonial-dots');
+    const counterEl = document.getElementById('testimonial-counter');
+    const prevBtn = document.getElementById('testi-prev');
+    const nextBtn = document.getElementById('testi-next');
+    if (!track || !viewport) return;
+
+    let currentIdx = 0;
+    let autoTimer = null;
+    let swipeStartX = 0;
+
+    function perView() {
+      if (window.innerWidth >= 960) return 3;
+      if (window.innerWidth >= 680) return 2;
+      return 1;
+    }
+
+    function maxIndex() {
+      return Math.max(0, track.children.length - perView());
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      const totalStops = maxIndex() + 1;
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalStops; i += 1) {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = `testimonial-dot${i === currentIdx ? ' is-active' : ''}`;
+        d.setAttribute('aria-label', `Testimoni halaman ${i + 1}`);
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goTo(idx) {
+      const m = maxIndex();
+      currentIdx = idx < 0 ? m : idx > m ? 0 : idx;
+      const card = track.children[currentIdx];
+      const offset = card ? card.offsetLeft : 0;
+      track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      if (counterEl) {
+        const total = track.children.length;
+        counterEl.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === currentIdx));
+      }
+    }
+
+    function startAuto() {
+      window.clearInterval(autoTimer);
+      if (!reducedMotionQuery.matches && maxIndex() > 0) {
+        autoTimer = window.setInterval(() => goTo(currentIdx + 1), 4500);
+      }
+    }
+
+    if (prevBtn) prevBtn.onclick = () => { goTo(currentIdx - 1); startAuto(); };
+    if (nextBtn) nextBtn.onclick = () => { goTo(currentIdx + 1); startAuto(); };
+    viewport.onpointerdown = (e) => { swipeStartX = e.clientX; };
+    viewport.onpointerup = (e) => {
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) > 40) {
+        goTo(currentIdx + (dx < 0 ? 1 : -1));
+        startAuto();
+      }
+    };
+    viewport.onmouseenter = () => window.clearInterval(autoTimer);
+    viewport.onmouseleave = startAuto;
+
+    renderDots();
+    goTo(0);
+    startAuto();
+    window.addEventListener('resize', () => {
+      renderDots();
+      goTo(Math.min(currentIdx, maxIndex()));
+    }, { passive: true });
+  }
+
+  initTestimonialSlider();
+  window.P28_INIT_TESTIMONIAL_SLIDER = initTestimonialSlider;
+
   // 10. Article Modal (fallback)
   const ARTICLES = {
     ppv: {

@@ -85,9 +85,13 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
             <span>Homepage</span>
           </button>
+          <button type="button" class="lm-nav-btn" data-view="layanan">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Layanan</span>
+          </button>
           <button type="button" class="lm-nav-btn" data-view="articles">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-            <span>Artikel (Rich Editor)</span>
+            <span>Artikel</span>
           </button>
           <button type="button" class="lm-nav-btn" data-view="rentals">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
@@ -149,7 +153,6 @@
             <div class="cms-subtabs" role="tablist" aria-label="Pilih blok homepage">
               <button type="button" class="cms-subtab is-active" data-hp-tab="hero">Hero</button>
               <button type="button" class="cms-subtab" data-hp-tab="tentang">Tentang &amp; Visi</button>
-              <button type="button" class="cms-subtab" data-hp-tab="layanan">Layanan</button>
               <button type="button" class="cms-subtab" data-hp-tab="alur">Alur Layanan</button>
               <button type="button" class="cms-subtab" data-hp-tab="proyek">Proyek &amp; Metodologi</button>
               <button type="button" class="cms-subtab" data-hp-tab="tim">Tim &amp; Testimoni</button>
@@ -230,14 +233,6 @@
             </div>
             <div id="hp-slider-fields" style="margin-top: 16px;"></div>
           </div>
-
-              <div class="cms-subpanel" data-hp-panel="layanan">
-                <div class="cms-editor-head">
-                  <h2>3 Kartu Layanan Utama</h2>
-                  <button type="submit" class="lm-btn lm-btn-dark">Simpan Homepage</button>
-                </div>
-                <div id="hp-layanan-fields"></div>
-              </div>
 
               <div class="cms-subpanel" data-hp-panel="alur">
                 <div class="cms-editor-head">
@@ -340,7 +335,91 @@
             </form>
           </section>
 
-          <!-- VIEW 3: ARTICLES RICH TEXT EDITOR -->
+          <!-- VIEW 2B: LAYANAN MANAGER (LEFT SIDEBAR, MAX 3 CHECKED FOR HOMEPAGE) -->
+          <section class="cms-view" id="view-layanan">
+            <div class="cms-split">
+              <div class="lm-card">
+                <div class="cms-list-head">
+                  <h2>Daftar Layanan</h2>
+                  <button type="button" class="lm-btn lm-btn-dark" id="btn-new-layanan">+ Baru</button>
+                </div>
+                <p class="lm-view-sub" style="margin-bottom:10px;">Centang maksimal <strong>3 layanan</strong> untuk tampil di Beranda (<span id="layanan-home-count">3/3</span>):</p>
+                <div class="cms-item-list" id="layanan-list"></div>
+              </div>
+
+              <form class="lm-card" id="layanan-form">
+                <div class="cms-editor-head">
+                  <h2 id="layanan-editor-heading">Edit Layanan</h2>
+                  <div class="cms-editor-actions">
+                    <a href="layanan-detail.html" target="_blank" rel="noopener noreferrer" class="lm-btn" id="layanan-preview-link">Preview Detail &#8599;</a>
+                    <button type="button" class="lm-btn lm-btn-danger" id="btn-delete-layanan">Hapus</button>
+                    <button type="submit" class="lm-btn lm-btn-dark">Simpan Layanan</button>
+                  </div>
+                </div>
+
+                <div class="cms-form-grid">
+                  <div class="cms-field cms-field-full">
+                    <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;cursor:pointer;">
+                      <input type="checkbox" id="layanan-show-home">
+                      <span>Tampilkan layanan ini di Beranda (maksimal 3 tercentang)</span>
+                    </label>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-title">Judul Layanan</label>
+                    <input class="cms-input" id="layanan-title" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-slug">Slug URL (?layanan=...)</label>
+                    <input class="cms-input" id="layanan-slug" type="text" required>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-kicker">Kicker Detail Layanan</label>
+                    <input class="cms-input" id="layanan-kicker" type="text">
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-duration">Estimasi Durasi</label>
+                    <input class="cms-input" id="layanan-duration" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <div class="cms-label-row">
+                      <label class="cms-label" for="layanan-img">Gambar Layanan (Path atau Upload)</label>
+                      <span class="cms-size-hint">Ukuran Ideal: 420×315 px (4:3)</span>
+                    </div>
+                    <div class="cms-input-row">
+                      <img class="cms-img-preview" id="prev-layanan-img" src="assets/img/field_sensor_bridge.webp" alt="">
+                      <input class="cms-input" id="layanan-img" type="text">
+                      <label class="lm-btn" style="flex-shrink:0;">
+                        Upload
+                        <input type="file" accept="image/*" id="layanan-img-upload" hidden>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="layanan-desc">Deskripsi Singkat Kartu</label>
+                    <textarea class="cms-textarea" id="layanan-desc" required></textarea>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-standards">Standar Acuan (1 per baris)</label>
+                    <textarea class="cms-textarea" id="layanan-standards"></textarea>
+                  </div>
+                  <div class="cms-field">
+                    <label class="cms-label" for="layanan-deliverables">Output &amp; Deliverables (1 per baris)</label>
+                    <textarea class="cms-textarea" id="layanan-deliverables"></textarea>
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="layanan-dheading">Sub-Judul Halaman Detail Layanan</label>
+                    <input class="cms-input" id="layanan-dheading" type="text">
+                  </div>
+                  <div class="cms-field cms-field-full">
+                    <label class="cms-label" for="layanan-dparas">Penjelasan Lengkap Halaman Detail (pisahkan paragraf dengan Enter)</label>
+                    <textarea class="cms-textarea" id="layanan-dparas" style="min-height:120px;"></textarea>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- VIEW 3: ARTICLES TEXT EDITOR -->
           <section class="cms-view" id="view-articles">
             <div class="cms-split">
               <div class="lm-card">
@@ -406,9 +485,9 @@
                     <textarea class="cms-textarea" id="art-lead" required></textarea>
                   </div>
 
-                  <!-- FULL WYSIWYG RICH TEXT EDITOR -->
+                  <!-- ARTIKEL CONTENT EDITOR -->
                   <div class="cms-field cms-field-full">
-                    <label class="cms-label">Editor Konten Artikel Lengkap (Tebal, Miring, Kutipan, List &amp; Upload Gambar di Tengah Artikel)</label>
+                    <label class="cms-label">Konten Artikel</label>
                     <div class="rte-shell">
                       <div class="rte-toolbar" role="toolbar" aria-label="Alat format teks artikel">
                         <button type="button" class="rte-btn" data-cmd="bold" title="Tebal (Ctrl+B)"><strong>B</strong></button>
@@ -590,6 +669,34 @@
             </div>
           </section>
         </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE GRID CROPPER MODAL -->
+  <div class="lm-crop-modal" id="cms-crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title" hidden>
+    <div class="lm-crop-dialog">
+      <div class="cms-editor-head" style="margin-bottom: 12px;">
+        <div>
+          <h2 id="crop-modal-title">Sesuaikan Gambar dengan Grid Standar</h2>
+          <p class="lm-view-sub" id="crop-modal-sub">Geser gambar &amp; atur zoom agar pas di dalam garis grid.</p>
+        </div>
+        <button type="button" class="lm-btn" id="crop-cancel-btn">Batal</button>
+      </div>
+      <div class="lm-crop-stage-wrap">
+        <div class="lm-crop-frame" id="crop-frame">
+          <img id="crop-img" src="" alt="Preview crop">
+          <div class="lm-crop-grid" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="lm-crop-controls">
+        <label class="cms-label" for="crop-zoom">Zoom: <span id="crop-zoom-val">100%</span></label>
+        <input type="range" id="crop-zoom" min="1" max="2.5" step="0.05" value="1">
+        <button type="button" class="lm-btn lm-btn-dark" id="crop-apply-btn">Terapkan &amp; Crop Sesuai Standar</button>
       </div>
     </div>
   </div>

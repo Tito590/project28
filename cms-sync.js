@@ -131,29 +131,40 @@
       }
 
       if (Array.isArray(hp.layanan) && hp.layanan.length) {
-        const svcCards = document.querySelectorAll('#layanan .service-portrait-card');
-        hp.layanan.forEach((svc, idx) => {
-          const card = svcCards[idx];
-          if (!card) return;
-          const img = card.querySelector('.service-portrait-img img');
-          const title = card.querySelector('.service-portrait-meta h3');
-          const desc = card.querySelector('.service-portrait-note');
-          if (img && svc.img) {
-            img.src = svc.img;
-            img.alt = svc.title || img.alt;
-          }
-          if (title && svc.title) title.textContent = svc.title;
-          if (desc && svc.desc) desc.textContent = svc.desc;
-        });
+        const svcGrid = document.querySelector('#layanan .services-uniform-grid');
+        const checked = hp.layanan.filter((s) => s.showOnHome !== false);
+        const homeServices = (checked.length ? checked : hp.layanan).slice(0, 3);
+        if (svcGrid) {
+          const fallbackSlugs = ['sensor-vibrasi', 'uji-getaran', 'akuisisi-shms'];
+          svcGrid.innerHTML = homeServices
+            .map((svc, idx) => {
+              const slug = svc.slug || fallbackSlugs[idx] || 'sensor-vibrasi';
+              return `
+              <article class="service-portrait-card reveal-up is-visible">
+                <a href="layanan-detail.html?layanan=${encodeURIComponent(slug)}" class="service-card-link">
+                  <div class="service-portrait-img">
+                    <img src="${esc(svc.img)}" alt="${esc(svc.title)}" width="420" height="315" loading="lazy" decoding="async">
+                  </div>
+                  <div class="service-portrait-meta">
+                    <h3>${esc(svc.title)}</h3>
+                    <span>/${String(idx + 1).padStart(2, '0')}</span>
+                  </div>
+                  <p class="service-portrait-note">${esc(svc.desc)}</p>
+                </a>
+              </article>`;
+            })
+            .join('');
+        }
       }
 
       if (Array.isArray(hp.testimoni) && hp.testimoni.length) {
-        const tGrid = document.querySelector('#testimoni .testimonial-grid');
-        if (tGrid) {
-          tGrid.innerHTML = hp.testimoni
+        const tTrack = document.getElementById('testimonial-track');
+        if (tTrack) {
+          tTrack.innerHTML = hp.testimoni
+            .slice(0, 10)
             .map(
               (t) => `
-              <figure class="testimonial-card reveal-up is-visible">
+              <figure class="testimonial-card">
                 <span class="testimonial-mark" aria-hidden="true">&ldquo;</span>
                 <blockquote>${esc(t.quote)}</blockquote>
                 <figcaption>
@@ -163,6 +174,9 @@
               </figure>`
             )
             .join('');
+          if (typeof window.P28_INIT_TESTIMONIAL_SLIDER === 'function') {
+            window.P28_INIT_TESTIMONIAL_SLIDER();
+          }
         }
       }
 
@@ -345,6 +359,44 @@
     window.P28_CMS_DATA = data;
     if (document.getElementById('hero')) {
       applyHomepage(data);
+    }
+    if (document.getElementById('ls-layanan-grid') && data.homepage && Array.isArray(data.homepage.layanan)) {
+      const slugs = ['sensor-vibrasi', 'uji-getaran', 'akuisisi-shms'];
+      document.getElementById('ls-layanan-grid').innerHTML = data.homepage.layanan
+        .map((svc, i) => `
+          <article class="service-portrait-card">
+            <a href="layanan-detail.html?layanan=${encodeURIComponent(svc.slug || slugs[i] || 'sensor-vibrasi')}" class="service-card-link">
+              <div class="service-portrait-img">
+                <img src="${esc(svc.img)}" alt="${esc(svc.title)}" width="420" height="315" loading="lazy">
+              </div>
+              <div class="service-portrait-meta">
+                <h3>${esc(svc.title)}</h3>
+                <span>/${String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <p class="service-portrait-note">${esc(svc.desc)}</p>
+              <span class="bravelle-readmore">Detail Layanan <span aria-hidden="true">&#8599;</span></span>
+            </a>
+          </article>`)
+        .join('');
+    }
+    if (document.getElementById('ls-sewa-grid') && Array.isArray(data.rentals)) {
+      document.getElementById('ls-sewa-grid').innerHTML = data.rentals
+        .map((u) => `
+          <article class="rental-vertical-card">
+            <div class="rental-img-wrap">
+              <img src="${esc(u.img)}" alt="${esc(u.title)}" width="320" height="400" loading="lazy">
+            </div>
+            <div class="rental-body">
+              <p class="rental-price">${esc(u.price || u.kicker)}</p>
+              <h3 class="rental-title">${esc(u.title)}</h3>
+              <p class="rental-desc">${esc(u.summary)}</p>
+              <a href="sewa-detail.html?alat=${encodeURIComponent(u.id)}" class="btn-bildora btn-bildora-dark rental-btn">
+                <span>Sewa Alat</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>`)
+        .join('');
     }
     if (document.querySelector('.bravelle-blog-grid')) {
       applyArtikelIndex(data);

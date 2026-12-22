@@ -31,19 +31,67 @@
     },
     "layanan": [
       {
+        "slug": "sensor-vibrasi",
+        "showOnHome": true,
+        "kicker": "LAYANAN /01 · INSTALASI SENSOR",
         "title": "Pemasangan Sensor Vibrasi",
         "desc": "Pemasangan sensor oleh tenaga ahli pada titik optimal gedung, jembatan, mesin produksi, beserta konfigurasi sistem akuisisi data dan verifikasi kualitas sinyal.",
-        "img": "assets/img/field_sensor_bridge.webp"
+        "img": "assets/img/field_sensor_bridge.webp",
+        "duration": "1 Hari Instalasi & Kalibrasi",
+        "standards": ["Tri-Axial MEMS / Piezo", "DIN 4150-3 Ready", "Sinkronisasi Waktu"],
+        "deliverables": [
+          "Pemetaan titik nodal struktur sebelum pemasangan",
+          "Instalasi kaku sensor tri-axial (sumbu X, Y, Z)",
+          "Uji baseline sinyal & verifikasi noise floor",
+          "Konfigurasi unit DAQ / gateway nirkabel siap rekam"
+        ],
+        "detailHeading": "Mengapa Titik Pemasangan Sensor Sangat Menentukan?",
+        "detailParas": [
+          "Akurasi pembacaan getaran struktur tidak hanya bergantung pada sensitivitas akselerometer, tetapi juga kekakuan mekanis dudukan sensor dan posisi nodal struktur. Pemasangan pada titik yang tepat memastikan mode getar dominan terekam tanpa distorsi resonansi bracket.",
+          "Tim engineer Project 28 melakukan inspeksi visual serta pemetaan titik ukur pada balok utama, kolom, dek jembatan, maupun pondasi mesin sebelum proses instalasi dijalankan."
+        ]
       },
       {
+        "slug": "uji-getaran",
+        "showOnHome": true,
+        "kicker": "LAYANAN /02 · TESTING & ASSESSMENT",
         "title": "Layanan Pengujian Getaran",
         "desc": "Evaluasi respons dinamis, frekuensi alami, rasio redaman, dan deteksi dini ketidakwajaran getaran pada gedung, jembatan, serta peralatan industri.",
-        "img": "assets/img/id_prj_barelang.webp"
+        "img": "assets/img/id_prj_barelang.webp",
+        "duration": "1–2 Hari Pengujian + Laporan",
+        "standards": ["DIN 4150-3 (PPV)", "ISO 2631", "OMA / EMA Modal Analysis"],
+        "deliverables": [
+          "Rekaman spektrum FFT & identifikasi frekuensi natural",
+          "Nilai Peak Particle Velocity (PPV) dalam mm/s",
+          "Evaluasi rasio ambang batas keamanan struktur",
+          "Laporan teknis resmi & sesi presentasi hasil"
+        ],
+        "detailHeading": "Evaluasi Dinamis untuk Gedung, Jembatan & Fasilitas Industri",
+        "detailParas": [
+          "Pengujian getaran bertujuan memverifikasi apakah kekakuan aktual struktur masih sesuai dengan desain awal serta menilai apakah getaran operasional atau lalu lintas berpotensi mengganggu kenyamanan maupun integritas bangunan.",
+          "Project 28 menerapkan metode Operational Modal Analysis (OMA) berbasis getaran lingkungan/lalu lintas maupun Experimental Modal Analysis (EMA) dengan beban uji terkontrol."
+        ]
       },
       {
+        "slug": "akuisisi-shms",
+        "showOnHome": true,
+        "kicker": "LAYANAN /03 · TELEMETRI & SHMS",
         "title": "Pengambilan Data Getaran",
         "desc": "Akuisisi data getaran presisi dengan peralatan terkalibrasi untuk mendukung evaluasi kinerja struktur, kondisi mesin, dan pengambilan keputusan teknis.",
-        "img": "assets/img/service_daq.webp"
+        "img": "assets/img/service_daq.webp",
+        "duration": "Skema Harian / Monitoring 24/7",
+        "standards": ["Multi-Channel DAQ", "IEEE 802.11 / Zigbee / LoRa", "Early Warning"],
+        "deliverables": [
+          "Dataset waveform time-history resolusi tinggi",
+          "Grafik tren getaran & statistik puncak periodik",
+          "Ekspor data mentah siap olah (CSV / FFT)",
+          "Notifikasi dini saat getaran melampaui ambang batas"
+        ],
+        "detailHeading": "Akuisisi Data Presisi & Pemantauan Berkelanjutan",
+        "detailParas": [
+          "Untuk infrastruktur vital seperti jembatan bentang panjang, viaduct, menara, dan fasilitas energi, pengamatan sesaat sering kali belum cukup menangkap pola beban puncak harian. Diperlukan sistem akuisisi data (DAQ) kontinu yang stabil.",
+          "Perangkat Project 28 mendukung perekaman multi-channel tersinkronisasi serta transmisi nirkabel (Wi-Fi, Zigbee, dan LoRa) untuk pemantauan jarak jauh."
+        ]
       }
     ],
     "testimoni": [
@@ -61,6 +109,41 @@
         "quote": "Rekomendasi mitigasi getaran dan kebisingan disusun berdasarkan standar yang jelas, sangat membantu keputusan operasional fasilitas kami.",
         "author": "Tim HSE Fasilitas Energi",
         "role": "Studi Getaran EHTFS"
+      },
+      {
+        "quote": "Sewa unit DAQ sekaligus pendampingan tim lapangan mempercepat proses assessment gedung bertingkat kami tanpa mengganggu aktivitas tenant.",
+        "author": "Project Manager Konstruksi",
+        "role": "Assessment Gedung Komersial, Jakarta"
+      },
+      {
+        "quote": "Spektrum FFT dan evaluasi DIN 4150-3 disajikan terstruktur, sangat membantu proses audit kelayakan struktur jembatan bentang panjang.",
+        "author": "Konsultan Perencana Infrastruktur",
+        "role": "Uji Dinamis OMA/EMA, Surabaya"
+      },
+      {
+        "quote": "Node sensor IoT nirkabel bekerja stabil untuk pemantauan getaran 24/7 di area pabrik tanpa harus menarik kabel panjang di jalur produksi.",
+        "author": "Plant Maintenance Lead",
+        "role": "Monitoring Mesin Industri, Gresik"
+      },
+      {
+        "quote": "Respon cepat saat mobilisasi alat ke luar Jawa, kalibrasi sensor terjaga, dan hasil baseline getaran langsung terbaca di lokasi.",
+        "author": "Site Engineer Proyek Strategis",
+        "role": "Pemantauan Struktur, Balikpapan"
+      },
+      {
+        "quote": "Pengukuran getaran fondasi akibat aktivitas pemancangan sangat membantu memvalidasi keamanan bangunan rumah di sekitar area proyek.",
+        "author": "Tim Pengendali Mutu Konstruksi",
+        "role": "Monitoring Impact Pile, Semarang"
+      },
+      {
+        "quote": "Kombinasi perangkat keras karya lokal dan analisis ISO 2631 memberikan gambaran objektif terhadap kenyamanan getaran lantai perkantoran kami.",
+        "author": "Building Management Office",
+        "role": "Evaluasi Kenyamanan Lantai, Bandung"
+      },
+      {
+        "quote": "Tim lapangan sangat komunikatif dalam memaparkan grafik respons struktur dan langkah mitigasi teknis kepada jajaran manajemen kami.",
+        "author": "Kepala Divisi Rekayasa Aset",
+        "role": "Inspeksi Struktur Pelabuhan, Makassar"
       }
     ],
     "tim": [
