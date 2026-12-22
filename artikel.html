@@ -100,11 +100,11 @@
   <main id="ai-main" class="section-light ai-page-main">
     <div class="container">
       <div class="bravelle-hero">
-        <span class="pill-kicker">IDE &amp; REFERENSI TEKNIS</span>
-        <h1 class="bravelle-title">
+        <span class="pill-kicker" id="artikel-page-kicker">IDE &amp; REFERENSI TEKNIS</span>
+        <h1 class="bravelle-title" id="artikel-page-title">
           Wawasan Pengujian <span class="font-editorial-italic">Struktur &amp; Getaran.</span>
         </h1>
-        <p class="detail-lead">
+        <p class="detail-lead" id="artikel-page-lead">
           Eksplorasi standar uji lapangan, protokol sensor nirkabel, dan panduan instrumen dari tim engineering PT Persada Muda Berkarya.
         </p>
       </div>
@@ -117,8 +117,10 @@
         <button type="button" class="bravelle-filter-btn" data-filter="instrumen">Alat Ukur</button>
       </div>
 
+      <div class="bravelle-tag-bar" id="bravelle-tag-bar" aria-label="Filter berdasarkan tag artikel"></div>
+
       <div class="bravelle-grid" id="bravelle-blog-grid">
-        <article class="bravelle-card" data-cat="standar">
+        <article class="bravelle-card" data-cat="standar" data-tags="STANDAR TEKNIS">
           <a href="artikel-detail.html?slug=ppv">
             <div class="bravelle-card-img">
               <img src="assets/img/service_daq.webp" alt="Layar osiloskop sinyal getaran" width="600" height="375">
@@ -138,7 +140,7 @@
           </a>
         </article>
 
-        <article class="bravelle-card" data-cat="telemetri">
+        <article class="bravelle-card" data-cat="telemetri" data-tags="TELEMETRI">
           <a href="artikel-detail.html?slug=shms">
             <div class="bravelle-card-img">
               <img src="assets/img/article_shm_protocol.webp" alt="Infografis protokol komunikasi structural health monitoring" width="600" height="375">
@@ -158,7 +160,7 @@
           </a>
         </article>
 
-        <article class="bravelle-card" data-cat="metode">
+        <article class="bravelle-card" data-cat="metode" data-tags="METODE">
           <a href="artikel-detail.html?slug=ujivibrasi">
             <div class="bravelle-card-img">
               <img src="assets/img/article_uji_vibrasi.webp" alt="Infografis pengujian vibrasi pada struktur bangunan" width="600" height="375" loading="lazy">
@@ -178,7 +180,7 @@
           </a>
         </article>
 
-        <article class="bravelle-card" data-cat="instrumen">
+        <article class="bravelle-card" data-cat="instrumen" data-tags="INSTRUMENTASI">
           <a href="artikel-detail.html?slug=vibrationmeter">
             <div class="bravelle-card-img">
               <img src="assets/img/article_vibration_meter.webp" alt="Infografis vibration meter" width="600" height="375" loading="lazy">
@@ -210,14 +212,56 @@
   <script>
     (() => {
       const btns = document.querySelectorAll('.bravelle-filter-btn');
+      const tagBar = document.getElementById('bravelle-tag-bar');
+      const params = new URLSearchParams(window.location.search);
+      const activeTag = (params.get('tag') || '').trim();
+      let currentCat = 'all';
+
+      function applyFilters(cat = currentCat, tag = activeTag) {
+        currentCat = cat;
+        const normTag = tag.toLowerCase();
+        document.querySelectorAll('.bravelle-card').forEach((c) => {
+          const catOk = cat === 'all' || c.dataset.cat === cat;
+          const cardTags = (c.dataset.tags || '').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+          const tagOk = !normTag || cardTags.includes(normTag);
+          c.hidden = !(catOk && tagOk);
+        });
+      }
+
+      function buildTagBar() {
+        if (!tagBar) return;
+        const allTags = new Set();
+        document.querySelectorAll('.bravelle-card').forEach((c) => {
+          (c.dataset.tags || '').split(',').map((t) => t.trim()).filter(Boolean).forEach((t) => allTags.add(t));
+        });
+        tagBar.innerHTML = `<span class="bravelle-tag-label">Tag:</span>` +
+          `<a href="artikel.html" class="article-tag-chip${!activeTag ? ' is-active' : ''}">Semua Tag</a>` +
+          Array.from(allTags).map((t) => `<a href="artikel.html?tag=${encodeURIComponent(t)}" class="article-tag-chip${activeTag.toLowerCase() === t.toLowerCase() ? ' is-active' : ''}">${t}</a>`).join('');
+      }
+
+      if (activeTag) {
+        document.title = `Tag Artikel: ${activeTag} | Project 28`;
+        const kicker = document.getElementById('artikel-page-kicker');
+        const title = document.getElementById('artikel-page-title');
+        const lead = document.getElementById('artikel-page-lead');
+        if (kicker) kicker.textContent = `TAG ARTIKEL · ${activeTag.toUpperCase()}`;
+        if (title) title.innerHTML = `Tag Artikel: <span class="font-editorial-italic">${activeTag}</span>`;
+        if (lead) lead.textContent = `Menampilkan seluruh artikel Project 28 yang bertanda tag "${activeTag}".`;
+      }
+
+      function refreshAll() {
+        buildTagBar();
+        applyFilters(currentCat, activeTag);
+      }
+
+      refreshAll();
+      window.P28_REFRESH_ARTIKEL_FILTERS = refreshAll;
+
       btns.forEach((btn) => {
         btn.addEventListener('click', () => {
           btns.forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
-          const cat = btn.dataset.filter;
-          document.querySelectorAll('.bravelle-card').forEach((c) => {
-            c.hidden = cat !== 'all' && c.dataset.cat !== cat;
-          });
+          applyFilters(btn.dataset.filter, activeTag);
         });
       });
     })();

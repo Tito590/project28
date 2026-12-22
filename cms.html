@@ -451,13 +451,17 @@
                     <input class="cms-input" id="art-slug" type="text" required>
                   </div>
                   <div class="cms-field">
-                    <label class="cms-label" for="art-category">Kategori</label>
+                    <label class="cms-label" for="art-category">Kategori (Tag Artikel)</label>
                     <select class="cms-select" id="art-category">
                       <option value="STANDAR TEKNIS">STANDAR TEKNIS</option>
                       <option value="TELEMETRI">TELEMETRI</option>
                       <option value="METODE">METODE</option>
                       <option value="INSTRUMENTASI">INSTRUMENTASI</option>
                     </select>
+                    <div class="cms-input-row" style="margin-top:8px;">
+                      <input class="cms-input" id="art-new-category" type="text" placeholder="Kategori baru (misal: EDUKASI)">
+                      <button type="button" class="lm-btn" id="btn-add-art-category" style="flex-shrink:0;">+ Tambah Kategori</button>
+                    </div>
                   </div>
                   <div class="cms-field">
                     <label class="cms-label" for="art-kicker">Kicker Label</label>

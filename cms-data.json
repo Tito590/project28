@@ -38,7 +38,11 @@
         "desc": "Pemasangan sensor oleh tenaga ahli pada titik optimal gedung, jembatan, mesin produksi, beserta konfigurasi sistem akuisisi data dan verifikasi kualitas sinyal.",
         "img": "assets/img/field_sensor_bridge.webp",
         "duration": "1 Hari Instalasi & Kalibrasi",
-        "standards": ["Tri-Axial MEMS / Piezo", "DIN 4150-3 Ready", "Sinkronisasi Waktu"],
+        "standards": [
+          "Tri-Axial MEMS / Piezo",
+          "DIN 4150-3 Ready",
+          "Sinkronisasi Waktu"
+        ],
         "deliverables": [
           "Pemetaan titik nodal struktur sebelum pemasangan",
           "Instalasi kaku sensor tri-axial (sumbu X, Y, Z)",
@@ -59,7 +63,11 @@
         "desc": "Evaluasi respons dinamis, frekuensi alami, rasio redaman, dan deteksi dini ketidakwajaran getaran pada gedung, jembatan, serta peralatan industri.",
         "img": "assets/img/id_prj_barelang.webp",
         "duration": "1–2 Hari Pengujian + Laporan",
-        "standards": ["DIN 4150-3 (PPV)", "ISO 2631", "OMA / EMA Modal Analysis"],
+        "standards": [
+          "DIN 4150-3 (PPV)",
+          "ISO 2631",
+          "OMA / EMA Modal Analysis"
+        ],
         "deliverables": [
           "Rekaman spektrum FFT & identifikasi frekuensi natural",
           "Nilai Peak Particle Velocity (PPV) dalam mm/s",
@@ -80,7 +88,11 @@
         "desc": "Akuisisi data getaran presisi dengan peralatan terkalibrasi untuk mendukung evaluasi kinerja struktur, kondisi mesin, dan pengambilan keputusan teknis.",
         "img": "assets/img/service_daq.webp",
         "duration": "Skema Harian / Monitoring 24/7",
-        "standards": ["Multi-Channel DAQ", "IEEE 802.11 / Zigbee / LoRa", "Early Warning"],
+        "standards": [
+          "Multi-Channel DAQ",
+          "IEEE 802.11 / Zigbee / LoRa",
+          "Early Warning"
+        ],
         "deliverables": [
           "Dataset waveform time-history resolusi tinggi",
           "Grafik tren getaran & statistik puncak periodik",
@@ -252,16 +264,46 @@
       }
     ],
     "partners": [
-      { "name": "Pertamina", "logo": "assets/img/partners/pertamina.svg" },
-      { "name": "Wijaya Karya (WIKA)", "logo": "assets/img/partners/wika.svg" },
-      { "name": "Jasa Marga", "logo": "assets/img/partners/jasamarga.svg" },
-      { "name": "Hutama Karya", "logo": "assets/img/partners/hutamakarya.svg" },
-      { "name": "PLN Persero", "logo": "assets/img/partners/pln.svg" },
-      { "name": "Kementerian PUPR", "logo": "assets/img/partners/pupr.svg" },
-      { "name": "Bukit Asam", "logo": "assets/img/partners/bukitasam.webp" },
-      { "name": "Pelindo", "logo": "assets/img/partners/pelindo.webp" },
-      { "name": "Kereta Api Indonesia (KAI)", "logo": "assets/img/partners/kai.svg" },
-      { "name": "MIND ID", "logo": "assets/img/partners/mindid.svg" }
+      {
+        "name": "Pertamina",
+        "logo": "assets/img/partners/pertamina.svg"
+      },
+      {
+        "name": "Wijaya Karya (WIKA)",
+        "logo": "assets/img/partners/wika.svg"
+      },
+      {
+        "name": "Jasa Marga",
+        "logo": "assets/img/partners/jasamarga.svg"
+      },
+      {
+        "name": "Hutama Karya",
+        "logo": "assets/img/partners/hutamakarya.svg"
+      },
+      {
+        "name": "PLN Persero",
+        "logo": "assets/img/partners/pln.svg"
+      },
+      {
+        "name": "Kementerian PUPR",
+        "logo": "assets/img/partners/pupr.svg"
+      },
+      {
+        "name": "Bukit Asam",
+        "logo": "assets/img/partners/bukitasam.webp"
+      },
+      {
+        "name": "Pelindo",
+        "logo": "assets/img/partners/pelindo.webp"
+      },
+      {
+        "name": "Kereta Api Indonesia (KAI)",
+        "logo": "assets/img/partners/kai.svg"
+      },
+      {
+        "name": "MIND ID",
+        "logo": "assets/img/partners/mindid.svg"
+      }
     ]
   },
   "mapPins": [

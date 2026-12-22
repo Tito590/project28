@@ -119,6 +119,7 @@
             <span aria-hidden="true">·</span>
             <span id="ad-readtime">4 Menit Baca</span>
           </div>
+          <div class="detail-tags-row" id="ad-tags"></div>
         </div>
       </div>
     </section>
@@ -150,6 +151,7 @@
     (() => {
       const DATA = {
         ppv: {
+          category: 'STANDAR TEKNIS',
           kicker: 'STANDAR TEKNIS · PARAMETER GETARAN',
           title: 'Memahami Ambang Batas Getaran DIN 4150-3',
           lead: 'Panduan membaca Peak Particle Velocity (PPV) dalam mm/s dari hasil sensor akselerometer untuk evaluasi keamanan struktur gedung dan jembatan.',
@@ -178,6 +180,7 @@
           ]
         },
         shms: {
+          category: 'TELEMETRI',
           kicker: 'TELEMETRI · SHMS',
           title: 'Protokol Komunikasi Nirkabel untuk Monitoring Jembatan',
           lead: 'Penerapan IEEE 802.11, Zigbee, dan LoRa pada jaringan sensor getaran untuk merekam respons struktur secara real-time tanpa mengganggu lalu lintas.',
@@ -205,6 +208,7 @@
           ]
         },
         ujivibrasi: {
+          category: 'METODE',
           kicker: 'METODE · PENGUJIAN',
           title: 'Pengujian Vibrasi pada Struktur Bangunan',
           lead: 'Bagaimana pengujian getaran mengidentifikasi frekuensi alami, rasio redaman, dan indikasi penurunan kekakuan struktur.',
@@ -232,6 +236,7 @@
           ]
         },
         vibrationmeter: {
+          category: 'INSTRUMENTASI',
           kicker: 'INSTRUMEN · ALAT UKUR',
           title: 'Vibration Meter: Alat Penting Mengukur Getaran',
           lead: 'Mengenal tiga besaran utama pada alat ukur getaran: akselerasi, kecepatan, dan perpindahan, serta penggunaannya di lapangan.',
@@ -276,6 +281,11 @@
       document.getElementById('ad-title').textContent = item.title;
       document.getElementById('ad-lead').textContent = item.lead;
       document.getElementById('ad-readtime').textContent = item.readtime || '4 Menit Baca';
+      const tagsEl = document.getElementById('ad-tags');
+      if (tagsEl) {
+        const cat = (item.category || (item.kicker || '').split('·')[0] || 'STANDAR TEKNIS').trim();
+        tagsEl.innerHTML = `<a href="artikel.html?tag=${encodeURIComponent(cat)}" class="article-tag-chip">${cat}</a>`;
+      }
       const imgEl = document.getElementById('ad-img');
       imgEl.src = item.img;
       imgEl.alt = item.title;

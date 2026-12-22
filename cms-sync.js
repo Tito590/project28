@@ -328,19 +328,20 @@
 
   function applyArtikelIndex(data) {
     if (!Array.isArray(data.articles) || !data.articles.length) return;
-    const grid = document.querySelector('.bravelle-blog-grid');
+    const grid = document.getElementById('bravelle-blog-grid') || document.querySelector('.bravelle-blog-grid');
     if (!grid) return;
     grid.innerHTML = data.articles
-      .map(
-        (a) => `
-        <article class="bravelle-card" data-cat="${esc(mapCatSlug(a.category))}">
+      .map((a) => {
+        const cat = (a.category || 'STANDAR TEKNIS').trim();
+        return `
+        <article class="bravelle-card" data-cat="${esc(mapCatSlug(cat))}" data-tags="${esc(cat)}">
           <a href="artikel-detail.html?slug=${encodeURIComponent(a.slug)}">
             <div class="bravelle-card-img">
               <img src="${esc(a.img)}" alt="${esc(a.title)}" width="600" height="375" loading="lazy">
             </div>
             <div class="bravelle-card-body">
               <div class="bravelle-meta">
-                <span>${esc(a.category || 'STANDAR TEKNIS')}</span>
+                <span>${esc(cat)}</span>
                 <span>·</span>
                 <span>${esc(a.readtime || '4 MENIT BACA')}</span>
               </div>
@@ -349,9 +350,12 @@
               <span class="bravelle-readmore">Baca Artikel <span aria-hidden="true">&#8599;</span></span>
             </div>
           </a>
-        </article>`
-      )
+        </article>`;
+      })
       .join('');
+    if (typeof window.P28_REFRESH_ARTIKEL_FILTERS === 'function') {
+      window.P28_REFRESH_ARTIKEL_FILTERS();
+    }
   }
 
   function hydrate(data) {
@@ -398,7 +402,7 @@
           </article>`)
         .join('');
     }
-    if (document.querySelector('.bravelle-blog-grid')) {
+    if (document.getElementById('bravelle-blog-grid') || document.querySelector('.bravelle-blog-grid')) {
       applyArtikelIndex(data);
     }
   }

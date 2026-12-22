@@ -966,6 +966,44 @@
     });
   }
 
+  const DEFAULT_ART_CATEGORIES = ['STANDAR TEKNIS', 'TELEMETRI', 'METODE', 'INSTRUMENTASI'];
+
+  function getArticleCategories() {
+    const set = new Set(DEFAULT_ART_CATEGORIES);
+    if (Array.isArray(cmsData && cmsData.articleCategories)) {
+      cmsData.articleCategories.forEach((c) => {
+        const clean = String(c || '').trim();
+        if (clean) set.add(clean);
+      });
+    }
+    if (Array.isArray(cmsData && cmsData.articles)) {
+      cmsData.articles.forEach((a) => {
+        const clean = String((a && a.category) || '').trim();
+        if (clean) set.add(clean);
+      });
+    }
+    return Array.from(set);
+  }
+
+  function renderCategoryOptions(selectedVal) {
+    const sel = document.getElementById('art-category');
+    if (!sel) return;
+    const cats = getArticleCategories();
+    const target = (selectedVal || sel.value || cats[0]).trim();
+    if (target && !cats.some((c) => c.toLowerCase() === target.toLowerCase())) {
+      cats.push(target);
+    }
+    sel.innerHTML = '';
+    cats.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    const matched = cats.find((c) => c.toLowerCase() === target.toLowerCase());
+    sel.value = matched || cats[0];
+  }
+
   function loadArticleIntoForm(slug) {
     const art = (cmsData.articles || []).find((a) => a.slug === slug);
     if (!art) return;
@@ -973,7 +1011,7 @@
     document.getElementById('art-editor-heading').textContent = 'Edit Artikel';
     document.getElementById('art-title').value = art.title || '';
     document.getElementById('art-slug').value = art.slug || '';
-    document.getElementById('art-category').value = art.category || 'STANDAR TEKNIS';
+    renderCategoryOptions(art.category || 'STANDAR TEKNIS');
     document.getElementById('art-kicker').value = art.kicker || '';
     document.getElementById('art-readtime').value = art.readtime || '4 Menit Baca';
     document.getElementById('art-img').value = art.img || 'assets/img/service_daq.webp';
@@ -988,13 +1026,37 @@
     document.getElementById('art-editor-heading').textContent = 'Buat Artikel Baru';
     document.getElementById('art-title').value = '';
     document.getElementById('art-slug').value = '';
-    document.getElementById('art-category').value = 'STANDAR TEKNIS';
+    renderCategoryOptions('STANDAR TEKNIS');
     document.getElementById('art-kicker').value = 'STANDAR TEKNIS · ARTIKEL BARU';
     document.getElementById('art-readtime').value = '4 Menit Baca';
     document.getElementById('art-img').value = 'assets/img/service_daq.webp';
     document.getElementById('art-lead').value = '';
     rteEditor.innerHTML = '';
     renderArticleList(document.getElementById('art-search').value);
+  }
+
+  const addCatBtn = document.getElementById('btn-add-art-category');
+  const newCatInput = document.getElementById('art-new-category');
+  if (addCatBtn && newCatInput) {
+    addCatBtn.addEventListener('click', () => {
+      const raw = newCatInput.value.trim();
+      if (!raw) {
+        showToast('Masukkan nama kategori baru terlebih dahulu.');
+        newCatInput.focus();
+        return;
+      }
+      if (!Array.isArray(cmsData.articleCategories)) {
+        cmsData.articleCategories = getArticleCategories();
+      }
+      const existing = cmsData.articleCategories.find((c) => c.toLowerCase() === raw.toLowerCase());
+      const chosen = existing || raw;
+      if (!existing) {
+        cmsData.articleCategories.push(chosen);
+      }
+      renderCategoryOptions(chosen);
+      newCatInput.value = '';
+      saveData(`Kategori "${chosen}" siap digunakan.`);
+    });
   }
 
   document.getElementById('art-title').addEventListener('input', (e) => {
@@ -1010,10 +1072,11 @@
     e.preventDefault();
     const slug = slugify(document.getElementById('art-slug').value || document.getElementById('art-title').value);
     const contentHtml = rteEditor.innerHTML.trim() || `<p>${escapeHtml(document.getElementById('art-lead').value.trim())}</p>`;
+    const category = document.getElementById('art-category').value || 'STANDAR TEKNIS';
     const newItem = {
       slug,
-      category: document.getElementById('art-category').value,
-      kicker: document.getElementById('art-kicker').value.trim() || document.getElementById('art-category').value,
+      category,
+      kicker: document.getElementById('art-kicker').value.trim() || category,
       title: document.getElementById('art-title').value.trim(),
       lead: document.getElementById('art-lead').value.trim(),
       readtime: document.getElementById('art-readtime').value.trim() || '4 Menit Baca',
